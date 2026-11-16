@@ -62,6 +62,11 @@ Function ClearCheats%()
 	chs\SuperManTimer = 0.0
 	chs\DebugHUD = 0
 	If chs\ShowMap <> 2 Then chs\ShowMap = False
+	
+	For wp_debug_paint.WayPoints = Each WayPoints
+		tSphere_debug_paint = FindChild(wp_debug_paint\OBJ, "debug_waypoint_marker")
+		If tSphere_debug_paint <> 0 Then HideEntity(tSphere_debug_paint)
+	Next
 End Function
 
 Function InitCheats%()
@@ -1016,10 +1021,19 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					;[End Block]
 			End Select
 			
+			Local wp_debug_paint.WayPoints, tSphere_debug_paint%
 			If WireFrameState
 				CreateConsoleMsg(GetLocalString("console", "wf.on"))
+				For wp_debug_paint.WayPoints = Each WayPoints
+					tSphere_debug_paint = FindChild(wp_debug_paint\OBJ, "debug_waypoint_marker")
+					If tSphere_debug_paint <> 0 Then ShowEntity(tSphere_debug_paint)
+				Next
 			Else
 				CreateConsoleMsg(GetLocalString("console", "wf.off"))
+				For wp_debug_paint.WayPoints = Each WayPoints
+					tSphere_debug_paint = FindChild(wp_debug_paint\OBJ, "debug_waypoint_marker")
+					If tSphere_debug_paint <> 0 Then HideEntity(tSphere_debug_paint)
+				Next
 			EndIf
 			
 			WireFrame(WireFrameState)
