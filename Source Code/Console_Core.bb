@@ -48,6 +48,7 @@ Type Cheats
 	Field SuperMan%, SuperManTimer#
 	Field DebugHUD%
 	Field ShowMap%
+	Field debugDisableGravity%
 End Type
 
 Global chs.Cheats
@@ -62,6 +63,7 @@ Function ClearCheats%()
 	chs\SuperManTimer = 0.0
 	chs\DebugHUD = 0
 	If chs\ShowMap <> 2 Then chs\ShowMap = False
+	chs\debugDisableGravity = False
 End Function
 
 Function InitCheats%()
@@ -413,6 +415,7 @@ End Function
 Function ExecuteConsoleCommand%(ConsoleMessage$)
 	Local e.Events, e2.Events, r.Rooms, it.Items, n.NPCs, itt.ItemTemplates, rt.RoomTemplates
 	Local Tex%, Tex2%, Temp%, i%
+	Local tempBool%
 	Local Args$, StrTemp$, StrTemp2$, StrTemp3$, StrTemp4$
 	
 	If Instr(ConsoleInput, " ") <> 0
@@ -508,6 +511,7 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMsg("- sanic")
 					CreateConsoleMsg("- weed")
 					CreateConsoleMsg("- showmap")
+					CreateConsoleMsg("- nogravity")
 					CreateConsoleMsg("******************************")
 					CreateConsoleMsg(GetLocalString("console", "help.command"))
 					CreateConsoleMsg("******************************")
@@ -799,11 +803,47 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMultiMsg(GetLocalString("console", "help.codes"))
 					CreateConsoleMsg("******************************")
 					;[End Block]
+				Case "nogravity"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "nogravity"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.nograv"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
 				Default
 					;[Block]
 					CreateConsoleMsg(GetLocalString("console", "help.no"), 255, 150, 0)
 					;[End Block]
 			End Select
+			;[End Block]
+		Case "nogravity"
+			;[Block]
+			tempBool = chs\debugDisableGravity
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "nograv.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "nograv.off"))
+			EndIf
+
+			chs\debugDisableGravity = tempBool
+			ShouldEntitiesFall = Not tempBool
 			;[End Block]
 		Case "ending"
 			;[Block]
