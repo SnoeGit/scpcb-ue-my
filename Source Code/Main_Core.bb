@@ -304,7 +304,7 @@ Function UpdateGame%()
 			
 			me\SndVolume = CurveValue(0.0, me\SndVolume, 50.0)
 			me\RestoreSanity = True
-			ShouldEntitiesFall = True
+			if (Not chs\debugDisableGravity) Then ShouldEntitiesFall = True
 			
 			InFacility = IsInFacility(EntityY(me\Collider))
 			IsInsideForest = (forest_event <> Null And forest_event\room = PlayerRoom And forest_event\EventState = 1.0)
