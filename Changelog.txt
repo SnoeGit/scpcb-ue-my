@@ -22,6 +22,7 @@
 - Fixed icon borders.
 - Fixed gamma.fx crash.
 - Fixed missing strings and descriptions for some items.
+- Fixed some 409 document not spawning correctly.
 - Fixed HUD offset tooltip.
 - Fixed generator door in «cont2_049» possibly being closed before going down there.
 - Fixed console not allowing you to use left and right arrow keys.
