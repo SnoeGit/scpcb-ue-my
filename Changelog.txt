@@ -104,6 +104,7 @@
 - Improved «room2_4_lcz», «room2c_gw_lcz», «room2_servers_ez», «room2_nuke», «cont1_079», and «cont2_409».
 - Decreased damage dealt by SCP-205.
 - SCP-860-1 can now be viewed from the door itself.
+- Moved the Burnt paper to a different location within the Pocket Dimension.
 
 [NPCs]
 - Added SCP-999
