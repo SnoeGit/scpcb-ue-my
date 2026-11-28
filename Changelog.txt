@@ -25,6 +25,7 @@
 - Fixed HUD offset tooltip.
 - Fixed generator door in «cont2_049» possibly being closed before going down there.
 - Fixed console not allowing you to use left and right arrow keys.
+- Fixed subtitles not having proper transparency.
 
 {1.6}
 
