@@ -6,6 +6,7 @@
 
 [Items]
 - Some consumable items no longer have a usage timer before being used to improve movement flow.
+- Improve lavender spray's particles.
 
 [NPCs]
 - SCP-049 is stunned longer by SCP-513 and the lavender spray.
