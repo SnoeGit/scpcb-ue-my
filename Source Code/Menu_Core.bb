@@ -4428,7 +4428,7 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[End Block]
 		Case it_bat
 			;[Block]
-			Txt = "Standard voltage battery tha can be used to recharge electronic devices."
+			Txt = "Standard voltage battery that can be used to recharge electronic devices."
 			;[End Block]
 		Case it_coarsebat
 			;[Block]
