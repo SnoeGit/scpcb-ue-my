@@ -602,7 +602,8 @@ Function UpdateItems%()
 				If EntityHidden(i\Collider) Then ShowEntity(i\Collider)
 				
 				If i\Dist < 1.44
-					If ClosestItem = Null Lor i\Dist < EntityDistanceSquared(Camera, ClosestItem\Collider)
+					i\Dist = EntityDistanceSquared(Camera, i\Collider)
+					If ClosestItem = Null Lor i\Dist < ClosestItem\Dist
 						If EntityInView(i\OBJ, Camera) And EntityVisible(i\Collider, Camera) Then ClosestItem = i
 					EndIf
 				EndIf
