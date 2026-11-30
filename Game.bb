@@ -11,7 +11,7 @@
 
 Global ErrorMessageInitialized% = False
 
-Const VersionNumber$ = "1.6"
+Const VersionNumber$ = "1.6.1"
 
 InitErrorMsgs(13, True)
 
