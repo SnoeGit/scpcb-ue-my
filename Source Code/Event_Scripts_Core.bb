@@ -6993,6 +6993,7 @@ Function UpdateEvent_Gate_A%(e.Events)
 								me\LightFlash = 1.0
 								me\Terminated = True
 								me\BlinkTimer = -10.0
+								wi\Headphones = False
 								
 								RemoveEvent(e)
 								Return
@@ -7133,6 +7134,7 @@ Function UpdateEvent_Gate_A%(e.Events)
 							me\LightFlash = CurveValue(2.0, me\LightFlash, 8.0)
 							me\Terminated = True
 							msg\DeathMsg = ""
+							wi\Headphones = False
 							
 							RemoveEvent(e)
 							Return
@@ -7407,6 +7409,7 @@ Function UpdateEvent_Gate_B%(e.Events)
 							ShouldPlay = 66
 							me\ExplosionTimer = Max(me\ExplosionTimer, 0.1)
 							ResetSelectedStuff()
+							wi\Headphones = False
 							me\SelectedEnding = Ending_B2
 						Else
 							e\SoundCHN2 = StreamSound_Strict("SFX\Ending\GateB\AlphaWarheadsFail.ogg", opt\VoiceVolume * opt\MasterVolume)
@@ -7469,6 +7472,7 @@ Function UpdateEvent_Gate_B%(e.Events)
 								me\Terminated = True
 								msg\DeathMsg = ""
 								me\BlinkTimer = -10.0
+								wi\Headphones = False
 								
 								For n.NPCs = Each NPCs
 									If n\NPCType = NPCTypeMTF Then RemoveNPC(n)
