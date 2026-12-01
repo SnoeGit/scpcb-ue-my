@@ -4355,6 +4355,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[Block]
 			Txt = "Basic key used for doors with mechanical locks."
 			;[End Block]
+		Case it_lostkey
+			;[Block]
+			Txt = "Rusty key from elsewhere."
+			;[End Block]
 		Case it_hand, it_hand2, it_hand3
 			;[Block]
 			Txt = "Foundation staff hand cut from the rest of the body. Can be used to unlock DNA scanners scattered within the facility."
@@ -4369,7 +4373,11 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[End Block]
 		Case it_25ct
 			;[Block]
-			Txt = "A quarter"
+			Txt = "A quarter."
+			;[End Block]
+		Case it_coin
+			;[Block]
+			Txt = "A rusty old quarter."
 			;[End Block]
 		Case it_clipboard
 			;[Block]
@@ -4402,6 +4410,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[Block]
 			Txt = "An encyclopedia filled with various uncommon diseases that give the reader the read page's disease."
 			;[End Block]
+			Case it_book
+			;[Block]
+			Txt = "The Communist Manifesto."
+			;[End Block]
 		Case it_scp500
 			;[Block]
 			Txt = "A pill bottle containing several of the SCP-500-01 instances."
@@ -4425,6 +4437,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 		Case it_mastercard, it_mastercard_golden
 			;[Block]
 			Txt = "A debit card used to purchase items."
+			;[End Block]
+		Case it_playingcard
+			;[Block]
+			Txt = "A King of Spades."
 			;[End Block]
 		Case it_bat
 			;[Block]
