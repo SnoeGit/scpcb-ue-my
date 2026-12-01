@@ -4438,7 +4438,7 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[Block]
 			Txt = "A debit card used to purchase items."
 			;[End Block]
-		Case it_playingcard
+		Case it_playcard
 			;[Block]
 			Txt = "A King of Spades."
 			;[End Block]
