@@ -66,14 +66,12 @@ Function AchievementTooltip%(AchvID$)
 	If Width2 > Width Then Width = Width2
 	Width = Width + CoordEx
 	
-	Local RectPosx% = MousePosX + CoordEx
+	Local RectPosX% = MousePosX + CoordEx
 	Local RectPosY% = MousePosY + CoordEx
-	Local TextPosX% = RectPosx + (Width / 2)
+	Local TextPosX% = RectPosX + (Width / 2)
 	
-	Color(25, 25, 25)
-	Rect(RectPosx, RectPosY, Width, Height, True)
-	Color(150, 150, 150)
-	Rect(RectPosx, RectPosY, Width, Height, False)
+	RenderFrame(RectPosX, RectPosY, Width, Height)
+	Color(255, 255, 255)
 	SetFontEx(fo\FontID[Font_Digital])
 	TextEx(TextPosX, MousePosY + (35 * MenuScale), AchvNameStr, True, True)
 	SetFontEx(fo\FontID[Font_Default])
