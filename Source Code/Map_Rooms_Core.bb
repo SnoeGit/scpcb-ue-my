@@ -4499,6 +4499,9 @@ Function FillRoom%(r.Rooms)
 			it\State = Rand(2, 3)
 			EntityParent(it\Collider, r\OBJ)
 			
+			it.Items = CreateItem("Document SCP-682", it_paper, r\x + 314.0 * RoomScale, r\y + 130.0 * RoomScale, r\z + 845.0 * RoomScale)
+			EntityParent(it\Collider, r\OBJ)
+			
 			If Rand(2) = 1
 				it.Items = CreateItem("ReVision Eyedrops", it_eyedrops, r\x - 957.0 * RoomScale, r\y + 157.0 * RoomScale, r\z + 885.0 * RoomScale)
 				it\State = Rand(2, 3)
