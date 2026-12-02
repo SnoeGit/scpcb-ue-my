@@ -83,7 +83,7 @@ Function RenderAchvIMG%(x%, y%, i%, AchvID$)
 	
 	If AchvID = "055" And me\SelectedEnding = -1 Then Return
 	
-	Local IMG%
+	Local IMG%, IMG2%
 	Local Row% = (i Mod 4)
 	Local SeparationConst# = 101.0 * MenuScale
 	Local IMGSize% = 85 * MenuScale
@@ -91,13 +91,14 @@ Function RenderAchvIMG%(x%, y%, i%, AchvID$)
 	
 	If S2IMapContains(UnlockedAchievements, AchvID)
 		IMG = S2IMapGet(AchievementsImages, AchvID)
+		IMG2 = MenuWhite
 	Else
 		IMG = S2IMapGet(AchievementsImages, "locked")
+		IMG2 = MenuGray
 	EndIf
-	DrawBlock(IMG, RectPosX, y)
-	Color(50, 50, 50)
 	
-	Rect(RectPosX, y, IMGSize, IMGSize, False)
+	RenderTiledImageRect(IMG2, 0, 0, 1024, 1024, RectPosX - (2.5 * MenuScale), y - (2.5 * MenuScale), IMGSize + (5 * MenuScale), IMGSize + (5 * MenuScale))
+	DrawBlock(IMG, RectPosX, y)
 	
 	CatchErrors("Uncaught: RenderAchvIMG()")
 End Function
