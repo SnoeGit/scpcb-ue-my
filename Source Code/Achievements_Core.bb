@@ -89,8 +89,6 @@ Function RenderAchvIMG%(x%, y%, i%, AchvID$)
 	Local IMGSize% = 85 * MenuScale
 	Local RectPosX% = x + (Row * SeparationConst)
 	
-	Color(0, 0, 0)
-	Rect(RectPosX, y, IMGSize, IMGSize, True)
 	If S2IMapContains(UnlockedAchievements, AchvID)
 		IMG = S2IMapGet(AchievementsImages, AchvID)
 	Else
