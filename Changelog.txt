@@ -1,3 +1,15 @@
+{1.6.2}
+
+[Global]
+- Improved achievement tooltips.
+
+[Bug Fixes]
+- Fixed «room2_3_ez» not spawning.
+- Fixed missing vent in «room2_6_hcz»
+- Fixed muffled audio during endings if headphones were worn.
+- Fixed missing descriptions for items.
+- Fixed item overlays continuing to display during an ending.
+
 {1.6.1}
 
 [Global]
