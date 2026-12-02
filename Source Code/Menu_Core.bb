@@ -4316,246 +4316,246 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 	Local Txt$ = ""
 	
 	Color(255, 255, 255)
-	; ~ replace with GetLocalString pls
 	Select Desc 
 		Case it_key0
 			;[Block]
-			Txt = "Given to non-essential personnel with no need to access information regarding anomalous objects or entities in Foundation containment. "
+			Txt = GetLocalString("itemdesc", "key0")
 			;[End Block]
 		Case it_key1
 			;[Block]
-			Txt = "Given to personnel working in proximity to but with no direct, indirect, or informational access to anomalous objects or entities in containment. "
+			Txt = GetLocalString("itemdesc", "key1")
 			;[End Block]
 		Case it_key2
 			;[Block]
-			Txt = "Given to security and research personnel that require direct access to information regarding anomalous objects and entities in containment. "
+			Txt = GetLocalString("itemdesc", "key2")
 			;[End Block]
 		Case it_key3
 			;[Block]
-			Txt = "Given to senior security and research personnel that require in-depth data regarding the source, recovery circumstances, and long-term planning for anomalous objects and entities in containment. "
+			Txt = GetLocalString("itemdesc", "key3")
 			;[End Block]
 		Case it_key4
 			;[Block]
-			Txt = "Given to senior administration that require access to site-wide and/or regional intelligence as well as long-term strategic data regarding Foundation operations and research projects."
+			Txt = GetLocalString("itemdesc", "key4")
 			;[End Block]
 		Case it_key5
 			;[Block]
-			Txt = "Given to the highest-ranking administrative personnel within the Foundation and grant effectively unlimited access to all strategic and otherwise sensitive data."
+			Txt = GetLocalString("itemdesc", "key5")
 			;[End Block]
 		Case it_key6
 			;[Block]
-			Txt = "Does the black moon howl?"
+			Txt = GetLocalString("itemdesc", "key6")
 			;[End Block]
 		Case it_keyomni
 			;[Block]
-			Txt = "An anomalous item similar in function to level 5 security clearance."
+			Txt = GetLocalString("itemdesc", "keyomni")
 			;[End Block]
 		Case it_key_yellow, it_key_white
 			;[Block]
-			Txt = "Basic key used for doors with mechanical locks."
+			Txt = GetLocalString("itemdesc", "key.simple")
 			;[End Block]
 		Case it_lostkey
 			;[Block]
-			Txt = "Rusty key from elsewhere."
+			Txt = GetLocalString("itemdesc", "key.lost")
 			;[End Block]
 		Case it_hand, it_hand2, it_hand3
 			;[Block]
-			Txt = "Foundation staff hand cut from the rest of the body. Can be used to unlock DNA scanners scattered within the facility."
+			Txt = GetLocalString("itemdesc", "severedhand")
 			;[End Block]
 		Case it_paper, it_oldpaper
 			;[Block]
-			Txt = "Used to gain knowledge throughout the facility."
+			Txt = GetLocalString("itemdesc", "paper")
 			;[End Block]
 		Case it_wallet
 			;[Block]
-			Txt = "Used to store coins, cards and other small objects."
+			Txt = GetLocalString("itemdesc", "wallet")
 			;[End Block]
 		Case it_25ct
 			;[Block]
-			Txt = "A quarter."
+			Txt = GetLocalString("itemdesc", "25ct")
 			;[End Block]
 		Case it_coin
 			;[Block]
-			Txt = "A rusty old quarter."
+			Txt = GetLocalString("itemdesc", "coin")
 			;[End Block]
 		Case it_clipboard
 			;[Block]
-			Txt = "Used to store paper and notes"
+			Txt = GetLocalString("itemdesc", "clipboard")
 			;[End Block]
 		Case it_scp005, it_coarse005, it_crystal005
 			;[Block]
-			Txt = "A possibly sentient key that opens any lock."
-			;[End Block]
-		Case it_scp1499, it_fine1499
-			;[Block]
-			Txt = "Gas Mask that teleports you to another dimension."
+			Txt = GetLocalString("itemdesc", "005")
 			;[End Block]
 		Case it_scp268, it_fine268
 			;[Block]
-			Txt = "Newsboy cap that renders those who wear it invisible."
+			Txt = GetLocalString("itemdesc", "268")
+			;[End Block]
+		Case it_scp1499, it_fine1499
+			;[Block]
+			Txt = GetLocalString("itemdesc", "1499")
 			;[End Block]
 		Case it_cap
 			;[Block]
-			Txt = "A tweed-wool newsboy cap."
+			Txt = GetLocalString("itemdesc", "cap")
 			;[End Block]
 		Case it_scp2022pill
 			;[Block]
-			Txt = "Small glowing pill that heals the consumer."
+			Txt = GetLocalString("itemdesc", "2022")
 			;[End Block]
 		Case it_scp1025
 			;[Block]
-			Txt = "An encyclopedia filled with various common diseases that give the reader the read page's disease."
+			Txt = GetLocalString("itemdesc", "1025")
+			;[End Block]
 		Case it_fine1025
 			;[Block]
-			Txt = "An encyclopedia filled with various uncommon diseases that give the reader the read page's disease."
+			Txt = GetLocalString("itemdesc", "1025.fine")
 			;[End Block]
-			Case it_book
+		Case it_book
 			;[Block]
-			Txt = "The Communist Manifesto."
+			Txt = GetLocalString("itemdesc", "book")
 			;[End Block]
 		Case it_scp500
 			;[Block]
-			Txt = "A pill bottle containing several of the SCP-500-01 instances."
+			Txt = GetLocalString("itemdesc", "500")
 			;[End Block]
 		Case it_scp500pill
 			;[Block]
-			Txt = "A pill that can cure any ailment."
+			Txt = GetLocalString("itemdesc", "500.pill")
 			;[End Block]
 		Case it_scp714, it_coarse714, it_fine714
 			;[Block]
-			Txt = "Green Jaded Ring that protects you from various cognitohazardous effects and chemicals."
+			Txt = GetLocalString("itemdesc", "714")
 			;[End Block]
 		Case it_scp513
 			;[Block]
-			Txt = "A rusty cowbell that haunts those who hear it."
+			Txt = GetLocalString("itemdesc", "513")
 			;[End Block]
 		Case it_fine513
 			;[Block]
-			Txt = "A shiny cowbell that haunts those who hear it."
+			Txt = GetLocalString("itemdesc", "513.fine")
 			;[End Block]
 		Case it_mastercard, it_mastercard_golden
 			;[Block]
-			Txt = "A debit card used to purchase items."
+			Txt = GetLocalString("itemdesc", "mastercard")
 			;[End Block]
 		Case it_playcard
 			;[Block]
-			Txt = "A King of Spades."
+			Txt = GetLocalString("itemdesc", "playcard")
 			;[End Block]
 		Case it_bat
 			;[Block]
-			Txt = "Standard voltage battery that can be used to recharge electronic devices."
+			Txt = GetLocalString("itemdesc", "bat")
 			;[End Block]
 		Case it_coarsebat
 			;[Block]
-			Txt = "Low voltage battery that can be used to recharge electronic devices at a lower capability."
+			Txt = GetLocalString("itemdesc", "coarsebat")
 			;[End Block]
 		Case it_finebat
 			;[Block]
-			Txt = "High voltage battery that can be used to recharge advanced electronic devices."
+			Txt = GetLocalString("itemdesc", "finebat")
 			;[End Block]
-		Case it_nav, it_nav310, it_nav3000
+		Case it_nav, it_nav310, it_nav3000, it_navulti
 			;[Block]
-			Txt = "Navigation device which is used to navigate the facility easier."
+			Txt = GetLocalString("itemdesc", "nav")
 			;[End Block]
 		Case it_radio, it_fineradio, it_veryfineradio
 			;[Block]
-			Txt = "Communication device used to listen on conversations or warnings."
+			Txt = GetLocalString("itemdesc", "radio")
 			;[End Block]
 		Case it_pizza
 			;[Block]
-			Txt = "It's pizza day."
+			Txt = GetLocalString("itemdesc", "pizza")
 			;[End Block]
 		Case it_syringe, it_finesyringe, it_veryfinesyringe
 			;[Block]
-			Txt = "Injectable Adrenaline used for recovery."
+			Txt = GetLocalString("itemdesc", "syringe")
 			;[End Block]
 		Case it_syringeinf
 			;[Block]
-			Txt = "Injectable sample of SCP-008 used for testing."
+			Txt = GetLocalString("itemdesc", "syringeinf")
 			;[End Block]
 		Case it_firstaid, it_firstaid2, it_finefirstaid
 			;[Block]
-			Txt = "Emergency medical supplies used for major injuries."
+			Txt = GetLocalString("itemdesc", "firstaid")
 			;[End Block]
 		Case it_veryfinefirstaid
 			;[Block]
-			Txt = "There is unknown liquid inside this bottle."
+			Txt = GetLocalString("itemdesc", "firstaid.veryfine")
 			;[End Block]
 		Case it_eyedrops, it_eyedrops2, it_fineeyedrops, it_veryfineeyedrops
 			;[Block]
-			Txt = "Medicated eye drops used to reduce the strain of keeping the eyes open."
+			Txt = GetLocalString("itemdesc", "eyedrops")
 			;[End Block]
 		Case it_lavenderspray
 			;[Block]
-			Txt = "Canister with lavender scented aerosol. A scent known for calming."
+			Txt = GetLocalString("itemdesc", "lavenderspray")
 			;[End Block]
 		Case it_gasmask, it_finegasmask, it_veryfinegasmask
 			;[Block]
-			Txt = "Protective face gear used to protect the eyes and prevent suffocation from decontamination gas."
+			Txt = GetLocalString("itemdesc", "gasmask")
 			;[End Block]
 		Case it_gasmask148
 			;[Block]
-			Txt = "Enhanced protective face gear used to protect the eyes and prevent suffocation from decontamination gas. Can be used to protect oneself from many cognitohazardous effects."
+			Txt = GetLocalString("itemdesc", "gasmask148")
 			;[End Block]
 		Case it_hazmatsuit, it_veryfinehazmatsuit
 			;[Block]
-			Txt = "Protective gear over the whole body that is worn to protect against enviromental hazards."
+			Txt = GetLocalString("itemdesc", "hazmat")
 			;[End Block]
 		Case it_hazmatsuit148
 			;[Block]
-			Txt = "Enhanced protective gear over the whole body that is worn to protect against enviromental hazards. Can be used to protect oneself from many cognitohazardous effects."
+			Txt = GetLocalString("itemdesc", "hazmat148")
 			;[End Block]
 		Case it_vest, it_finevest
 			;[Block]
-			Txt = "Bulletproof body armor worn over the user's chest that protects against bullets and other various forms of physical attacks."
+			Txt = GetLocalString("itemdesc", "vest")
 			;[End Block]
 		Case it_origami
 			;[Block]
-			Txt = "A folded piece of paper in the shape of a bird."
+			Txt = GetLocalString("itemdesc", "origami")
 			;[End Block]
 		Case it_badge, it_badge2
 			;[Block]
-			Txt = "Foundation Identification badge belonging to personnel."
+			Txt = GetLocalString("itemdesc", "badge")
 			;[End Block]
 		Case it_ticket
 			;[Block]
-			Txt = "An old movie ticket."
+			Txt = GetLocalString("itemdesc", "ticket")
 			;[End Block]
 		Case it_scp420j
 			;[Block]
-			Txt = "Some good ass shit!"
+			Txt = GetLocalString("itemdesc", "420j")
 			;[End Block]
 		Case it_cigarette
 			;[Block]
-			Txt = "A thin roll of finely cut tobacco for smoking."
+			Txt = GetLocalString("itemdesc", "cigarette")
 			;[End Block]
 		Case it_joint, it_joint_smelly
 			;[Block]
-			Txt = "Rolled cannabis wrap."
+			Txt = GetLocalString("itemdesc", "joint")
 			;[End Block]
 		Case it_scp427
 			;[Block]
-			Txt = "Ornately carved locket with regenerative properties on the wearer."
+			Txt = GetLocalString("itemdesc", "427")
 			;[End Block]
 		Case it_headphones
 			;[Block]
-			Txt = "Noise-canceling ear protection equipment."
+			Txt = GetLocalString("itemdesc", "headphones")
 			;[End Block]
 		Case it_nvg, it_finenvg, it_veryfinenvg
 			;[Block]
-			Txt = "Optical device used to see in the dark."
+			Txt = GetLocalString("itemdesc", "nvg")
 			;[End Block]
 		Case it_scramble, it_finescramble
 			;[Block]
-			Txt = "Optical device used to block visual cognitohazardous material."
+			Txt = GetLocalString("itemdesc", "scramble")
 			;[End Block]
 		Case it_emptycup
 			;[Block]
-			Txt = "An empty cup containing no liquids."
+			Txt = GetLocalString("itemdesc", "emptycup")
 			;[End Block]
 		Case it_cup
 			;[Block]
-			Txt = "A cup full of liquids."
+			Txt = GetLocalString("itemdesc", "cup")
 			;[End Block]
 		Default
 			;[Block]
