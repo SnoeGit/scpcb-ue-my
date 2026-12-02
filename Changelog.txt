@@ -1,8 +1,9 @@
 {1.6.2}
 
 [Global]
-- Added bold font for item names.
+- Added bold font for certain text.
 - Improved achievement tooltips.
+- Localize item descriptions for translators.
 
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
