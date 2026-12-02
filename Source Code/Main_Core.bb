@@ -5175,6 +5175,10 @@ Function RenderGUI%()
 	Local ShowItemDesc% = -1
 	Local ItName$ = ""
 	
+	Local CoordEx% = 20 * MenuScale
+	Local TooltipPosX% = MousePosX + CoordEx
+	Local TooltipPosY% = MousePosY + CoordEx
+	
 	If OtherOpen <> Null
 		Local TempX% = 0
 		
@@ -5220,13 +5224,9 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
+		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300, 300, ShowItemDesc, ItName)
 		
-		If ShowItemDesc <> - 1
-			HidePointer()
-			RenderItemTooltip(MousePosX, MousePosY, 300, 300, ShowItemDesc, ItName)
-		Else
-			RenderCursor()
-		EndIf
+		RenderCursor()
 	ElseIf InvOpen
 		x = mo\Viewport_Center_X - ((INVENTORY_GFX_SIZE * MaxItemAmountHalf) + (INVENTORY_GFX_SPACING * (MaxItemAmountHalf - 1))) / 2
 		y = mo\Viewport_Center_Y - INVENTORY_GFX_SIZE - INVENTORY_GFX_SPACING
@@ -5395,12 +5395,9 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
-		If ShowItemDesc <> - 1
-			HidePointer()
-			RenderItemTooltip(MousePosX, MousePosY, 300, 300, ShowItemDesc, ItName)
-		Else
-			RenderCursor()
-		EndIf
+		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300, 300, ShowItemDesc, ItName)
+		
+		RenderCursor()
 	Else
 		If SelectedItem <> Null Then RenderUseItem(SelectedItem)
 	EndIf
