@@ -42,7 +42,7 @@ Function AchievementTooltip%(AchvID$)
 	
 	Local CoordEx% = 20 * MenuScale
 	
-	SetFontEx(fo\FontID[Font_Digital])
+	SetFontEx(fo\FontID[Font_Default_Bold])
 	
 	Local LocValue% = JsonGetValue(LocalAchievementsArray, "translations")
 	Local Value% = JsonGetValue(AchievementsArray, "translations")
@@ -70,9 +70,12 @@ Function AchievementTooltip%(AchvID$)
 	Local RectPosY% = MousePosY + CoordEx
 	Local TextPosX% = RectPosX + (Width / 2)
 	
-	RenderFrame(RectPosX, RectPosY, Width, Height)
-	Color(255, 255, 255)
-	SetFontEx(fo\FontID[Font_Digital])
+	Local Locked% = (Not (S2IMapContains(UnlockedAchievements, AchvID)))
+	Local Clr% = (255 - (155 * Locked))
+	
+	RenderFrame(RectPosX, RectPosY, Width, Height, 0, 0, Locked)
+	Color(Clr, Clr, Clr)
+	SetFontEx(fo\FontID[Font_Default_Bold])
 	TextEx(TextPosX, MousePosY + (35 * MenuScale), AchvNameStr, True, True)
 	SetFontEx(fo\FontID[Font_Default])
 	TextEx(TextPosX, MousePosY + (55 * MenuScale), AchvDescStr, True, True)

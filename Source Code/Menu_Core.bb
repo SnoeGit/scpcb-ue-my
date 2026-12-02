@@ -4315,7 +4315,6 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 	Local Lines% = 0, Lines2% = 0
 	Local Txt$ = ""
 	
-	SetFontEx(fo\FontID[Font_Default])
 	Color(255, 255, 255)
 	; ~ replace with GetLocalString pls
 	Select Desc 
@@ -4568,7 +4567,9 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 	
 	Lines2 = GetLineAmount(Txt, fw, fh)
 	RenderFrame(x, y, Width, (((StringHeight(ItName) * Lines) + (15 + Lines) * MenuScale) + (StringHeight(Txt) * Lines2) + (10 + Lines2) * MenuScale))
+	SetFontEx(fo\FontID[Font_Default_Bold])
 	RowText(ItName, fx, fy, fw, fh)
+	SetFontEx(fo\FontID[Font_Default])
 	RowText(Txt, fx, (fy + (StringHeight(ItName) * Lines) + (5 + Lines) * MenuScale), fw, fh)
 End Function
 

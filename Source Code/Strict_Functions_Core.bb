@@ -392,13 +392,13 @@ Function LoadBrush_Strict%(File$, Flags% = 1, u# = 1.0, v# = 1.0)
 	Return(Tmp)
 End Function
 
-Function LoadFont_Strict%(File$, Height% = 13, IgnoreScaling% = False)
+Function LoadFont_Strict%(File$, Height% = 13, IgnoreScaling% = False, Bold% = False)
 	Local Tmp%
 	
 	If FileType(lang\LanguagePath + File) = 1 Then File = lang\LanguagePath + File
 	If Tmp = 0
 		If FileType(File) <> 1 Then RuntimeErrorEx(Format(GetLocalString("runerr", "font.notfound"), File))
-		Tmp = LoadFont(File, (Int(Height * (opt\GraphicHeight / 1024.0))) * (Not IgnoreScaling) + IgnoreScaling * Height)
+		Tmp = LoadFont(File, (Int(Height * (opt\GraphicHeight / 1024.0))) * (Not IgnoreScaling) + IgnoreScaling * Height, Bold)
 		If Tmp = 0 Then RuntimeErrorEx(Format(GetLocalString("runerr", "font.failed.load"), File))
 	EndIf
 	Return(Tmp)

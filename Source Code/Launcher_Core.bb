@@ -15,11 +15,12 @@ Type Fonts
 	Field FontID%[MaxFontIDAmount]
 End Type
 
-Const MaxFontIDAmount% = 8
+Const MaxFontIDAmount% = 9
 ; ~ Fonts ID Constants
 ;[Block]
 Enum FontID
 	Font_Default
+	Font_Default_Bold
 	Font_Default_Big
 	Font_Digital
 	Font_Digital_Big
