@@ -5225,7 +5225,7 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
-		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300, 300, ShowItemDesc, ItName)
+		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, ShowItemDesc, ItName)
 		
 		RenderCursor()
 	ElseIf InvOpen
@@ -5396,7 +5396,7 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
-		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300, 300, ShowItemDesc, ItName)
+		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, ShowItemDesc, ItName)
 		
 		RenderCursor()
 	Else
