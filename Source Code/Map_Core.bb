@@ -496,7 +496,7 @@ Function LoadRMesh%(File$, rt.RoomTemplates, HasCollision% = True)
 			;[End Block]
 		Case "RoomMesh.HasTriggerBox"
 			;[Block]
-			RuntimeErrorEx("Trigger boxes are not supported!")
+			RuntimeErrorEx(GetLocalString("runerr", "triggerbox.support"))
 			;[End Block]
 		Case "RM"
 			;[Block]
@@ -508,7 +508,7 @@ Function LoadRMesh%(File$, rt.RoomTemplates, HasCollision% = True)
 			;[End Block]
 	End Select
 	
-	If Version > RMESH_MAX_VERSION Then RuntimeErrorEx("Unsupported RMesh version!")
+	If Version > RMESH_MAX_VERSION Then RuntimeErrorEx(GetLocalString("runerr", "rmeshversion.support"))
 	
 	Local FilePath$ = StripFileName(File)
 	
@@ -553,7 +553,7 @@ Function LoadRMesh%(File$, rt.RoomTemplates, HasCollision% = True)
 
 	If Version >= 0
 		Count = ReadInt(f) ; ~ Trigger boxes
-		If Count <> 0 Then RuntimeErrorEx("Trigger boxes are not supported!")
+		If Count <> 0 Then RuntimeErrorEx(GetLocalString("runerr", "triggerbox.support"))
 	EndIf
 	
 	If rt <> Null ; ~ TEMPORARY SOLUTION

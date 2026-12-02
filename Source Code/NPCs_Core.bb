@@ -1765,7 +1765,6 @@ Function ConsoleSpawnNPC%(Name$, NPCState$ = "")
 End Function
 
 Function ManipulateNPCBones%(n.NPCs)
-	
 	If n\BoneToManipulate <> ""
 		Local BoneName$ = GetNPCManipulationValue("Guard", n\BoneToManipulate, "bonename", 0)
 		If BoneName <> ""
