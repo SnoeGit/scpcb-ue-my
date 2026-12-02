@@ -1708,8 +1708,12 @@ Function RenderMainMenu%()
 		Color(255, 255, 255)
 		SetFontEx(fo\FontID[Font_Console])
 		TextEx(20 * MenuScale, opt\GraphicHeight - ((30 + 20 * opt\ShowFPS) * MenuScale), "v" + VersionNumber)
-		
-		If opt\ShowFPS Then TextEx(20 * MenuScale, opt\GraphicHeight - (30 * MenuScale), "FPS: " + GetFPS())
+	EndIf
+	
+	If opt\ShowFPS
+		Color(255, 255, 255)
+		SetFontEx(fo\FontID[Font_Console])
+		TextEx(20 * MenuScale, opt\GraphicHeight - (30 * MenuScale), "FPS: " + GetFPS())
 	EndIf
 	
 	RenderCursor()
