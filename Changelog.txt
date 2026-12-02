@@ -1,6 +1,7 @@
 {1.6.2}
 
 [Global]
+- Added bold font for item names.
 - Improved achievement tooltips.
 
 [Bug Fixes]
