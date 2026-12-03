@@ -103,6 +103,11 @@ Function RenderAchvIMG%(x%, y%, i%, AchvID$)
 	RenderTiledImageRect(IMG2, 0, 0, 1024, 1024, RectPosX - (2.5 * MenuScale), y - (2.5 * MenuScale), IMGSize + (5 * MenuScale), IMGSize + (5 * MenuScale))
 	DrawBlock(IMG, RectPosX, y)
 	
+	If MouseOn(RectPosX, y, IMGSize, IMGSize)
+		Color(100, 100, 100, 255 * 0.5)
+		Rect(RectPosX, y, IMGSize, IMGSize)
+	EndIf
+	
 	CatchErrors("Uncaught: RenderAchvIMG()")
 End Function
 
