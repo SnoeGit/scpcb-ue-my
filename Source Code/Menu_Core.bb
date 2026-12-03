@@ -2523,7 +2523,7 @@ Function UpdatePauseMenu%()
 				ShouldDeleteGadgets = True
 			EndIf
 		ElseIf igm\AchievementsMenu > 0 And igm\OptionsMenu <= 0 And igm\QuitMenu <= 0
-			If UpdateMenuButton(x + (101 * MenuScale), y + 345 * MenuScale, 230 * MenuScale, 60 * MenuScale, GetLocalString("menu", "back"), Font_Default_Big)
+			If UpdateMenuButton(x + (101 * MenuScale), y + 455 * MenuScale, 230 * MenuScale, 60 * MenuScale, GetLocalString("menu", "back"), Font_Default_Big)
 				igm\AchievementsMenu = 0
 				igm\OptionsMenu = 0
 				igm\QuitMenu = 0
@@ -2532,21 +2532,21 @@ Function UpdatePauseMenu%()
 			EndIf
 			
 			If igm\AchievementsMenu > 0
-				If igm\AchievementsMenu <= Floor(Float(S2IMapSize(AchievementsIndex) - 1) / 12.0)
-					If UpdateMenuButton(x + (341 * MenuScale), y + (345 * MenuScale), 60 * MenuScale, 60 * MenuScale, ">", Font_Default_Big)
+				If igm\AchievementsMenu <= Floor(Float(S2IMapSize(AchievementsIndex) - 1) / 16.0)
+					If UpdateMenuButton(x + (341 * MenuScale), y + (455 * MenuScale), 60 * MenuScale, 60 * MenuScale, ">", Font_Default_Big)
 						igm\AchievementsMenu = igm\AchievementsMenu + 1
 						ShouldDeleteGadgets = True
 					EndIf
 				Else
-					UpdateMenuButton(x + (341 * MenuScale), y + (345 * MenuScale), 60 * MenuScale, 60 * MenuScale, ">", Font_Default_Big, False, True)
+					UpdateMenuButton(x + (341 * MenuScale), y + (455 * MenuScale), 60 * MenuScale, 60 * MenuScale, ">", Font_Default_Big, False, True)
 				EndIf
 				If igm\AchievementsMenu > 1
-					If UpdateMenuButton(x + (31 * MenuScale), y + (345 * MenuScale), 60 * MenuScale, 60 * MenuScale, "<", Font_Default_Big)
+					If UpdateMenuButton(x + (31 * MenuScale), y + (455 * MenuScale), 60 * MenuScale, 60 * MenuScale, "<", Font_Default_Big)
 						igm\AchievementsMenu = igm\AchievementsMenu - 1
 						ShouldDeleteGadgets = True
 					EndIf
 				Else
-					UpdateMenuButton(x + (31 * MenuScale), y + (345 * MenuScale), 60 * MenuScale, 60 * MenuScale, "<", Font_Default_Big, False, True)
+					UpdateMenuButton(x + (31 * MenuScale), y + (455 * MenuScale), 60 * MenuScale, 60 * MenuScale, "<", Font_Default_Big, False, True)
 				EndIf
 			EndIf
 		Else
@@ -3034,20 +3034,20 @@ Function RenderPauseMenu%()
 				Local Achievements% = JsonGetArray(JsonGetValue(AchievementsArray, "achievements"))
 				Local AchvXIMG% = x + (22 * MenuScale)
 				Local SeparationConst% = 101 * MenuScale
-				Local ArraySize% = ((igm\AchievementsMenu - 1) * 12)
+				Local ArraySize% = ((igm\AchievementsMenu - 1) * 16)
 				Local AchvIndexSize% = S2IMapSize(AchievementsIndex)
 				
-				For i = 0 To 11
+				For i = 0 To 15
 					If i + ArraySize < AchvIndexSize
-						RenderAchvIMG(AchvXIMG, y + ((i / 4) * 120 * MenuScale), i, JsonGetString(JsonGetValue(JsonGetArrayValue(Achievements, i + ((igm\AchievementsMenu - 1) * 12)), "id")))
+						RenderAchvIMG(AchvXIMG, y + ((i / 4) * 101 * MenuScale), i, JsonGetString(JsonGetValue(JsonGetArrayValue(Achievements, i + ((igm\AchievementsMenu - 1) * 16)), "id")))
 					Else
 						Exit
 					EndIf
 				Next
-				For i = 0 To 11
+				For i = 0 To 15
 					If i + ArraySize < AchvIndexSize
-						If MouseOn(AchvXIMG + ((i Mod 4) * SeparationConst), y + ((i / 4) * 120 * MenuScale), 85 * MenuScale, 85 * MenuScale)
-							AchievementTooltip(JsonGetString(JsonGetValue(JsonGetArrayValue(Achievements, i + ((igm\AchievementsMenu - 1) * 12)), "id")))
+						If MouseOn(AchvXIMG + ((i Mod 4) * SeparationConst), y + ((i / 4) * 101 * MenuScale), 85 * MenuScale, 85 * MenuScale)
+							AchievementTooltip(JsonGetString(JsonGetValue(JsonGetArrayValue(Achievements, i + ((igm\AchievementsMenu - 1) * 16)), "id")))
 							Exit
 						EndIf
 					Else
