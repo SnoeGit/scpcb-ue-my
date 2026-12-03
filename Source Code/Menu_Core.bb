@@ -2709,7 +2709,7 @@ Function RenderPauseMenu%()
 		If igm\AchievementsMenu <= 0 And igm\OptionsMenu > 0 And igm\QuitMenu <= 0
 			If igm\OptionsMenu > 1
 				Local tX# = mo\Viewport_Center_X + (Width / 2)
-				Local tY# = y
+				Local tY# = y - (32 * MenuScale)
 				Local tW# = 400.0 * MenuScale
 				Local tH# = 150.0 * MenuScale
 				Local MouseOnCoord% = 20 * MenuScale
@@ -4630,7 +4630,7 @@ Function RenderOptionsTooltip%(x%, y%, Width%, Height%, Option%, Value# = 0.0)
 	
 	SetFontEx(fo\FontID[Font_Default])
 	Color(255, 255, 255)
-	Select Lower(Option)
+	Select Option
 			; ~ [GRAPHICS]
 		Case Tooltip_BumpMapping
 			;[Block]
