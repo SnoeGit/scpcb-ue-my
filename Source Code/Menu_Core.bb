@@ -1141,6 +1141,11 @@ Function RenderMainMenu%()
 					
 					SetFontEx(fo\FontID[Font_Default])
 					
+					tX = x + Width
+					tY = y
+					tW = 400 * MenuScale
+					tH = 150 * MenuScale
+					
 					TextEx(x + (20 * MenuScale), y + (25 * MenuScale), GetLocalString("menu", "new.name"))
 					
 					If SelectedCustomMap = Null
@@ -1172,53 +1177,72 @@ Function RenderMainMenu%()
 					Color(255, 255, 255)
 					RenderFrame(x + (150 * MenuScale), y + (170 * MenuScale), 410 * MenuScale, 160 * MenuScale)
 					
+					Local DifficultySetting%
+					
 					If SelectedDifficulty\Customizable
 						; ~ Save type
 						Select SelectedDifficulty\SaveType
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ANYWHERE
 								;[Block]
 								TempStr = GetLocalString("menu", "new.saveany")
+								DifficultySetting = Tooltip_SaveType1
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ON_SCREENS
 								;[Block]
 								TempStr = GetLocalString("menu", "new.savescreen")
+								DifficultySetting = Tooltip_SaveType2
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ON_QUIT
 								;[Block]
 								TempStr = GetLocalString("menu", "new.savequit")
+								DifficultySetting = Tooltip_SaveType3
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_NO_SAVES
 								;[Block]
 								TempStr = GetLocalString("menu", "new.saveno")
+								DifficultySetting = Tooltip_SaveType4
 								;[End Block]
 						End Select
 						TextEx(x + (200 * MenuScale), y + (186 * MenuScale), GetLocalString("menu", "new.savetype") + " " + TempStr)
 						
+						If MouseOn(x + (160 * MenuScale), y + (180 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
+						
 						; ~ Aggressive NPCs
 						TextEx(x + (200 * MenuScale), y + (215 * MenuScale), GetLocalString("menu", "new.dangernpc"))
+						
+						If MouseOn(x + (160 * MenuScale), y + (210 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, Tooltip_AggressiveNPCs)
+						
 						; ~ Inventory slots
 						TextEx(x + (200 * MenuScale), y + (246 * MenuScale), Format(GetLocalString("menu", "new.invslots"), SelectedDifficulty\InventorySlots))
+						
+						If MouseOn(x + (160 * MenuScale), y + (240 * MenuScale), 20 * MenuScale, 20 * MenuScale) Lor MouseOn(x + (405 * MenuScale), y + (240 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, Tooltip_InventorySlots)
 						
 						; ~ Other factor's difficulty
 						Select SelectedDifficulty\OtherFactors
 							Case DIFFICULTY_FACTOR_EASY
 								;[Block]
 								TempStr = GetLocalString("menu", "new.easy")
+								DifficultySetting = Tooltip_OtherFactors1
 								;[End Block]
 							Case DIFFICULTY_FACTOR_NORMAL
 								;[Block]
 								TempStr = GetLocalString("menu", "new.normal")
+								DifficultySetting = Tooltip_OtherFactors2
 								;[End Block]
 							Case DIFFICULTY_FACTOR_HARD
 								;[Block]
 								TempStr = GetLocalString("menu", "new.hard")
+								DifficultySetting = Tooltip_OtherFactors3
 								;[End Block]
 							Case DIFFICULTY_FACTOR_EXTREME
 								;[Block]
 								TempStr = GetLocalString("menu", "new.extreme")
+								DifficultySetting = Tooltip_OtherFactors4
 								;[End Block]
 						End Select
 						TextEx(x + (200 * MenuScale), y + (276 * MenuScale), Format(GetLocalString("menu", "new.factors"), TempStr))
+						
+						If MouseOn(x + (160 * MenuScale), y + (270 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
 					Else
 						RowText(SelectedDifficulty\Description, x + (160 * MenuScale), y + (180 * MenuScale), 390 * MenuScale, 140 * MenuScale)
 						RenderFrame(x + (584 * MenuScale), y + (50 * MenuScale), 360 * MenuScale, 90 * MenuScale)
@@ -4307,6 +4331,92 @@ Function GetLineAmount%(Txt$, W%, H%, Leading# = 1.0)
 		If ((LinesShown + 1) * Height) > H Then Exit ; ~ The next line would be too tall, so leave
 	Wend
 	Return(LinesShown + 1)
+End Function
+
+Enum CustomDifficultyTooltips
+Tooltip_SaveType1
+Tooltip_SaveType2
+Tooltip_SaveType3
+Tooltip_SaveType4
+Tooltip_AggressiveNPCs
+Tooltip_InventorySlots
+Tooltip_OtherFactors1
+Tooltip_OtherFactors2
+Tooltip_OtherFactors3
+Tooltip_OtherFactors4
+End Enum
+
+Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
+	Local fX# = x + (6.0 * MenuScale)
+	Local fY# = y + (6.0 * MenuScale)
+	Local fW# = Width - (12.0 * MenuScale)
+	Local fH# = Height - (12.0 * MenuScale)
+	Local Lines% = 0, Lines2% = 0
+	Local Txt$ = "", Txt2$ = ""
+	Local R% = 0, G% = 0, B% = 0
+	
+	SetFontEx(fo\FontID[Font_Default])
+	Color(255, 255, 255)
+	Select Setting
+		Case Tooltip_SaveType1
+			;[Block]
+			Txt = "You can save the game anywhere, at any time."
+			;[End Block]
+		Case Tooltip_SaveType2
+			;[Block]
+			Txt = "You can save the game only on lit up monitors."
+			;[End Block]
+		Case Tooltip_SaveType3
+			;[Block]
+			Txt = "You can save only on quit."
+			;[End Block]
+		Case Tooltip_SaveType4
+			;[Block]
+			Txt = "You're not allowed to save."
+			;[End Block]
+		Case Tooltip_AggressiveNPCs
+			;[Block]
+			Txt = "Toggles aggressive NPCs."
+			;[End Block]
+		Case Tooltip_InventorySlots
+			;[Block]
+			Txt = "Toggles the amount of inventory slots."
+			;[End Block]
+		Case Tooltip_OtherFactors1
+			;[Block]
+			Txt = "Factor: Easy"
+			;[End Block]
+		Case Tooltip_OtherFactors2
+			;[Block]
+			Txt = "Factor: Normal"
+			;[End Block]
+		Case Tooltip_OtherFactors3
+			;[Block]
+			Txt = "Factor: Hard"
+			;[End Block]
+		Case Tooltip_OtherFactors4
+			;[Block]
+			Txt = "Factor: Extreme"
+			;[End Block]
+	End Select
+	
+	Lines = GetLineAmount(Txt, fW, fH)
+	
+	Local StringHeightTxt% = StringHeight(Txt) * Lines
+	Local CoordEx% = (10 + Lines) * MenuScale
+	
+	If Txt2 = ""
+		RenderFrame(x, y, Width, StringHeightTxt + CoordEx)
+	Else
+		Lines2 = GetLineAmount(Txt2, fW, fH)
+		RenderFrame(x, y, Width, (StringHeightTxt + CoordEx) + (StringHeight(Txt2) * Lines2) + (10 + Lines2) * MenuScale)
+	EndIf
+	RowText(Txt, fX, fY, fW, fH)
+	If Txt2 <> ""
+		Color(R, G, B)
+		RowText(Txt2, fX, fY + StringHeightTxt + (5 + Lines) * MenuScale, fW, fH)
+		Color(255, 255, 255)
+	EndIf
 End Function
 
 Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
