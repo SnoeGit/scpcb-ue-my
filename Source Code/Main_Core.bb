@@ -5202,8 +5202,14 @@ Function RenderGUI%()
 			EndIf
 			If OtherOpen\SecondInv[n] <> Null And SelectedItem <> OtherOpen\SecondInv[n]
 				If IsMouseOn = n
-					ShowItemDesc = OtherOpen\SecondInv[n]\ItemTemplate\ID
-					ItName = OtherOpen\SecondInv[n]\ItemTemplate\DisplayName
+					If opt\SmoothBars
+						ShowItemDesc = OtherOpen\SecondInv[n]\ItemTemplate\ID
+						ItName = OtherOpen\SecondInv[n]\ItemTemplate\DisplayName
+					Else
+						SetFontEx(fo\FontID[Font_Default])
+						Color(255, 255, 255)
+						TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), OtherOpen\SecondInv[n]\ItemTemplate\DisplayName, True)
+					EndIf
 				EndIf
 			EndIf
 			
@@ -5374,8 +5380,14 @@ Function RenderGUI%()
 			If Inventory(n) <> Null And SelectedItem <> Inventory(n)
 				If IsMouseOn = n
 					If SelectedItem = Null
-						ShowItemDesc = Inventory(n)\ItemTemplate\ID
-						ItName = Inventory(n)\DisplayName
+						If opt\SmoothBars
+							ShowItemDesc = Inventory(n)\ItemTemplate\ID
+							ItName = Inventory(n)\DisplayName
+						Else
+							SetFontEx(fo\FontID[Font_Default])
+							Color(255, 255, 255)
+							TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), Inventory(n)\DisplayName, True)
+						EndIf
 					EndIf
 				EndIf
 			EndIf
