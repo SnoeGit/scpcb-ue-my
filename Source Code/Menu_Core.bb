@@ -3025,6 +3025,8 @@ Function RenderPauseMenu%()
 				For i = 0 To 11
 					If i + ArraySize < AchvIndexSize
 						If MouseOn(AchvXIMG + ((i Mod 4) * SeparationConst), y + ((i / 4) * 120 * MenuScale), 85 * MenuScale, 85 * MenuScale)
+							Color(100, 100, 100, 255 * 0.5)
+							Rect(AchvXIMG + ((i Mod 4) * SeparationConst), y + ((i / 4) * 120 * MenuScale), 85 * MenuScale, 85 * MenuScale)
 							AchievementTooltip(JsonGetString(JsonGetValue(JsonGetArrayValue(Achievements, i + ((igm\AchievementsMenu - 1) * 12)), "id")))
 							Exit
 						EndIf
