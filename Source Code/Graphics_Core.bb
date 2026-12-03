@@ -1,12 +1,97 @@
-Global FresizeImage%, FresizeTexture%, FresizeTexture2%
-Global FresizeCam%
-
-Global ResizeQuad%, ResizeTexture%, ResizeImageCamera%
+Global ResizeQuad%, ResizeTexture%
 
 Global SMALLEST_POWER_TWO#
 Global SMALLEST_POWER_TWO_HALF#
 
 Global GammaEffect%
+
+Global PostEffectQuad%, QuadCamera%, PostEffect%
+
+Global ScreenTexture%
+
+Function InitFastResize%()
+	ResizeTexture = CreateTexture(SMALLEST_POWER_TWO, SMALLEST_POWER_TWO, 1 + 2 + 256 + 1024)
+	InitPostProcess()
+End Function
+
+Function InitPostProcess%()
+    ScreenTexture = CreateTexture(opt\GraphicWidth, opt\GraphicHeight, 1 + 1024)
+	
+	GammaEffect = LoadEffect("GFX\Shaders\Gamma.fx")
+	
+    SetEffectVector(GammaEffect, "ScreenSize", GraphicWidthFloat, GraphicHeightFloat, 0, 0)
+	
+    PostEffectQuad = CreateFullscreenQuad()
+    EntityOrder(PostEffectQuad, 10000000)
+    EntityBlend(PostEffectQuad, 1)
+    HideEntity(PostEffectQuad)
+	
+    QuadCamera = CreateCamera()
+    CameraProjMode(QuadCamera, 2)
+    CameraZoom(QuadCamera, 0.1)
+    CameraClsMode(QuadCamera, 0, 0)
+    CameraRange(QuadCamera, 0.1, 1.5)
+    MoveEntity(QuadCamera, 0, 0, 10000)
+    HideEntity(QuadCamera)
+	
+    Local Aspect# = GraphicWidthFloat / GraphicHeightFloat
+    Local ScaleX# = 1.0
+    Local ScaleY# = 1.0 / Aspect
+	
+    ScaleEntity(PostEffectQuad, ScaleX, ScaleY, 1.0)
+    PositionEntity(PostEffectQuad, -0.001, 0, 1.0001)
+	
+    CameraViewport(QuadCamera, 0, 0, opt\GraphicWidth, opt\GraphicHeight)
+	
+    PostEffect = 0
+End Function
+
+Function CreateFullscreenQuad%(Parent% = 0)
+    Local Quad% = CreateMesh(Parent)
+    Local SF% = CreateSurface(Quad)
+    AddVertex(SF, -1.0, 1.0, 0.0, 0.0, 0.0)
+    AddVertex(SF, 1.0, 1.0, 0.0, 1.0, 0.0)
+    AddVertex(SF, -1.0, -1.0, 0.0, 0.0, 1.0)
+    AddVertex(SF, 1.0, -1.0, 0.0, 1.0, 1.0)
+    AddTriangle(SF, 0, 1, 2)
+    AddTriangle(SF, 3, 2, 1)
+    UpdateNormals(Quad)
+    EntityFX(Quad, 1 + 32)
+    Return Quad
+End Function
+
+Function RenderEffectQuad%(Effect%, Buffer%, Technique$, Blend% = 0)
+    CopyRect(0, 0, opt\GraphicWidth, opt\GraphicHeight, 0, 0, BackBuffer(), TextureBuffer(ScreenTexture))
+	
+    SetEffectTexture(Effect, "SceneTex", ScreenTexture)
+	
+    SetQuadEffect(Effect)
+    ShowEntity(PostEffectQuad)
+    EntityBlend(PostEffectQuad, Blend)
+	
+    SetBuffer(Buffer)
+	
+    CameraViewport(QuadCamera, 0, 0, opt\GraphicWidth, opt\GraphicHeight)
+    RenderEntity(PostEffectQuad, QuadCamera)
+	
+    HideEntity(PostEffectQuad)
+End Function
+
+Function SetQuadEffect%(Effect%)
+	If PostEffect = Effect Then Return
+	SetEntityEffect(PostEffectQuad, Effect)
+	PostEffect = Effect
+End Function
+
+Function ProcessGammaEffect%(Gamma#)
+    SetEffectFloat(GammaEffect, "gammaValue", Lerp(Gamma, 1.0, 0.3))
+    RenderEffectQuad(GammaEffect, BackBuffer(), "Main")
+End Function
+
+Function UpdatePostProcess%()
+	If opt\ScreenGamma <> 1.0 Then ProcessGammaEffect(opt\ScreenGamma / 1.4)
+	AntiAlias(opt\AntiAliasing)
+End Function
 
 Function CreateQuad%()
 	Local Quad% = CreateMesh()
@@ -20,69 +105,6 @@ Function CreateQuad%()
 	AddTriangle(SF, v0, v2, v3)
 	UpdateNormals(Quad)
 	Return(Quad)
-End Function
-
-Function InitFastResize%()
-	; ~ Create and configure a camera
-	Local Cam% = CreateCamera()
-	
-	CameraProjMode(Cam, 2)
-	CameraZoom(Cam, 0.1)
-	CameraClsMode(Cam, 0, 0)
-	CameraRange(Cam, 0.1, 1.5)
-	MoveEntity(Cam, 0.0, 0.0, -10000.0)
-	
-	FresizeCam = Cam
-	
-	; ~ Create and configure a sprite
-	Local SPR% = CreateMesh(Cam)
-	Local SF% = CreateSurface(SPR)
-	
-	AddVertex(SF, -1.0, 1.0, 0.0, 0.0, 0.0)
-	AddVertex(SF, 1.0, 1.0, 0.0, 1.0, 0.0)
-	AddVertex(SF, -1.0, -1.0, 0.0, 0, 1.0)
-	AddVertex(SF, 1.0, -1.0, 0.0, 1.0, 1.0)
-	AddTriangle(SF, 0, 1, 2)
-	AddTriangle(SF, 3, 2, 1)
-	EntityFX(SPR, 17)
-	ScaleEntity(SPR, SMALLEST_POWER_TWO / GraphicWidthFloat, SMALLEST_POWER_TWO / GraphicHeightFloat, 1.0)
-	PositionEntity(SPR, 0.0, 0.0, 1.0001)
-	EntityOrder(SPR, -100001)
-	EntityBlend(SPR, 1)
-	FresizeImage = SPR
-	
-	; ~ Create texture and associate it with the sprite
-	FresizeTexture = CreateTexture(SMALLEST_POWER_TWO, SMALLEST_POWER_TWO, 1 + 256)
-	FresizeTexture2 = CreateTexture(SMALLEST_POWER_TWO, SMALLEST_POWER_TWO, 1 + 256)
-	TextureBlend(FresizeTexture2, 3)
-	SetBuffer(TextureBuffer(FresizeTexture2))
-	ClsColor(0, 0, 0)
-	Cls()
-	SetBuffer(BackBuffer())
-	EntityTexture(SPR, FresizeTexture, 0, 0)
-	EntityTexture(SPR, FresizeTexture2, 0, 1)
-	
-	; ~ Hide the camera until needed
-	HideEntity(FresizeCam)
-	
-	; ~ Create another texture for image scaling
-	ResizeTexture = CreateTexture(Max(SMALLEST_POWER_TWO, 2048.0), Max(SMALLEST_POWER_TWO, 2048.0), 16 + 32 + 256)
-	
-	ResizeImageCamera = CreateCamera()
-	CameraRange(ResizeImageCamera, 0.1, 1.5)
-	TranslateEntity(ResizeImageCamera, (1.0 / Float(TextureWidth(ResizeTexture))), -(1.0 / Float(TextureHeight(ResizeTexture))), -1.0)
-	
-	ResizeQuad = CreateQuad()
-	EntityTexture(ResizeQuad, ResizeTexture)
-	EntityFX(ResizeQuad, 1)
-	EntityParent(ResizeQuad, ResizeImageCamera)
-	MoveEntity(ResizeImageCamera, 0.0, 0.0, -10000.0)
-	HideEntity(ResizeImageCamera)
-
-	If GammaEffect = 0
-		GammaEffect = LoadEffect("GFX\Shaders\Gamma.fx")
-		If GammaEffect = 0 Then RuntimeErrorEx(Format(GetLocalString("runerr", "effect.failed.load"), "Gamma.fx"))
-	EndIf
 End Function
 
 Function Graphics3DEx%(Width%, Height%, Depth% = 32, Mode% = 2)
@@ -118,70 +140,6 @@ Function ResizeImageEx%(SrcImage%, ScaleX#, ScaleY#)
 	Return(SrcImage)
 End Function
 
-Function RenderImage(WidthScale#, HeightScale#)
-	If Camera <> 0 Then HideEntity(Camera)
-	WireFrame(0)
-	ScaleEntity(ResizeQuad, WidthScale, HeightScale, 0.01)
-	ShowEntity(ResizeImageCamera)
-	RenderWorld()
-	HideEntity(ResizeImageCamera)
-	WireFrame(WireFrameState)
-	If Camera <> 0 Then ShowEntity(Camera)
-End Function
-
-Function RescaleTexture%(SrcTexture%, ScaleX#, ScaleY#, Flags% = 1)
-    Local SrcWidth%  = TextureWidth(SrcTexture)
-    Local SrcHeight% = TextureHeight(SrcTexture)
-    Local DestWidth%  = Floor(SrcWidth * ScaleX)
-    Local DestHeight% = Floor(SrcHeight * ScaleY)
-    
-    Local DestTexture% = CreateTexture(DestWidth, DestHeight, Flags)
-    
-    CopyRectStretch(0, 0, SrcWidth, SrcHeight, 0, 0, DestWidth, DestHeight, TextureBuffer(SrcTexture), TextureBuffer(DestTexture))
-    
-    FreeTexture(SrcTexture)
-    Return(DestTexture)
-End Function
-
-Function ScaleRender%(x#, y#, HeightScale# = 1.0, WidthScale# = 1.0)
-	If Camera <> 0 Then HideEntity(Camera)
-	WireFrame(0)
-	ShowEntity(FresizeImage)
-	ScaleEntity(FresizeImage, HeightScale, WidthScale, 1.0)
-	PositionEntity(FresizeImage, x, y, 1.0001)
-	ShowEntity(FresizeCam)
-	RenderWorld()
-	HideEntity(FresizeCam)
-	HideEntity(FresizeImage)
-	WireFrame(WireFrameState)
-	If Camera <> 0 Then ShowEntity(Camera)
-End Function
-
-Function RenderGamma%()
-	If opt\ScreenGamma = 1.0 Then Return
-
-	Local RenderScale# = 1.0 / GraphicWidthFloat
-	Local Ratio# = SMALLEST_POWER_TWO / GraphicWidthFloat
-
-	CopyRect(0, 0, opt\GraphicWidth, opt\GraphicHeight, SMALLEST_POWER_TWO_HALF - mo\Viewport_Center_X, SMALLEST_POWER_TWO_HALF - mo\Viewport_Center_Y, BackBuffer(), TextureBuffer(FresizeTexture))
-
-	SetEntityEffect(FresizeImage, GammaEffect)
-	SetEffectFloat(GammaEffect, "gammaValue", opt\ScreenGamma)
-	SetEffectTexture(GammaEffect, "SceneTex", FresizeTexture)
-
-	EntityFX(FresizeImage, 1)
-	EntityBlend(FresizeImage, 1)
-	EntityAlpha(FresizeImage, 1.0)
-
-	ScaleRender(-RenderScale, RenderScale, Ratio, Ratio)
-
-	SetEntityEffect(FresizeImage, 0)
-
-	EntityFX(FresizeImage, 1)
-	EntityBlend(FresizeImage, 1)
-	EntityAlpha(FresizeImage, 1.0)
-End Function
-
 Global CurrTrisAmount%
 
 Function RenderWorldEx%(Tween#)
@@ -191,6 +149,8 @@ Function RenderWorldEx%(Tween#)
 	If (Not wi\IsNVGBlinking) Then RenderWorld(Tween)
 	
 	CurrTrisAmount = TrisRendered()
+	
+	UpdatePostProcess()
 	
 	CameraProjMode(ArkBlurCam, 2)
 	CameraProjMode(Camera, 0)

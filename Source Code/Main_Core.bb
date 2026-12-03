@@ -245,8 +245,6 @@ Repeat
 		UpdateGame()
 	EndIf
 	
-	RenderGamma()
-	
 	If KeyHit(key\SCREENSHOT) Then GetScreenshot()
 	
 	Flip(opt\VSync)

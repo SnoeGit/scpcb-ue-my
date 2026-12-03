@@ -3752,10 +3752,6 @@ Function NullGame%(PlayButtonSFX% = True)
 	Next
 	
 	FreeBlur()
-	If FresizeTexture <> 0 Then FreeTexture(FresizeTexture) : FresizeTexture = 0
-	If FresizeTexture2 <> 0 Then FreeTexture(FresizeTexture2) : FresizeTexture2 = 0
-	If FresizeImage <> 0 Then FreeEntity(FresizeImage) : FresizeImage = 0
-	If FresizeCam <> 0 Then FreeEntity(FresizeCam) : FresizeCam = 0
 	
 	RenderTween = 0.0
 	ShouldDisableHUD = False

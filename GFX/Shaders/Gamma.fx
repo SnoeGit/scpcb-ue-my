@@ -13,6 +13,7 @@ sampler SceneSampler = sampler_state
 };
 
 float4x4 WorldViewProj;
+float2 ScreenSize;
 
 struct VS_OUTPUT
 {
@@ -24,7 +25,7 @@ VS_OUTPUT VS_Gamma(float4 Pos : POSITION, float2 Tex : TEXCOORD0)
 {
     VS_OUTPUT Out;
     Out.Position = mul(Pos, WorldViewProj);
-    Out.TexCoord = Tex;
+    Out.TexCoord = Tex + 0.5 / ScreenSize;
     return Out;
 }
 

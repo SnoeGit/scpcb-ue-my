@@ -1983,8 +1983,6 @@ Function RenderLoading%(Percent%, Assets$ = "")
 			RenderLoadingText(mo\Viewport_Center_X, opt\GraphicHeight - (35 * MenuScale), StrTemp, True, True)
 		EndIf
 		
-		RenderGamma()
-		
 		Flip(True)
 		
 		FirstLoop = False

@@ -29,6 +29,14 @@ Function IsEqual%(a#, b#, Value#)
 	Return(Abs(a - b) <= Value)
 End Function
 
+Function Lerp#(a#, b#, f#)
+    Return(a * (1.0 - f) + (b * f))
+End Function
+
+Function Unlerp#(a#, b#, f#)
+	Return((f - a) / (b - a))
+End Function
+
 Function CurveValue#(Value#, Old#, Smooth#)
 	Local Val# = Old + (Value - Old) * (1.0 / Smooth * fps\Factor[0])
 	
