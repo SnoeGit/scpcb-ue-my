@@ -877,9 +877,9 @@ Function UpdateMainMenu%()
 						Local PrevCurrFrameLimit% = opt\CurrFrameLimit > 0.0
 						
 						If UpdateMenuTick(x, y, opt\CurrFrameLimit > 0.0)
-							opt\CurrFrameLimit = UpdateMenuSlideBar(x - (160 * MenuScale), y + (40 * MenuScale), 150 * MenuScale, opt\CurrFrameLimit * 99.0, 2) / 99.0
+							opt\CurrFrameLimit = UpdateMenuSlideBar(x - 160 * MenuScale, y + 40 * MenuScale, 150 * MenuScale, opt\CurrFrameLimit * 100.0, 2) / 100.0
 							opt\CurrFrameLimit = Max(opt\CurrFrameLimit, 0.01)
-							opt\FrameLimit = 19 + (opt\CurrFrameLimit * 100.0)
+							opt\FrameLimit = 20 + (opt\CurrFrameLimit * 280.0)
 							
 							y = y + (80 * MenuScale)
 						Else
@@ -1663,7 +1663,7 @@ Function RenderMainMenu%()
 					If opt\CurrFrameLimit > 0.0
 						Color(255, 255, 0)
 						TextEx(x, y + (45 * MenuScale), opt\FrameLimit + " FPS")
-						If (MouseOn(x + (130 * MenuScale), y + MouseOnCoord * 2, MouseOnCoord * 8.2, MouseOnCoord) And OnSliderID = 0) Lor OnSliderID = 1 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_FrameLimit, opt\FrameLimit)
+						If (MouseOn(x + (130 * MenuScale), y + MouseOnCoord * 2, MouseOnCoord * 8.2, MouseOnCoord) And OnSliderID = 0) Lor OnSliderID = 2 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_FrameLimit, opt\FrameLimit)
 						
 						y = y + (50 * MenuScale)
 					EndIf
@@ -2439,7 +2439,7 @@ Function UpdatePauseMenu%()
 						If UpdateMenuTick(x, y, opt\CurrFrameLimit > 0.0)
 							opt\CurrFrameLimit = UpdateMenuSlideBar(x - (120 * MenuScale), y + (40 * MenuScale), 100 * MenuScale, opt\CurrFrameLimit * 99.0, 2) / 99.0
 							opt\CurrFrameLimit = Max(opt\CurrFrameLimit, 0.01)
-							opt\FrameLimit = 19 + (opt\CurrFrameLimit * 100.0)
+							opt\FrameLimit = 20 + (opt\CurrFrameLimit * 280.0)
 							
 							y = y + (80 * MenuScale)
 						Else
@@ -2963,7 +2963,7 @@ Function RenderPauseMenu%()
 						If opt\CurrFrameLimit > 0.0
 							Color(255, 255, 0)
 							TextEx(x, y + (45 * MenuScale), opt\FrameLimit + " FPS")
-							If (MouseOn(x + (150 * MenuScale), y + (40 * MenuScale), MouseOnCoord * 5.7, MouseOnCoord) And OnSliderID = 0) Lor OnSliderID = 1 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_FrameLimit, opt\FrameLimit)
+							If (MouseOn(x + (150 * MenuScale), y + (40 * MenuScale), MouseOnCoord * 5.7, MouseOnCoord) And OnSliderID = 0) Lor OnSliderID = 2 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_FrameLimit, opt\FrameLimit)
 							RenderMenuSliders()
 							y = y + (50 * MenuScale)
 						EndIf
