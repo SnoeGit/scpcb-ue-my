@@ -1185,24 +1185,21 @@ Function RenderMainMenu%()
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ANYWHERE
 								;[Block]
 								TempStr = GetLocalString("menu", "new.saveany")
-								DifficultySetting = Tooltip_SaveType1
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ON_SCREENS
 								;[Block]
 								TempStr = GetLocalString("menu", "new.savescreen")
-								DifficultySetting = Tooltip_SaveType2
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_SAVE_ON_QUIT
 								;[Block]
 								TempStr = GetLocalString("menu", "new.savequit")
-								DifficultySetting = Tooltip_SaveType3
 								;[End Block]
 							Case DIFFICULTY_SAVE_TYPE_NO_SAVES
 								;[Block]
 								TempStr = GetLocalString("menu", "new.saveno")
-								DifficultySetting = Tooltip_SaveType4
 								;[End Block]
 						End Select
+						DifficultySetting = Tooltip_SaveType
 						TextEx(x + (200 * MenuScale), y + (186 * MenuScale), GetLocalString("menu", "new.savetype") + " " + TempStr)
 						
 						If MouseOn(x + (160 * MenuScale), y + (180 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
@@ -1222,24 +1219,21 @@ Function RenderMainMenu%()
 							Case DIFFICULTY_FACTOR_EASY
 								;[Block]
 								TempStr = GetLocalString("menu", "new.easy")
-								DifficultySetting = Tooltip_OtherFactors1
 								;[End Block]
 							Case DIFFICULTY_FACTOR_NORMAL
 								;[Block]
 								TempStr = GetLocalString("menu", "new.normal")
-								DifficultySetting = Tooltip_OtherFactors2
 								;[End Block]
 							Case DIFFICULTY_FACTOR_HARD
 								;[Block]
 								TempStr = GetLocalString("menu", "new.hard")
-								DifficultySetting = Tooltip_OtherFactors3
 								;[End Block]
 							Case DIFFICULTY_FACTOR_EXTREME
 								;[Block]
 								TempStr = GetLocalString("menu", "new.extreme")
-								DifficultySetting = Tooltip_OtherFactors4
 								;[End Block]
 						End Select
+						DifficultySetting = Tooltip_OtherFactors
 						TextEx(x + (200 * MenuScale), y + (276 * MenuScale), Format(GetLocalString("menu", "new.factors"), TempStr))
 						
 						If MouseOn(x + (160 * MenuScale), y + (270 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
@@ -4334,16 +4328,10 @@ Function GetLineAmount%(Txt$, W%, H%, Leading# = 1.0)
 End Function
 
 Enum CustomDifficultyTooltips
-Tooltip_SaveType1
-Tooltip_SaveType2
-Tooltip_SaveType3
-Tooltip_SaveType4
-Tooltip_AggressiveNPCs
-Tooltip_InventorySlots
-Tooltip_OtherFactors1
-Tooltip_OtherFactors2
-Tooltip_OtherFactors3
-Tooltip_OtherFactors4
+	Tooltip_SaveType
+	Tooltip_AggressiveNPCs
+	Tooltip_InventorySlots
+	Tooltip_OtherFactors
 End Enum
 
 Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
@@ -4358,45 +4346,55 @@ Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
 	SetFontEx(fo\FontID[Font_Default])
 	Color(255, 255, 255)
 	Select Setting
-		Case Tooltip_SaveType1
+		Case Tooltip_SaveType
 			;[Block]
-			Txt = "You can save the game anywhere, at any time."
-			;[End Block]
-		Case Tooltip_SaveType2
-			;[Block]
-			Txt = "You can save the game only on lit up monitors."
-			;[End Block]
-		Case Tooltip_SaveType3
-			;[Block]
-			Txt = "You can save only on quit."
-			;[End Block]
-		Case Tooltip_SaveType4
-			;[Block]
-			Txt = "You're not allowed to save."
+			Select SelectedDifficulty\SaveType
+				Case DIFFICULTY_SAVE_TYPE_SAVE_ANYWHERE
+					;[Block]
+					Txt = "You can save the game anywhere, at any time."
+					;[End Block]
+				Case DIFFICULTY_SAVE_TYPE_SAVE_ON_SCREENS
+					;[Block]
+					Txt = "You can save the game only on lit up monitors."
+					;[End Block]
+				Case DIFFICULTY_SAVE_TYPE_SAVE_ON_QUIT
+					;[Block]
+					Txt = "You can save only on quit. Dying deletes the save file."
+					;[End Block]
+				Case DIFFICULTY_SAVE_TYPE_NO_SAVES
+					;[Block]
+					Txt = "You're not allowed to save. Complete the game in one go."
+					;[End Block]
+			End Select
 			;[End Block]
 		Case Tooltip_AggressiveNPCs
 			;[Block]
-			Txt = "Toggles aggressive NPCs."
+			Txt = "Toggles aggressive NPCs. NPCs will be spawn more frequently and spawn much closer to the player."
 			;[End Block]
 		Case Tooltip_InventorySlots
 			;[Block]
 			Txt = "Toggles the amount of inventory slots."
 			;[End Block]
-		Case Tooltip_OtherFactors1
+		Case Tooltip_OtherFactors
 			;[Block]
-			Txt = "Factor: Easy"
-			;[End Block]
-		Case Tooltip_OtherFactors2
-			;[Block]
-			Txt = "Factor: Normal"
-			;[End Block]
-		Case Tooltip_OtherFactors3
-			;[Block]
-			Txt = "Factor: Hard"
-			;[End Block]
-		Case Tooltip_OtherFactors4
-			;[Block]
-			Txt = "Factor: Extreme"
+			Select SelectedDifficulty\OtherFactors
+				Case DIFFICULTY_FACTOR_EASY
+					;[Block]
+					Txt = "The easiest setting. No modifications to threats and player are done."
+					;[End Block]
+				Case DIFFICULTY_FACTOR_NORMAL
+					;[Block]
+					Txt = "The standard setting. Threats move 10% faster, anomalous effects last 33% longer, deal 15% more damage, and drain sanity 20% faster. You will also blink slightly slightly faster."
+					;[End Block]
+				Case DIFFICULTY_FACTOR_HARD
+					;[Block]
+					Txt = "The more difficult setting. Threats move 20% faster, anomalous effects last 66% longer, deal 30% more damage, and drain sanity 40% faster. You will also blink moderately faster."
+					;[End Block]
+				Case DIFFICULTY_FACTOR_EXTREME
+					;[Block]
+					Txt = "The most brutal setting. Threats move 30% faster, anomalous effects last 100% longer, deal 45% more damage, and drain sanity 60% faster. You will also blink slignificantly faster."
+					;[End Block]
+			End Select
 			;[End Block]
 	End Select
 	
