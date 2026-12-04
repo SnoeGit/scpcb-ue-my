@@ -2,8 +2,10 @@
 
 [Global]
 - Added bold font for certain text.
-- Improved achievement tooltips.
+- Improved achievement menu.
 - Localize item descriptions for translators.
+- Increase framelimit to 300.
+- Added descriptions to the esoteric settings.
 
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
