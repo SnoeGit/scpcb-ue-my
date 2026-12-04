@@ -7029,12 +7029,12 @@ Function UpdateLeave1499%()
 						EndIf
 					EndIf
 				Next
-				For n.NPCs = Each NPCs
-					If (Not n\IsDead) And n\NPCType <> NPCType1048 And n\NPCType <> NPCTypeCockroach
-						PositionEntity(n\Collider, EntityX(n\Collider, True), EntityY(n\Collider, True) + 0.125, EntityZ(n\Collider, True), True)
-						ResetEntity(n\Collider)
-					EndIf
-				Next
+				;For n.NPCs = Each NPCs
+				;	If (Not n\IsDead) And n\NPCType <> NPCType1048 And n\NPCType <> NPCTypeCockroach
+				;		PositionEntity(n\Collider, EntityX(n\Collider, True), EntityY(n\Collider, True) + 0.125, EntityZ(n\Collider, True), True)
+				;		ResetEntity(n\Collider)
+				;	EndIf
+				;Next
 				r1499 = Null
 				fog\FarDist = 6.0
 				ClearFogColor()
