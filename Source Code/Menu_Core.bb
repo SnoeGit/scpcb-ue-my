@@ -1254,7 +1254,7 @@ Function RenderMainMenu%()
 								TempStr = GetLocalString("menu", "new.saveno")
 								;[End Block]
 						End Select
-						TextEx(x + (594 * MenuScale), y + (58 * MenuScale), GetLocalString("menu", "new.savetype") + TempStr)
+						TextEx(x + (594 * MenuScale), y + (58 * MenuScale), GetLocalString("menu", "new.savetype") + " " + TempStr)
 						
 						Select SelectedDifficulty\AggressiveNPCs
 							Case 0
