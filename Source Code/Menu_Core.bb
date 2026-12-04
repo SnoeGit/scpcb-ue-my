@@ -1177,8 +1177,6 @@ Function RenderMainMenu%()
 					Color(255, 255, 255)
 					RenderFrame(x + (150 * MenuScale), y + (170 * MenuScale), 410 * MenuScale, 160 * MenuScale)
 					
-					Local DifficultySetting%
-					
 					If SelectedDifficulty\Customizable
 						; ~ Save type
 						Select SelectedDifficulty\SaveType
@@ -1199,10 +1197,9 @@ Function RenderMainMenu%()
 								TempStr = GetLocalString("menu", "new.saveno")
 								;[End Block]
 						End Select
-						DifficultySetting = Tooltip_SaveType
 						TextEx(x + (200 * MenuScale), y + (186 * MenuScale), GetLocalString("menu", "new.savetype") + " " + TempStr)
 						
-						If MouseOn(x + (160 * MenuScale), y + (180 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
+						If MouseOn(x + (160 * MenuScale), y + (180 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, Tooltip_SaveType)
 						
 						; ~ Aggressive NPCs
 						TextEx(x + (200 * MenuScale), y + (215 * MenuScale), GetLocalString("menu", "new.dangernpc"))
@@ -1233,10 +1230,9 @@ Function RenderMainMenu%()
 								TempStr = GetLocalString("menu", "new.extreme")
 								;[End Block]
 						End Select
-						DifficultySetting = Tooltip_OtherFactors
 						TextEx(x + (200 * MenuScale), y + (276 * MenuScale), Format(GetLocalString("menu", "new.factors"), TempStr))
 						
-						If MouseOn(x + (160 * MenuScale), y + (270 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, DifficultySetting)
+						If MouseOn(x + (160 * MenuScale), y + (270 * MenuScale), 20 * MenuScale, 20 * MenuScale) Then RenderCustomDifficultyTooltip(tX, tY, tW, tH, Tooltip_OtherFactors)
 					Else
 						RowText(SelectedDifficulty\Description, x + (160 * MenuScale), y + (180 * MenuScale), 390 * MenuScale, 140 * MenuScale)
 						RenderFrame(x + (584 * MenuScale), y + (50 * MenuScale), 360 * MenuScale, 90 * MenuScale)
