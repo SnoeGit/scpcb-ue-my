@@ -13,6 +13,7 @@
 - Fixed muffled audio during endings if headphones were worn.
 - Fixed missing descriptions for items.
 - Fixed item overlays continuing to display during an ending.
+- Fixed gamma affecting the menus.
 
 {1.6.1}
 
