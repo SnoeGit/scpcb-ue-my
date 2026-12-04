@@ -89,7 +89,7 @@ Function ProcessGammaEffect%(Gamma#)
 End Function
 
 Function UpdatePostProcess%()
-	If opt\ScreenGamma <> 1.0 Then ProcessGammaEffect(opt\ScreenGamma / 1.4)
+	If opt\ScreenGamma <> 1.0 Then ProcessGammaEffect(opt\ScreenGamma)
 	AntiAlias(opt\AntiAliasing)
 End Function
 
