@@ -4335,9 +4335,8 @@ Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
 	Local fY# = y + (6.0 * MenuScale)
 	Local fW# = Width - (12.0 * MenuScale)
 	Local fH# = Height - (12.0 * MenuScale)
-	Local Lines% = 0, Lines2% = 0
-	Local Txt$ = "", Txt2$ = ""
-	Local R% = 0, G% = 0, B% = 0
+	Local Lines% = 0
+	Local Txt$ = ""
 	
 	SetFontEx(fo\FontID[Font_Default])
 	Color(255, 255, 255)
@@ -4347,48 +4346,48 @@ Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
 			Select SelectedDifficulty\SaveType
 				Case DIFFICULTY_SAVE_TYPE_SAVE_ANYWHERE
 					;[Block]
-					Txt = "You can save the game anywhere, at any time."
+					Txt = GetLocalString("menu", "esoteric.savetype.1")
 					;[End Block]
 				Case DIFFICULTY_SAVE_TYPE_SAVE_ON_SCREENS
 					;[Block]
-					Txt = "You can save the game only on lit up monitors."
+					Txt = GetLocalString("menu", "esoteric.savetype.2")
 					;[End Block]
 				Case DIFFICULTY_SAVE_TYPE_SAVE_ON_QUIT
 					;[Block]
-					Txt = "You can save only on quit. Dying deletes the save file."
+					Txt = GetLocalString("menu", "esoteric.savetype.3")
 					;[End Block]
 				Case DIFFICULTY_SAVE_TYPE_NO_SAVES
 					;[Block]
-					Txt = "You're not allowed to save. Complete the game in one go."
+					Txt = GetLocalString("menu", "esoteric.savetype.4")
 					;[End Block]
 			End Select
 			;[End Block]
 		Case Tooltip_AggressiveNPCs
 			;[Block]
-			Txt = "Toggles aggressive NPCs. NPCs will be spawn more frequently and spawn much closer to the player."
+			Txt = GetLocalString("menu", "esoteric.dangernpc")
 			;[End Block]
 		Case Tooltip_InventorySlots
 			;[Block]
-			Txt = "Toggles the amount of inventory slots."
+			Txt = GetLocalString("menu", "esoteric.invslots")
 			;[End Block]
 		Case Tooltip_OtherFactors
 			;[Block]
 			Select SelectedDifficulty\OtherFactors
 				Case DIFFICULTY_FACTOR_EASY
 					;[Block]
-					Txt = "The easiest setting. No modifications to threats and player are done."
+					Txt = GetLocalString("menu", "esoteric.otherfactors.1")
 					;[End Block]
 				Case DIFFICULTY_FACTOR_NORMAL
 					;[Block]
-					Txt = "The standard setting. Threats move 10% faster, anomalous effects last 33% longer, deal 15% more damage, and drain sanity 20% faster. You will also blink slightly slightly faster."
+					Txt = GetLocalString("menu", "esoteric.otherfactors.2")
 					;[End Block]
 				Case DIFFICULTY_FACTOR_HARD
 					;[Block]
-					Txt = "The more difficult setting. Threats move 20% faster, anomalous effects last 66% longer, deal 30% more damage, and drain sanity 40% faster. You will also blink moderately faster."
+					Txt = GetLocalString("menu", "esoteric.otherfactors.3")
 					;[End Block]
 				Case DIFFICULTY_FACTOR_EXTREME
 					;[Block]
-					Txt = "The most brutal setting. Threats move 30% faster, anomalous effects last 100% longer, deal 45% more damage, and drain sanity 60% faster. You will also blink slignificantly faster."
+					Txt = GetLocalString("menu", "esoteric.otherfactors.4")
 					;[End Block]
 			End Select
 			;[End Block]
@@ -4399,18 +4398,8 @@ Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
 	Local StringHeightTxt% = StringHeight(Txt) * Lines
 	Local CoordEx% = (10 + Lines) * MenuScale
 	
-	If Txt2 = ""
-		RenderFrame(x, y, Width, StringHeightTxt + CoordEx)
-	Else
-		Lines2 = GetLineAmount(Txt2, fW, fH)
-		RenderFrame(x, y, Width, (StringHeightTxt + CoordEx) + (StringHeight(Txt2) * Lines2) + (10 + Lines2) * MenuScale)
-	EndIf
+	RenderFrame(x, y, Width, StringHeightTxt + CoordEx)
 	RowText(Txt, fX, fY, fW, fH)
-	If Txt2 <> ""
-		Color(R, G, B)
-		RowText(Txt2, fX, fY + StringHeightTxt + (5 + Lines) * MenuScale, fW, fH)
-		Color(255, 255, 255)
-	EndIf
 End Function
 
 Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
