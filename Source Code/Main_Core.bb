@@ -3825,80 +3825,64 @@ Function UpdateUseItem%(item.Items)
 		Case it_syringe
 			;[Block]
 			If CanUseItem(True, True)
-				me\CurrSpeed = CurveValue(0.0, me\CurrSpeed, 10.0)
-				item\UsageTimer = Min(item\UsageTimer + (fps\Factor[0] / (0.5 * (1.0 + (I_1025\State[6] > 0.0)))), 100.0)
-				If item\UsageTimer = 100.0
-					me\HealTimer = Rnd(20.0, 30.0)
-					me\StaminaEffect = 0.7
-					me\StaminaEffectTimer = Rand(40.0, 60.0)
-					me\Stamina = Min(me\Stamina + 25.0, 100.0)
-					
-					CreateMsg(GetLocalString("msg", "syringe_1"))
-					RemoveItem(SelectedItem)
-				EndIf
+				me\HealTimer = Rnd(20.0, 30.0)
+				me\StaminaEffect = 0.7
+				me\StaminaEffectTimer = Rand(40.0, 60.0)
+				me\Stamina = Min(me\Stamina + 25.0, 100.0)
+				
+				CreateMsg(GetLocalString("msg", "syringe_1"))
+				RemoveItem(SelectedItem)
 			EndIf
 			;[End Block]
 		Case it_finesyringe
 			;[Block]
 			If CanUseItem(True, True)
-				me\CurrSpeed = CurveValue(0.0, me\CurrSpeed, 10.0)
-				item\UsageTimer = Min(item\UsageTimer + (fps\Factor[0] / (0.5 * (1.0 + (I_1025\State[6] > 0.0)))), 100.0)
-				If item\UsageTimer = 100.0
-					me\HealTimer = Rnd(30.0, 40.0)
-					me\StaminaEffect = 0.5
-					me\StaminaEffectTimer = Rnd(60.0, 80.0)
-					me\Stamina = Min(me\Stamina + 50.0, 100.0)
-					
-					CreateMsg(GetLocalString("msg", "syringe_2"))
-					RemoveItem(SelectedItem)
-				EndIf
+				me\HealTimer = Rnd(30.0, 40.0)
+				me\StaminaEffect = 0.5
+				me\StaminaEffectTimer = Rnd(60.0, 80.0)
+				me\Stamina = Min(me\Stamina + 50.0, 100.0)
+				
+				CreateMsg(GetLocalString("msg", "syringe_2"))
+				RemoveItem(SelectedItem)
 			EndIf
 			;[End Block]
 		Case it_veryfinesyringe
 			;[Block]
 			If CanUseItem(True, True)
-				me\CurrSpeed = CurveValue(0.0, me\CurrSpeed, 10.0)
-				item\UsageTimer = Min(item\UsageTimer + (fps\Factor[0] / (0.5 * (1.0 + (I_1025\State[6] > 0.0)))), 100.0)
-				If item\UsageTimer = 100.0
-					Select Rand(4)
-						Case 1, 2
-							;[Block]
-							me\HealTimer = 60.0
-							me\StaminaEffect = 0.1
-							me\StaminaEffectTimer = 120.0
-							me\Stamina = 100.0
-							CreateMsg(GetLocalString("msg", "syringe_3"))
-							;[End Block]
-						Case 3
-							;[Block]
-							chs\SuperMan = True
-							CreateMsg(GetLocalString("msg", "syringe_4"))
-							;[End Block]
-						Case 4
-							;[Block]
-							me\VomitTimer = 30.0
-							CreateMsg(GetLocalString("msg", "syringe_5"))
-							;[End Block]
-					End Select
-					RemoveItem(SelectedItem)
-				EndIf
+				Select Rand(4)
+					Case 1, 2
+						;[Block]
+						me\HealTimer = 60.0
+						me\StaminaEffect = 0.1
+						me\StaminaEffectTimer = 120.0
+						me\Stamina = 100.0
+						CreateMsg(GetLocalString("msg", "syringe_3"))
+						;[End Block]
+					Case 3
+						;[Block]
+						chs\SuperMan = True
+						CreateMsg(GetLocalString("msg", "syringe_4"))
+						;[End Block]
+					Case 4
+						;[Block]
+						me\VomitTimer = 30.0
+						CreateMsg(GetLocalString("msg", "syringe_5"))
+						;[End Block]
+				End Select
+				RemoveItem(SelectedItem)
 			EndIf
 			;[End Block]
 		Case it_syringeinf
 			;[Block]
 			If CanUseItem(True, True)
-				me\CurrSpeed = CurveValue(0.0, me\CurrSpeed, 10.0)
-				item\UsageTimer = Min(item\UsageTimer + (fps\Factor[0] / (0.5 * (1.0 + (I_1025\State[6] > 0.0)))), 100.0)
-				If item\UsageTimer = 100.0
-					me\HealTimer = Rnd(10.0, 20.0)
-					me\StaminaEffect = 0.8
-					me\StaminaEffectTimer = Rand(15.0, 30.0)
-					me\Stamina = Min(me\Stamina + 10.0, 100.0)
-					me\VomitTimer = 70.0
-					I_008\Timer = I_008\Timer + 1.0
-					CreateMsg(GetLocalString("msg", "syringe_6"))
-					RemoveItem(SelectedItem)
-				EndIf
+				me\HealTimer = Rnd(10.0, 20.0)
+				me\StaminaEffect = 0.8
+				me\StaminaEffectTimer = Rand(15.0, 30.0)
+				me\Stamina = Min(me\Stamina + 10.0, 100.0)
+				me\VomitTimer = 70.0
+				I_008\Timer = I_008\Timer + 1.0
+				CreateMsg(GetLocalString("msg", "syringe_6"))
+				RemoveItem(SelectedItem)
 			EndIf
 			;[End Block]
 		Case it_radio, it_18vradio, it_fineradio, it_veryfineradio
