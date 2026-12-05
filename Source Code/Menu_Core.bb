@@ -148,12 +148,13 @@ Function UpdateMainMenu%()
 				For sv = Each Save
 					If sv\Name = CurrentSave
 						If sv\Version <> VersionNumber
-							UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "continue"), Font_Default_Big, False, True, 100, 100, 100)
-						ElseIf UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "continue"), Font_Default_Big)
-							mm\MainMenuTab = MainMenuTab_Continue
+							; ~ Skip
+						Else
+							If UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "continue"), Font_Default_Big) Then mm\MainMenuTab = MainMenuTab_Continue
+							
+							y = y + (80 * MenuScale)
 						EndIf
 						
-						y = y + (80 * MenuScale)
 						Exit
 					EndIf
 				Next
@@ -1124,10 +1125,6 @@ Function RenderMainMenu%()
 		Color(255, 255, 255)
 		SetFontEx(fo\FontID[Font_Default_Big])
 		Select mm\MainMenuTab
-			Case MainMenuTab_Continue
-				;[Block]
-				TempStr = GetLocalString("menu", "continue")
-				;[End Block]
 			Case MainMenuTab_New_Game
 				;[Block]
 				TempStr = GetLocalString("menu", "new")
