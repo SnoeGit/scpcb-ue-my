@@ -391,6 +391,8 @@ Function LoadOptionsINI%()
 	
 	key\SAVE = IniGetInt(OptionFile, "Controls", "Save Key", 63)
 	
+	key\QUICKLOAD = IniGetInt(OptionFile, "Controls", "Quick Load Key", 65)
+	
 	key\CONSOLE = IniGetInt(OptionFile, "Controls", "Console Key", 61)
 	
 	key\SCREENSHOT = IniGetInt(OptionFile, "Controls", "Screenshot Key", 59)
@@ -514,6 +516,8 @@ Function SaveOptionsINI%(SaveGlobal% = False)
 	
 	IniWriteInt(OptionFile, "Controls", "Save Key", key\SAVE)
 	
+	IniWriteInt(OptionFile, "Controls", "Quick Load Key", key\QUICKLOAD)
+	
 	IniWriteInt(OptionFile, "Controls", "Console Key", key\CONSOLE)
 	
 	IniWriteInt(OptionFile, "Controls", "Screenshot Key", key\SCREENSHOT)
@@ -632,6 +636,8 @@ Function ResetOptionsINI%()
 	key\INVENTORY = 15
 	
 	key\SAVE = 63
+	
+	key\QUICKLOAD = 65
 	
 	key\CONSOLE = 61
 	

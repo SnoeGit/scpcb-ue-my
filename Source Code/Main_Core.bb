@@ -264,7 +264,7 @@ End Type
 Global opttimer.OptimizationTimer
 
 Function UpdateGame%()
-	Local e.Events, ev.Events, r.Rooms
+	Local e.Events, ev.Events, r.Rooms, amsg.AchievementMsg
 	Local i%
 	
 	SetErrorMsg(9, "Room ID: " + PlayerRoom\RoomTemplate\RoomID)
@@ -642,6 +642,42 @@ Function UpdateGame%()
 			ElseIf SelectedDifficulty\SaveType = DIFFICULTY_SAVE_TYPE_SAVE_ON_SCREENS And (SelectedScreen <> Null Lor sc_I\SelectedMonitor <> Null)
 				If msg\HintTxt = "" Lor msg\HintTimer <= 0.0 Then CreateHintMsg(Format(GetLocalString("save", "save"), key\Name[key\SAVE]), 6.0, True)
 				If mo\MouseHit2 Then sc_I\SelectedMonitor = Null
+			EndIf
+			
+			If KeyHit(key\QUICKLOAD)
+				If GameSaved
+					RenderLoading(0, GetLocalString("loading", "files"))
+					
+					If t\OverlayID[MaxOverlayIDAmount - 1] <> 0 Then FreeEntity(t\OverlayID[MaxOverlayIDAmount - 1]) : t\OverlayID[MaxOverlayIDAmount - 1] = 0
+					For i = 0 To MaxNPCSounds - 1
+						If NPCSound[i] <> 0 Then FreeSound_Strict(NPCSound[i]) : NPCSound[i] = 0
+					Next
+					KillSounds()
+					LoadGameQuick(CurrSave\Name)
+					
+					MoveMouse(mo\Viewport_Center_X, mo\Viewport_Center_Y)
+					HidePointer()
+					
+					ResetRender()
+					
+					For amsg.AchievementMsg = Each AchievementMsg
+						Delete(amsg)
+					Next
+					
+					RenderLoading(100)
+					
+					me\DropSpeed = 0.0
+					
+					UpdateWorld(0.0)
+					
+					fps\Factor[0] = 0.0
+					fps\PrevTime = MilliSecs()
+					
+					ResetInput()
+					MenuOpen = False
+					DeleteTextureEntriesFromCache(DeleteMapTextures)
+					Return
+				EndIf
 			EndIf
 		EndIf
 		UpdateAutoSave()

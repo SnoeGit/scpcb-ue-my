@@ -7,12 +7,13 @@ Function SaveGame%(File$)
 	
 	CatchErrors("SaveGame(" + File + ")")
 	
+	Local SaveName$ = File
 	File = SavePath + File
 	
 	CreateDir(File)
 	
-	IniWriteString(OptionFile, "Global", "Last Save", CurrSave\RealName)
-	CurrentSave = CurrSave\RealName
+	IniWriteString(OptionFile, "Global", "Last Save", SaveName)
+	CurrentSave = SaveName
 	
 	Local f% = WriteFile(File + "\save.cb")
 	
@@ -2662,7 +2663,7 @@ Function LoadSavedGames%()
 		Local File$ = NextFile(SaveDir)
 		
 		While File <> ""
-			If FileType(SavePath + File) = 2
+			If FileType(SavePath + File) = 2 And FileType(SavePath + File + "\save.cb") = 1
 				Local f% = ReadFile_Strict(SavePath + File + "\save.cb")
 				
 				newsv.Save = New Save
@@ -2679,15 +2680,18 @@ Function LoadSavedGames%()
 				newsv\Difficulty = ReadString(f)
 				
 				CloseFile(f)
-				SavedGamesAmount = SavedGamesAmount + 1
 				If CurrentSave = File Then Found = True
+				SavedGamesAmount = SavedGamesAmount + 1
 			EndIf
 			File = NextFile(SaveDir)
 		Wend
 		CloseDir(SaveDir)
 	EndIf
 	
-	If (Not Found) Then CurrentSave = ""
+	If (Not Found)
+		CurrentSave = ""
+		IniWriteString(OptionFile, "Global", "Last Save", CurrentSave)
+	EndIf
 	
 	CatchErrors("Uncaught: LoadSaveGames()")
 End Function

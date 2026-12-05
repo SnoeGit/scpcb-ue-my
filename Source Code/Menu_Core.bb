@@ -32,6 +32,8 @@ Function InitMainMenuAssets%()
 	mm.MainMenu = New MainMenu
 	mma.MainMenuAssets = New MainMenuAssets
 	
+	LoadSavedGames()
+	
 	mma\BackGround = ResizeImageEx(LoadImage_Strict("GFX\Menu\back.png"), MenuScale, MenuScale)
 	
 	mma\SECURE_CONTAIN_PROTECT = ResizeImageEx(LoadImage_Strict("GFX\Menu\SCP_text.png"), MenuScale, MenuScale)
@@ -97,8 +99,6 @@ Function UpdateMainMenu%()
 		fps\Accumulator = fps\Accumulator - TICK_DURATION
 		
 		UpdateMouseInput()
-		
-		LoadSavedGames()
 		
 		If ShouldDeleteGadgets Then DeleteMenuGadgets()
 		ShouldDeleteGadgets = False
@@ -810,11 +810,17 @@ Function UpdateMainMenu%()
 						UpdateMenuInputBox(x - (150 * MenuScale), y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\SPRINT, MaxKeyNames)], Font_Default, 7)
 						UpdateMenuInputBox(x + (140 * MenuScale), y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\SCREENSHOT, MaxKeyNames)], Font_Default, 13)
 						
+						y = y + (20 * MenuScale)
+						
 						If opt\CanOpenConsole
-							y = y + (20 * MenuScale)
-							
 							UpdateMenuInputBox(x - (150 * MenuScale), y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\CONSOLE, MaxKeyNames)], Font_Default, 12)
+							
+							x = x + (140 * MenuScale)
+						Else
+							x = x - (150 * MenuScale)
 						EndIf
+						
+						UpdateMenuInputBox(x, y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\QUICKLOAD, MaxKeyNames)], Font_Default, 14)
 						
 						Local TempKey%
 						
@@ -869,6 +875,10 @@ Function UpdateMainMenu%()
 								Case 13
 									;[Block]
 									key\SCREENSHOT = TempKey
+									;[End Block]
+								Case 14
+									;[Block]
+									key\QUICKLOAD = TempKey
 									;[End Block]
 							End Select
 							SelectedInputBox = 0
@@ -971,6 +981,7 @@ Function UpdateMainMenu%()
 							For cm.CustomMaps = Each CustomMaps
 								Delete(cm)
 							Next
+							LoadSavedGames()
 							mm\MainMenuTab = MainMenuTab_Default
 							;[End Block]
 						Case MainMenuTab_Load_Game
@@ -979,6 +990,7 @@ Function UpdateMainMenu%()
 							For sv.Save = Each Save
 								Delete(sv)
 							Next
+							LoadSavedGames()
 							mm\MainMenuTab = MainMenuTab_Default
 							;[End Block]
 						Case MainMenuTab_Load_Map ; ~ Move back to the "New Game" tab
@@ -1030,7 +1042,6 @@ Function RenderMainMenu%()
 	Local tX#, tY#, tW#, tH#
 	Local TempStr$, TempStr2$, Name$
 	Local Clr%
-	Local sv.Save
 	
 	ShowPointer()
 	
@@ -1654,11 +1665,17 @@ Function RenderMainMenu%()
 					TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.sprint"))
 					TextEx(x + (260 * MenuScale), y + (5 * MenuScale), GetLocalString("options", "key.screenshot"))
 					
+					y = y + (20 * MenuScale)
+					
 					If opt\CanOpenConsole
-						y = y + (20 * MenuScale)
-						
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.console"))
+						
+						x = x + (260 * MenuScale)
+					Else
+						x = x
 					EndIf
+					
+					TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.quickload"))
 					
 					If MouseOn(x, y - ((60 + (20 * opt\CanOpenConsole)) * MenuScale), Width - MouseOnCoord * 2, (120 + (20 * opt\CanOpenConsole)) * MenuScale) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
 					;[End Block]
@@ -2391,6 +2408,10 @@ Function UpdatePauseMenu%()
 							UpdateMenuInputBox(x, y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\CONSOLE, MaxKeyNames)], Font_Default, 12)
 						EndIf
 						
+						y = y + (20 * MenuScale)
+						
+						UpdateMenuInputBox(x, y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\QUICKLOAD, MaxKeyNames)], Font_Default, 14)
+						
 						Local TempKey%
 						
 						For i = 0 To 227
@@ -2444,6 +2465,10 @@ Function UpdatePauseMenu%()
 								Case 13
 									;[Block]
 									key\SCREENSHOT = TempKey
+									;[End Block]
+								Case 14
+									;[Block]
+									key\QUICKLOAD = TempKey
 									;[End Block]
 							End Select
 							SelectedInputBox = 0
@@ -2956,6 +2981,10 @@ Function RenderPauseMenu%()
 							
 							TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.console"))
 						EndIf
+						
+						y = y + (20 * MenuScale)
+						
+						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.quickload"))
 						
 						If MouseOn(x, y - ((140 + (20 * opt\CanOpenConsole)) * MenuScale), 380 * MenuScale, ((160 + (20 * opt\CanOpenConsole)) * MenuScale)) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
 						
