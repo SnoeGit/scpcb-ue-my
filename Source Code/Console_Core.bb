@@ -319,6 +319,7 @@ Function UpdateConsole%()
 		ConsoleInput = Left(ConsoleInput, 100)
 		
 		If KeyHit(28) And ConsoleInput <> ""
+			UsedConsole = True
 			ConsoleReissue = Null
 			ConsoleScroll = 0
 			CreateConsoleMsg(ConsoleInput, 255, 255, 0, True)

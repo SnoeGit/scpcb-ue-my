@@ -685,7 +685,6 @@ Function UpdateGame%()
 		If KeyHit(key\CONSOLE)
 			If opt\CanOpenConsole
 				If ConsoleOpen
-					UsedConsole = True
 					If (Not MenuOpen) Then ResumeSounds()
 					StopMouseMovement()
 					ShouldDeleteGadgets = True
