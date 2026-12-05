@@ -12,11 +12,9 @@ Requirements:
 
 -	[BlitzX3D (Krimbopple)](https://github.com/krimbopple/BlitzX3D/releases)
 
--	[IDEal for Blitz3D](https://web.archive.org/web/20130827150202/http://fungamesfactory.com/download.php?get=IDEalSetup_0.8.94.exe) v0.8.94
-
 -	[BlitzPlus](https://blitzplus.software.informer.com/download/) v1.47 for Map Creator
 
--	[CBRE-EX](https://github.com/AnalogFeelings/cbre-ex/releases) v.2.1.0 for rooms
+-	[CBRE-EX](https://store.steampowered.com/app/4257960?snr=5000_5100__) v.2.4.0 for rooms
 
 Beware - the source code is perhaps more horrifying than the game itself!
 
