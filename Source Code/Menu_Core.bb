@@ -60,6 +60,7 @@ Global ShouldDeleteGadgets%
 
 Enum MainMenuTab
 	MainMenuTab_Default
+	MainMenuTab_Continue
 	MainMenuTab_New_Game
 	MainMenuTab_Load_Game
 	MainMenuTab_Load_Map
@@ -96,6 +97,8 @@ Function UpdateMainMenu%()
 		fps\Accumulator = fps\Accumulator - TICK_DURATION
 		
 		UpdateMouseInput()
+		
+		LoadSavedGames()
 		
 		If ShouldDeleteGadgets Then DeleteMenuGadgets()
 		ShouldDeleteGadgets = False
@@ -142,6 +145,19 @@ Function UpdateMainMenu%()
 			Height = 70 * MenuScale
 			
 			If mm\QuitMenu = 0
+				For sv = Each Save
+					If sv\Name = CurrentSave
+						If sv\Version <> VersionNumber
+							UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "continue"), Font_Default_Big, False, True, 100, 100, 100)
+						ElseIf UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "continue"), Font_Default_Big)
+							mm\MainMenuTab = MainMenuTab_Continue
+						EndIf
+						
+						y = y + (80 * MenuScale)
+						Exit
+					EndIf
+				Next
+				
 				RandomSeed = ""
 				If UpdateMenuButton(x, y, Width, Height, GetLocalString("menu", "new"), Font_Default_Big)
 					If opt\SpeedrunMode
@@ -267,6 +283,21 @@ Function UpdateMainMenu%()
 			Width = 580 * MenuScale
 			If mm\MainMenuTab < MainMenuTab_Options_Graphics
 				Select mm\MainMenuTab
+					Case MainMenuTab_Continue
+						;[Block]
+						For sv.Save = Each Save
+							If sv\Name = CurrentSave
+								CurrSave = sv
+								LoadEntities()
+								LoadSounds()
+								LoadGame(CurrSave\Name)
+								InitLoadGame()
+								ShouldDeleteGadgets = True
+								MainMenuOpen = False
+								Return
+							EndIf
+						Next
+						;[End Block]
 					Case MainMenuTab_New_Game
 						;[Block]
 						Height = 345 * MenuScale
@@ -998,6 +1029,7 @@ Function RenderMainMenu%()
 	Local tX#, tY#, tW#, tH#
 	Local TempStr$, TempStr2$, Name$
 	Local Clr%
+	Local sv.Save
 	
 	ShowPointer()
 	
@@ -1092,6 +1124,10 @@ Function RenderMainMenu%()
 		Color(255, 255, 255)
 		SetFontEx(fo\FontID[Font_Default_Big])
 		Select mm\MainMenuTab
+			Case MainMenuTab_Continue
+				;[Block]
+				TempStr = GetLocalString("menu", "continue")
+				;[End Block]
 			Case MainMenuTab_New_Game
 				;[Block]
 				TempStr = GetLocalString("menu", "new")

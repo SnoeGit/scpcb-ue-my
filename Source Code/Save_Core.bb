@@ -11,6 +11,9 @@ Function SaveGame%(File$)
 	
 	CreateDir(File)
 	
+	IniWriteString(OptionFile, "Global", "Last Save", CurrSave\RealName)
+	CurrentSave = CurrSave\RealName
+	
 	Local f% = WriteFile(File + "\save.cb")
 	
 	If f = 0 Then Return
@@ -2629,6 +2632,8 @@ Type Save
 	Field Difficulty$
 End Type
 
+Global CurrentSave$
+
 Global CurrSave.Save
 Global DelSave.Save
 Global SavedGamesAmount%
@@ -2643,10 +2648,13 @@ Function LoadSavedGames%()
 	Next
 	SavedGamesAmount = 0
 	
+	If CurrentSave = "" Then CurrentSave = IniGetString(OptionFile, "Global", "Last Save")
+	
 	If FileType(SavePath) = 1 Then RuntimeErrorEx(Format(GetLocalString("save", "cantcreatedir"), SavePath))
 	If FileType(SavePath) = 0 Then CreateDir(SavePath)
 	
 	Local SaveDir% = ReadDir(SavePath)
+	Local Found% = False
 	
 	If SaveDir <> 0
 		NextFile(SaveDir) : NextFile(SaveDir) ; ~ Skipping "." and ".."
@@ -2672,11 +2680,14 @@ Function LoadSavedGames%()
 				
 				CloseFile(f)
 				SavedGamesAmount = SavedGamesAmount + 1
+				If CurrentSave = File Then Found = True
 			EndIf
 			File = NextFile(SaveDir)
 		Wend
 		CloseDir(SaveDir)
 	EndIf
+	
+	If (Not Found) Then CurrentSave = ""
 	
 	CatchErrors("Uncaught: LoadSaveGames()")
 End Function
