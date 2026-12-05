@@ -288,29 +288,7 @@ Function GetScreenshot%()
 	
 	If FileType("Screenshots\") <> 2 Then CreateDir("Screenshots")
 	
-	Local x%, y%
-	
-	Local Bank% = CreateBank(opt\GraphicWidth * opt\GraphicHeight * 3)
-	Local BufferBack% = BackBuffer()
-	
-	LockBuffer(BufferBack)
-	For x = 0 To opt\GraphicWidth - 1
-		For y = 0 To opt\GraphicHeight - 1
-			Local Pixel% = ReadPixelFast(x, y, BufferBack)
-			Local TempY% = (y * (opt\GraphicWidth * 3)) + (x * 3)
-			
-			PokeByte(Bank, TempY, ReadPixelColor(Pixel, 0))
-			PokeByte(Bank, TempY + 1, ReadPixelColor(Pixel, 8))
-			PokeByte(Bank, TempY + 2, ReadPixelColor(Pixel, 16))
-		Next
-	Next
-	UnlockBuffer(BufferBack)
-	
-	Local fiBuffer% = FI_ConvertFromRawBits(Bank, opt\GraphicWidth, opt\GraphicHeight, opt\GraphicWidth * 3, 24, $FF0000, $00FF00, $0000FF, True)
-	
-	FI_Save(13, fiBuffer, "Screenshots\Screenshot" + ScreenshotCount + ".png", 0)
-	FI_Unload(fiBuffer) : fiBuffer = 0
-	FreeBank(Bank) : Bank = 0
+	SaveBuffer(BackBuffer(), "Screenshots\Screenshot" + ScreenshotCount + ".png")
 	If (Not MainMenuOpen) Then CreateHintMsg(GetLocalString("msg", "screenshot"))
 	PlaySound_Strict(LoadTempSound("SFX\General\Screenshot.ogg"))
 	ScreenshotCount = ScreenshotCount + 1
