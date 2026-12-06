@@ -49,6 +49,7 @@ Type Cheats
 	Field DebugHUD%
 	Field ShowMap%
 	Field debugDisableGravity%
+	Field debugDisableItemGravity%
 	Field debugInstantUsage%
 End Type
 
@@ -65,6 +66,7 @@ Function ClearCheats%()
 	chs\DebugHUD = 0
 	If chs\ShowMap <> 2 Then chs\ShowMap = False
 	chs\debugDisableGravity = False
+	chs\debugDisableItemGravity = False
 	chs\debugInstantUsage = False
 End Function
 
@@ -514,6 +516,7 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMsg("- weed")
 					CreateConsoleMsg("- showmap")
 					CreateConsoleMsg("- nogravity")
+					CreateConsoleMsg("- nogravityitem")
 					CreateConsoleMsg("- instantusage")
 					CreateConsoleMsg("******************************")
 					CreateConsoleMsg(GetLocalString("console", "help.command"))
@@ -813,6 +816,13 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMultiMsg(GetLocalString("console", "help.nograv"))
 					CreateConsoleMsg("******************************")
 					;[End Block]
+				Case "nogravityitem"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "nogravityitem"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.nogravitem"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
 				Case "instantusage"
 					;[Block]
 					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "instantusage"))
@@ -854,6 +864,34 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 
 			chs\debugDisableGravity = tempBool
 			ShouldEntitiesFall = Not tempBool
+			;[End Block]
+		Case "nogravityitem"
+			;[Block]
+			tempBool = chs\debugDisableItemGravity
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "nogravitem.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "nogravitem.off"))
+			EndIf
+
+			chs\debugDisableItemGravity = tempBool
 			;[End Block]
 		Case "instantusage"
 			;[Block]

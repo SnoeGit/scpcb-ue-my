@@ -568,6 +568,8 @@ Function UpdateItems%()
 	Local DeletedItem% = False
 	Local RandomVal# = Rnd(-0.002, 0.002)
 
+	Local DoGravThisTick% = ShouldEntitiesFall And Not chs\debugDisableItemGravity
+
 	If (chs\debugInstantUsage)
 		For i.Items = Each Items
 			If (i\UsageTimer > 0) Then i\UsageTimer = 100.0
@@ -600,12 +602,12 @@ Function UpdateItems%()
 					EndIf
 				EndIf
 				
-				If EntityCollided(i\Collider, HIT_MAP)
-					i\DropSpeed = 0.0
-					AlignToVector(i\Collider, -i\TargetNX, -i\TargetNY, -i\TargetNZ, 3)
-					TurnEntity(i\Collider, -90.0, 0, 0.0)
-				Else
-					If ShouldEntitiesFall
+				If DoGravThisTick
+					If EntityCollided(i\Collider, HIT_MAP)
+						i\DropSpeed = 0.0
+						AlignToVector(i\Collider, -i\TargetNX, -i\TargetNY, -i\TargetNZ, 3)
+						TurnEntity(i\Collider, -90.0, 0, 0.0)
+					Else
 						EntityPickMode(me\Collider, 0)
 						Pick = LinePick(EntityX(i\Collider), EntityY(i\Collider), EntityZ(i\Collider), 0.0, -3.0, 0.0)
 						If Pick
@@ -618,9 +620,9 @@ Function UpdateItems%()
 							i\DropSpeed = 0.0
 						EndIf
 						EntityPickMode(me\Collider, 1)
-					Else
-						i\DropSpeed = 0.0
 					EndIf
+				Else
+					i\DropSpeed = 0.0
 				EndIf
 				
 				If PlayerRoom\RoomTemplate\RoomID <> r_room2_storage
