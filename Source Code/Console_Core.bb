@@ -49,6 +49,7 @@ Type Cheats
 	Field DebugHUD%
 	Field ShowMap%
 	Field debugDisableGravity%
+	Field debugInstantUsage%
 End Type
 
 Global chs.Cheats
@@ -64,6 +65,7 @@ Function ClearCheats%()
 	chs\DebugHUD = 0
 	If chs\ShowMap <> 2 Then chs\ShowMap = False
 	chs\debugDisableGravity = False
+	chs\debugInstantUsage = False
 End Function
 
 Function InitCheats%()
@@ -512,6 +514,7 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMsg("- weed")
 					CreateConsoleMsg("- showmap")
 					CreateConsoleMsg("- nogravity")
+					CreateConsoleMsg("- instantusage")
 					CreateConsoleMsg("******************************")
 					CreateConsoleMsg(GetLocalString("console", "help.command"))
 					CreateConsoleMsg("******************************")
@@ -810,6 +813,13 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMultiMsg(GetLocalString("console", "help.nograv"))
 					CreateConsoleMsg("******************************")
 					;[End Block]
+				Case "instantusage"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "instantusage"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.instuse"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
 				Default
 					;[Block]
 					CreateConsoleMsg(GetLocalString("console", "help.no"), 255, 150, 0)
@@ -844,6 +854,34 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 
 			chs\debugDisableGravity = tempBool
 			ShouldEntitiesFall = Not tempBool
+			;[End Block]
+		Case "instantusage"
+			;[Block]
+			tempBool = chs\debugInstantUsage
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "instuse.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "instuse.off"))
+			EndIf
+
+			chs\debugInstantUsage = tempBool
 			;[End Block]
 		Case "ending"
 			;[Block]
