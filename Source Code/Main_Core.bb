@@ -3258,7 +3258,11 @@ Function UpdateUseItem%(item.Items)
 					If item\ItemTemplate\SoundID <> 66 Then PlaySound_Strict(snd_I\PickSFX[item\ItemTemplate\SoundID])
 					If wi\NightVision > 0 Then fog\FarDist = 6.0 : wi\NightVision = 0
 					If wi\SCRAMBLE > 0 Then fog\FarDist = 6.0 : wi\SCRAMBLE = 0
-					wi\GasMask = 0 : wi\BallisticHelmet = False : wi\Headphones = 0
+					If wi\GasMask > 0
+						wi\GasMask = 0
+						If (Not EntityHidden(t\OverlayID[OVERLAY_GAS_MASK])) Then HideEntity(t\OverlayID[OVERLAY_GAS_MASK])
+					EndIf
+					wi\BallisticHelmet = False : wi\Headphones = 0
 					I_427\Using = False : I_1499\Using = 0
 					I_268\Using = 0 : I_714\Using = 0
 					Select item\ItemTemplate\ID
