@@ -567,6 +567,13 @@ Function UpdateItems%()
 	Local PushDist# = HideDist * 0.04
 	Local DeletedItem% = False
 	Local RandomVal# = Rnd(-0.002, 0.002)
+
+	If (chs\debugInstantUsage)
+		For i.Items = Each Items
+			If (i\UsageTimer > 0) Then i\UsageTimer = 100.0
+		Next
+		i = Null
+	EndIf
 	
 	opttimer\ItemsTimer = opttimer\ItemsTimer - fps\Factor[0]
 	If opttimer\ItemsTimer <= 0.0
