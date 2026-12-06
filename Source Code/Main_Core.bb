@@ -3658,7 +3658,7 @@ Function UpdateUseItem%(item.Items)
 			
 			If n_I\Curr049 <> Null
 				If EntityDistanceSquared(n_I\Curr049\Collider, me\Collider) < 25.0 And EntityInView(n_I\Curr049\OBJ, Camera)
-					If n_I\Curr049\State < 5.0 Then n_I\Curr049\State = 6.0
+					If n_I\Curr049\State < 5.0 Then n_I\Curr049\State = 7.0
 				EndIf
 			EndIf
 			

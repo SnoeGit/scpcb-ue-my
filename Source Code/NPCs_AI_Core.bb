@@ -1168,6 +1168,17 @@ Function UpdateNPCType049%(n.NPCs)
 					If n\Frame > 1327.9 Then n\State = 2.0
 				EndIf
 				;[End Block]
+			Case 7.0 ; ~ Stunned by Fine SCP-513
+				;[Block]
+				If n\Frame < 1328.0
+					StopChannel(n\SoundCHN2) : n\SoundCHN2 = 0
+					SetNPCFrame(n, 1329.0)
+				Else
+					AnimateNPC(n, 1329.0, 1460.0, 0.32, False)
+					
+					If n\Frame > 1459.9 Then n\State = 2.0
+				EndIf
+				;[End Block]
 		End Select
 		n\LastSeen = Max(n\LastSeen - fps\Factor[0], 0.0)
 	EndIf
