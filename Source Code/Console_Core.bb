@@ -51,6 +51,7 @@ Type Cheats
 	Field debugDisableGravity%
 	Field debugDisableItemGravity%
 	Field debugInstantUsage%
+	Field debugDisableAI%
 End Type
 
 Global chs.Cheats
@@ -68,6 +69,7 @@ Function ClearCheats%()
 	chs\debugDisableGravity = False
 	chs\debugDisableItemGravity = False
 	chs\debugInstantUsage = False
+	chs\debugDisableAI = False
 End Function
 
 Function InitCheats%()
@@ -518,6 +520,7 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMsg("- nogravity")
 					CreateConsoleMsg("- nogravityitem")
 					CreateConsoleMsg("- instantusage")
+					CreateConsoleMsg("- togglenpcai")
 					CreateConsoleMsg("******************************")
 					CreateConsoleMsg(GetLocalString("console", "help.command"))
 					CreateConsoleMsg("******************************")
@@ -830,6 +833,13 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMultiMsg(GetLocalString("console", "help.instuse"))
 					CreateConsoleMsg("******************************")
 					;[End Block]
+				Case "togglenpcai"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "togglenpcai"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.togglenpcai"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
 				Default
 					;[Block]
 					CreateConsoleMsg(GetLocalString("console", "help.no"), 255, 150, 0)
@@ -920,6 +930,34 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 			EndIf
 
 			chs\debugInstantUsage = tempBool
+			;[End Block]
+		Case "togglenpcai"
+			;[Block]
+			tempBool = chs\debugDisableAI
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "togglenpcai.off"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "togglenpcai.on"))
+			EndIf
+
+			chs\debugDisableAI = tempBool
 			;[End Block]
 		Case "ending"
 			;[Block]
