@@ -906,6 +906,8 @@ End Function
 
 Function UpdateNPCs%()
 	CatchErrors("UpdateNPCs()")
+
+	If chs\debugDisableAI Then Return
 	
 	Local n.NPCs
 	
