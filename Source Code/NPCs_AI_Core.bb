@@ -5902,14 +5902,19 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 	If n\IsDead
 		AnimateNPC(n, 1050.0, 1174.0, 0.8, False)
 	Else
-		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, emit.Emitter
-		Local Temp%
+		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, e.Events, emit.Emitter
+		Local i%, Temp%
+
+		Local stuckInEachOther% = False
+		Local prevtempstate# = n\TempState
 		
 		; ~ n\State: Main state
 		
 		; ~ n\State2: Trigger time
 		
 		; ~ n\State3: Step back timer
+
+		; ~ n\TempState: Mutual collision unjank timer. Negative is check timer, positive is frustration timer.
 		
 		UpdateNPCBlinking(n)
 		
@@ -5935,6 +5940,33 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 		EndIf
 		
 		Local MyBossIsNotDead% = (MyBoss <> Null And (Not MyBoss\IsDead))
+
+		; ~ If MTF operatives are stuck inside each other for 'too long', then downgrades collision type for a while. 
+		n\TempState = n\TempState - fps\Factor[0]
+		If (n\TempState < - 70 * 10 Lor n\TempState > 0.0)
+			For n2.NPCs = Each NPCs
+				If n2\NPCType = NPCTypeMTF
+					For i = 1 To CountCollisions(n\Collider)
+						If CollisionEntity(n\Collider, i) = n2\Collider
+							stuckInEachOther = True
+							Exit
+						EndIf
+					Next
+				EndIf
+				If stuckInEachOther = True Then Exit
+			Next
+
+			If Not stuckInEachOther
+				EntityType(n\Collider, HIT_PLAYER)
+				n\TempState = 0.0
+			Else
+				If n\TempState < 0.0 Then n\TempState = 70 * 3
+			EndIf
+		EndIf
+
+		If prevtempstate > 0.0 And n\TempState <= 0.0
+			EntityType(n\Collider, HIT_MAP)
+		EndIf
 		
 		Select n\State
 			Case MTF_WANDERING_AROUND
