@@ -5222,7 +5222,7 @@ Function RenderGUI%()
 			If OtherOpen\SecondInv[n] <> Null
 				If IsMouseOn = n Lor SelectedItem <> OtherOpen\SecondInv[n] Then DrawBlock(OtherOpen\SecondInv[n]\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
 				
-				If opt\SmoothBars
+				If opt\ModernHUD
 					If MouseSlot <> 66 And OtherOpen\SecondInv[MouseSlot] <> Null Then ShowDesc = True
 				ElseIf IsMouseOn = n
 					SetFontEx(fo\FontID[Font_Default])
@@ -5395,7 +5395,7 @@ Function RenderGUI%()
 				If IsMouseOn = n Lor SelectedItem <> Inventory(n) Then DrawBlock(Inventory(n)\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
 				
 				If SelectedItem = Null
-					If opt\SmoothBars
+					If opt\ModernHUD
 						If MouseSlot <> 66 And Inventory(MouseSlot) <> Null Then ShowDesc = True
 					ElseIf IsMouseOn = n
 						SetFontEx(fo\FontID[Font_Default])
@@ -5440,7 +5440,7 @@ Function RenderUseItem%(item.Items)
 			;[Block]
 			If item\UsageTimer > 0.0
 				SELECTED_GFX_SIZE = 70 * MenuScale
-				If opt\SmoothBars
+				If opt\ModernHUD
 					RenderFrame(opt\GraphicWidth - (132 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 132 * MenuScale, SELECTED_GFX_SIZE, SELECTED_GFX_SIZE)
 					DrawBlock(item\ItemTemplate\InvImg, opt\GraphicWidth - (128 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 128 * MenuScale)
 					
@@ -5463,7 +5463,7 @@ Function RenderUseItem%(item.Items)
 		Case it_vest, it_finevest, it_hazmatsuit, it_finehazmatsuit, it_veryfinehazmatsuit, it_hazmatsuit148
 			;[Block]
 			SELECTED_GFX_SIZE = 70 * MenuScale
-			If opt\SmoothBars
+			If opt\ModernHUD
 				RenderFrame(opt\GraphicWidth - (132 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 132 * MenuScale, SELECTED_GFX_SIZE, SELECTED_GFX_SIZE)
 				DrawBlock(item\ItemTemplate\InvImg, opt\GraphicWidth - (128 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 128 * MenuScale)
 				
@@ -5485,7 +5485,7 @@ Function RenderUseItem%(item.Items)
 		Case it_key0, it_key1, it_key2, it_key3, it_key4, it_key5, it_key6, it_keyomni, it_scp860, it_fine860, it_hand, it_hand2, it_hand3, it_25ct, it_scp005, it_coarse005, it_crystal005, it_key_white, it_key_yellow, it_lostkey, it_coin, it_mastercard, it_mastercard_golden
 			;[Block]
 			SELECTED_GFX_SIZE = 70 * MenuScale
-			If opt\SmoothBars
+			If opt\ModernHUD
 				RenderFrame(opt\GraphicWidth - (132 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 132 * MenuScale, SELECTED_GFX_SIZE, SELECTED_GFX_SIZE)
 				DrawBlock(item\ItemTemplate\InvImg, opt\GraphicWidth - (128 + opt\HUDOffset) * MenuScale, opt\GraphicHeight - 128 * MenuScale)
 				TextEx(opt\GraphicWidth - (160 + opt\HUDOffset) * MenuScale - StringWidth(item\DisplayName), opt\GraphicHeight - 128 * MenuScale, item\DisplayName)

@@ -933,7 +933,7 @@ Function UpdateMainMenu%()
 						
 						If PrevCurrFrameLimit Then ShouldDeleteGadgets = (PrevCurrFrameLimit <> opt\CurrFrameLimit)
 						
-						opt\SmoothBars = UpdateMenuTick(x, y, opt\SmoothBars)
+						opt\ModernHUD = UpdateMenuTick(x, y, opt\ModernHUD)
 						
 						y = y + (30 * MenuScale)
 						
@@ -1736,7 +1736,7 @@ Function RenderMainMenu%()
 					
 					Color(255, 255, 255)
 					TextEx(x, y + (5 * MenuScale), GetLocalString("options", "bar"))
-					If MouseOn(x + (290 * MenuScale), y, MouseOnCoord, MouseOnCoord) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_SmoothBars)
+					If MouseOn(x + (290 * MenuScale), y, MouseOnCoord, MouseOnCoord) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ModernHUD)
 					
 					y = y + (30 * MenuScale)
 					
@@ -2513,7 +2513,7 @@ Function UpdatePauseMenu%()
 						
 						If PrevCurrFrameLimit Then ShouldDeleteGadgets = (PrevCurrFrameLimit <> opt\CurrFrameLimit)
 						
-						opt\SmoothBars = UpdateMenuTick(x, y, opt\SmoothBars)
+						opt\ModernHUD = UpdateMenuTick(x, y, opt\ModernHUD)
 						
 						y = y + (30 * MenuScale)
 						
@@ -3022,7 +3022,7 @@ Function RenderPauseMenu%()
 						
 						Color(255, 255, 255)
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "bar"))
-						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_SmoothBars)
+						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ModernHUD)
 						
 						y = y + (30 * MenuScale)
 						
@@ -3522,7 +3522,7 @@ Function RenderBar%(Img%, Img2%, x%, y%, Width%, Height%, Value1#, Value2# = 100
 	Local i%
 	
 	Rect(x, y, Width + (4 * MenuScale), Height, False)
-	If opt\SmoothBars
+	If opt\ModernHUD
 		Local Fill# = Float(Width * (Value1 / Value2))
 		If Fill > 0.0
 			Viewport(x + 3 * MenuScale, y + 3 * MenuScale, Fill, ImageHeight(Img2))
@@ -4747,7 +4747,7 @@ Enum OptionTooltips
 	Tooltip_FPS
 	Tooltip_FrameLimit
 	Tooltip_AutoSave
-	Tooltip_SmoothBars
+	Tooltip_ModernHUD
 	Tooltip_Vignette
 	Tooltip_StartupVideos
 	Tooltip_Launcher
@@ -4945,7 +4945,7 @@ Function RenderOptionsTooltip%(x%, y%, Width%, Height%, Option%, Value# = 0.0)
 				Txt2 = GetLocalString("tooltip", "frame.note")
 			EndIf
 			;[End Block]
-		Case Tooltip_SmoothBars
+		Case Tooltip_ModernHUD
 			;[Block]
 			Txt = GetLocalString("tooltip", "bar")
 			;[End Block]

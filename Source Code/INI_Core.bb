@@ -220,7 +220,7 @@ Type Options
 	Field ShowFPS%
 	Field FrameLimit%, CurrFrameLimit#
 	Field AutoSaveEnabled%
-	Field SmoothBars%
+	Field ModernHUD%
 	Field VignetteEnabled%
 	Field PlayStartup%
 	Field LauncherEnabled%
@@ -417,7 +417,7 @@ Function LoadOptionsINI%()
 	opt\FrameLimit = IniGetInt(OptionFile, "Advanced", "Frame Limit", 0.0)
 	opt\CurrFrameLimit = (opt\FrameLimit - 20.0) / 280.0
 	
-	opt\SmoothBars = IniGetInt(OptionFile, "Advanced", "Modern HUD", True)
+	opt\ModernHUD = IniGetInt(OptionFile, "Advanced", "Modern HUD", True)
 	
 	opt\VignetteEnabled = IniGetInt(OptionFile, "Advanced", "Vignette Enabled", True)
 	
@@ -541,7 +541,7 @@ Function SaveOptionsINI%(SaveGlobal% = False)
 	
 	IniWriteInt(OptionFile, "Advanced", "Frame Limit", opt\FrameLimit)
 	
-	IniWriteInt(OptionFile, "Advanced", "Modern HUD", opt\SmoothBars)
+	IniWriteInt(OptionFile, "Advanced", "Modern HUD", opt\ModernHUD)
 	
 	IniWriteInt(OptionFile, "Advanced", "Vignette Enabled", opt\VignetteEnabled)
 	
@@ -663,7 +663,7 @@ Function ResetOptionsINI%()
 	opt\CurrFrameLimit = 0.0
 	opt\FrameLimit = 0
 	
-	opt\SmoothBars = True
+	opt\ModernHUD = True
 	
 	opt\VignetteEnabled = True
 	
