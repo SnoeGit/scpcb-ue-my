@@ -507,7 +507,7 @@ Function UpdateEvent_Cont1_173_Intro%(e.Events)
 	; ~ e\EventState3 = Timer in chamber location
 	
 	If PlayerRoom = e\room
-		Local r.Rooms, p.Props, l.Lights, w.WayPoints, sc.SecurityCams, d.Doors, se.SoundEmitters, s.Screens, pc.PropCooler, pw.PropWatches, pl.PropLamps
+		Local r.Rooms, p.Props, l.Lights, w.WayPoints, sc.SecurityCams, d.Doors, se.SoundEmitters, pc.PropCooler, pw.PropWatches, pl.PropLamps
 		Local i%, Temp%, StrTemp$, Pvt%, x#, y#, z#, Tex%, Dist#, Dist2#
 		Local FPSFactorEx#
 		
@@ -4421,7 +4421,7 @@ End Function
 
 Function UpdateEvent_Cont1_079%(e.Events)
 	If PlayerRoom = e\room
-		Local n.NPCs, de.Decals, it.Items
+		Local n.NPCs, de.Decals
 		
 		If EntityY(me\Collider) < (-9500.0) * RoomScale
 			If e\EventState = 0.0
@@ -5857,7 +5857,7 @@ End Function
 
 Function UpdateEvent_Cont2_049%(e.Events)
 	If PlayerRoom = e\room
-		Local n.NPCs, it.Items
+		Local n.NPCs
 		Local x1#, y1#, z1#
 		
 		
@@ -7614,8 +7614,6 @@ Function UpdateEvent_Room2_2_EZ_Duck%(e.Events)
 End Function
 
 Function UpdateEvent_Toilets_789_J%(e.Events)
-	Local it.Items
-	
 	Select e\EventState
 		Case 0.0
 			;[Block]

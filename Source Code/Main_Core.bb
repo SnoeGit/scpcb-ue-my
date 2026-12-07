@@ -264,7 +264,7 @@ End Type
 Global opttimer.OptimizationTimer
 
 Function UpdateGame%()
-	Local e.Events, ev.Events, r.Rooms, amsg.AchievementMsg
+	Local ev.Events, r.Rooms, amsg.AchievementMsg
 	Local i%
 	
 	SetErrorMsg(9, "Room ID: " + PlayerRoom\RoomTemplate\RoomID)
@@ -1367,7 +1367,6 @@ Global CameraZoomValue#
 Function UpdateMouseLook%()
 	CatchErrors("UpdateMouseLook()")
 	
-	Local p.Particles
 	Local i%
 	Local FPSFactorEx# = fps\Factor[0] / 10.0
 	
@@ -1820,7 +1819,7 @@ End Function
 
 Function RenderNVG%()
 	Local n.NPCs
-	Local i%, k%, l%
+	Local k%, l%
 	
 	If wi\NVGPower > 0 And (me\BlinkTimer > -6.0 Lor me\BlinkTimer < -11.0)
 		Local Dist#, ProjX#, ProjY#
@@ -1980,7 +1979,7 @@ End Function
 Function UpdateGUI%()
 	CatchErrors("UpdateGUI()")
 	
-	Local e.Events, it.Items, n2.NPCs
+	Local it.Items
 	Local Temp%, x%, y%, z%, i%
 	Local ProjY#, Scale#, Pvt%
 	Local n%, xTemp%, yTemp%
@@ -2880,7 +2879,7 @@ End Function
 
 Function UpdateUseItem%(item.Items)
 	Local StrTemp$, Temp%, i%, j%
-	Local it.Items, r.Rooms, e.Events, n.NPCs, itt.ItemTemplates
+	Local it.Items, r.Rooms, e.Events, n.NPCs
 	
 	Select item\ItemTemplate\ID
 		Case it_gasmask, it_finegasmask, it_veryfinegasmask, it_gasmask148
@@ -5080,10 +5079,9 @@ End Function
 Function RenderGUI%()
 	CatchErrors("RenderGUI()")
 	
-	Local e.Events, it.Items, a_it.Items
-	Local Temp%, x%, y%, z%, i%
-	Local x1#, x2#, x3#, y1#, y2#, y3#, z2#, ProjY#, Scale#, Pvt%
-	Local n%, xTemp%, yTemp%
+	Local x%, y%, z%, i%
+	Local x2#, y2#, z2#, ProjY#, Scale#, Pvt%
+	Local n%
 	
 	If MenuOpen Lor InvOpen Lor ConsoleOpen Lor OtherOpen <> Null Lor d_I\SelectedDoor <> Null Lor me\EndingTimer < 0.0
 		ShowPointer()
@@ -5143,7 +5141,7 @@ Function RenderGUI%()
 	
 	If SelectedScreen <> Null And me\BlinkTimer > -6.0 Then DrawBlock(SelectedScreen\Img, mo\Viewport_Center_X - 512 * MenuScale, mo\Viewport_Center_Y - 384 * MenuScale) ; ~ 1024x768
 	
-	Local PrevInvOpen% = InvOpen, MouseSlot% = 66
+	Local MouseSlot% = 66
 	Local ShouldDrawHUD% = True
 	
 	If d_I\SelectedDoor <> Null
@@ -6040,7 +6038,7 @@ End Type
 Global I_008.SCP008
 
 Function Update008%()
-	Local r.Rooms, e.Events, de.Decals
+	Local r.Rooms, de.Decals
 	Local PrevI008Timer#, i%
 	Local TeleportForInfect%
 	Local SinValue#

@@ -560,7 +560,7 @@ End Function
 Function UpdateItems%()
 	CatchErrors("UpdateItems()")
 	
-	Local i.Items, i2.Items, np.NPCs
+	Local i.Items, i2.Items
 	Local xTemp#, yTemp#, zTemp#
 	Local Pick%, ed#
 	Local HideDist# = PowTwo(Min(HideDistance, fog\FarDist * LightVolume * 1.2))
@@ -698,7 +698,6 @@ Function PickItem%(item.Items, PlayPickUpSound% = True, ForcePick% = False)
 	CatchErrors("PickItem()")
 	
 	Local n%, z%
-	Local itt.ItemTemplates
 	Local CanPickItem% = 1
 	
 	For n = 0 To MaxItemAmount - 1

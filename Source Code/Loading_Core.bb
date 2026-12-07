@@ -3300,8 +3300,8 @@ End Function
 Function InitLoadGame%()
 	CatchErrors("InitLoadGame()")
 	
-	Local d.Doors, sc.SecurityCams, rt.RoomTemplates, e.Events, p.Props
-	Local i%, x#, y#, z#, Tex%
+	Local d.Doors, sc.SecurityCams, rt.RoomTemplates, e.Events
+	Local i%, x#, y#, z#
 	
 	InitOtherStuff()
 	LoadWayPoints()
@@ -3449,7 +3449,7 @@ Function NullGame%(PlayButtonSFX% = True)
 	CatchErrors("NullGame()")
 	
 	Local ach.AchievementMsg, c.ConsoleMsg, e.Events, itt.ItemTemplates, it.Items, de.Decals, shdw.Shadows, p.Particles, d.Doors, lvr.Levers, sc.SecurityCams
-	Local du.Dummy1499_1, n.NPCs, s.Screens, w.WayPoints, pr.Props, pl.PropLamps, pw.PropWatches, pc.PropCooler, l.Lights, rt.RoomTemplates, r.Rooms, m.Materials, snd.Sound, fr.Forest
+	Local du.Dummy1499_1, n.NPCs, s.Screens, w.WayPoints, pr.Props, l.Lights, rt.RoomTemplates, r.Rooms, m.Materials, snd.Sound, fr.Forest
 	Local ch.Chunk, chp.ChunkPart, sv.Save, cm.CustomMaps, se.SoundEmitters, tmp.Template, emit.Emitter, prtl.PortalRender
 	
 	Local i%

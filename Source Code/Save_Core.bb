@@ -1815,8 +1815,6 @@ Function LoadGameQuick%(File$)
 		EntityParent(emit\Owner, 0)
 	Next
 	
-	Local shdw.Shadows
-	
 	If ReadByte(f) <> 1 Then RuntimeErrorEx(GetLocalString("save", "corrupted_1"))
 	
 	For n.NPCs = Each NPCs

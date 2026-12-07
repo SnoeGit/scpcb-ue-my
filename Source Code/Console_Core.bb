@@ -186,7 +186,7 @@ Function UpdateConsole%()
 	EndIf
 	
 	If ConsoleOpen
-		Local cm.ConsoleMsg, itt.ItemTemplates, rt.RoomTemplates
+		Local cm.ConsoleMsg
 		Local CoordEx% = 15 * MenuScale
 		
 		ConsoleR = 255 : ConsoleG = 255 : ConsoleB = 255
@@ -411,7 +411,7 @@ Function RenderConsole%()
 End Function
 
 Function ExecuteConsoleCommand%(ConsoleMessage$)
-	Local e.Events, e2.Events, r.Rooms, it.Items, n.NPCs, snd.Sound, itt.ItemTemplates, rt.RoomTemplates
+	Local e.Events, e2.Events, r.Rooms, it.Items, n.NPCs, itt.ItemTemplates, rt.RoomTemplates
 	Local Tex%, Tex2%, Temp%, i%
 	Local Args$, StrTemp$, StrTemp2$, StrTemp3$, StrTemp4$
 	

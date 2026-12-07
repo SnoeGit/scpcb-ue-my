@@ -2756,7 +2756,7 @@ End Function
 
 Function UpdateDoors%()
 	Local d.Doors
-	Local x#, z#, Dist#, i%
+	Local i%
 	Local SinValue#
 	Local FPSFactorEx#
 	Local HideDist# = PowTwo(HideDistance * 1.75)
@@ -4730,8 +4730,6 @@ Function ResetRender%()
 End Function
 
 Function TeleportToRoom%(r.Rooms)
-	Local it.Items
-	
 	PlayerRoom = r
 	ResetRender()
 	me\InsideElevator = False
@@ -4859,7 +4857,7 @@ Function ShowRoomsNoColl%(room.Rooms)
 End Function
 
 Function HideRoomsColl%(room.Rooms)
-	Local i%, j%, k%
+	Local i%, j%
 	Local p.Props, d.Doors, sc.SecurityCams, lvr.Levers, s.Screens
 	
 	If (Not room\HiddenAlpha)
@@ -4934,7 +4932,7 @@ Function HideRoomsColl%(room.Rooms)
 End Function
 
 Function ShowRoomsColl%(room.Rooms)
-	Local i%, j%, k%
+	Local i%, j%
 	Local p.Props, d.Doors, sc.SecurityCams, lvr.Levers, s.Screens
 	
 	If room\HiddenAlpha
@@ -5283,7 +5281,7 @@ End Type
 Global I_Zone.MapZones
 
 Function CreateMap%()
-	Local r.Rooms, r2.Rooms, d.Doors
+	Local r.Rooms, r2.Rooms
 	Local x%, y%, Temp%
 	Local i%, x2%, y2%
 	Local Width%, Height%, TempHeight%, yHallways%
@@ -6129,7 +6127,7 @@ End Type
 
 Function CreateChunkParts%(r.Rooms)
 	Local chp.ChunkPart, chp2.ChunkPart
-	Local i%, StrTemp$, j%
+	Local i%, j%
 	Local ReadingChunk%
 	Local ArraySize% = JsonGetArraySize(SCP1499Chunks)
 	
@@ -6209,7 +6207,6 @@ Const ChunkMaxDistance# = 120.0
 
 Function UpdateChunks%(ChunkPartAmount%, SpawnNPCs% = True)
 	Local ch.Chunk, ch2.Chunk, n.NPCs
-	Local StrTemp$
 	Local PlayerPosX# = EntityX(me\Collider)
 	Local y# = EntityY(PlayerRoom\OBJ)
 	Local PlayerPosZ# = EntityZ(me\Collider)
@@ -6317,7 +6314,7 @@ Function UpdateChunks%(ChunkPartAmount%, SpawnNPCs% = True)
 End Function
 
 Function HideChunks%()
-	Local ch.Chunk, i%
+	Local ch.Chunk
 	
 	For ch.Chunk = Each Chunk
 		If (Not ch\IsSpawnChunk) Then RemoveChunk(ch)

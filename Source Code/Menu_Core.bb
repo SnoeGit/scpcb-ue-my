@@ -3182,7 +3182,6 @@ Function UpdateEnding%()
 					Local Height% = ImageHeight(t\ImageID[IMAGE_PAUSE_MENU])
 					Local x% = mo\Viewport_Center_X - (Width / 2)
 					Local y% = mo\Viewport_Center_Y - (Height / 2)
-					Local i%
 					
 					x = x + (132 * MenuScale)
 					y = y + (432 * MenuScale)

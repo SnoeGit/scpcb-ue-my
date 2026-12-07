@@ -5902,8 +5902,8 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 	If n\IsDead
 		AnimateNPC(n, 1050.0, 1174.0, 0.8, False)
 	Else
-		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, e.Events, emit.Emitter
-		Local i%, Temp%
+		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, emit.Emitter
+		Local Temp%
 		
 		; ~ n\State: Main state
 		
