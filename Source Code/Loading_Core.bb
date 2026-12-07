@@ -936,10 +936,6 @@ Function LoadMonitors%()
 		mon_I\MonitorOverlayID[i] = LoadTexture_Strict("GFX\Map\Textures\lockdown_screen(" + i + ").png", 1, DeleteAllTextures)
 	Next
 	mon_I\MonitorOverlayID[MONITOR_LOCKDOWN_4_OVERLAY] = CreateTextureUsingCacheSystem(1, 1, 1 + 256)
-	SetBuffer(TextureBuffer(mon_I\MonitorOverlayID[MONITOR_LOCKDOWN_4_OVERLAY]))
-	ClsColor(0, 0, 0)
-	Cls()
-	SetBuffer(BackBuffer())
 	
 	For i = MONITOR_079_OVERLAY_1 To MONITOR_079_OVERLAY_7
 		mon_I\MonitorOverlayID[i] = LoadTexture_Strict("GFX\Overlays\scp_079_overlay(" + (i - 4) + ").png", 1, DeleteAllTextures)
