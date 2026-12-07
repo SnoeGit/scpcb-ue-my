@@ -4578,6 +4578,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "500.pill")
 			;[End Block]
+		Case it_pill
+			;[Block]
+			Txt = GetLocalString("itemdesc", "pill")
+			;[End Block]
 		Case it_scp714, it_coarse714, it_fine714
 			;[Block]
 			Txt = GetLocalString("itemdesc", "714")
