@@ -5193,12 +5193,11 @@ Function RenderGUI%()
 	Local INVENTORY_GFX_SPACING% = 35 * MenuScale
 	Local InvImgSize% = (64 * MenuScale) / 2
 	Local MaxItemAmountHalf% = MaxItemAmount / 2
-	Local ShowItemDesc% = -1
-	Local ItName$ = ""
 	
 	Local CoordEx% = 20 * MenuScale
 	Local TooltipPosX% = MousePosX + CoordEx
 	Local TooltipPosY% = MousePosY + CoordEx
+	Local ShowDesc% = False
 	
 	If OtherOpen <> Null
 		Local TempX% = 0
@@ -5221,18 +5220,14 @@ Function RenderGUI%()
 			If OtherOpen = Null Then Exit
 			
 			If OtherOpen\SecondInv[n] <> Null
-				If (IsMouseOn = n Lor SelectedItem <> OtherOpen\SecondInv[n]) Then DrawBlock(OtherOpen\SecondInv[n]\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
-			EndIf
-			If OtherOpen\SecondInv[n] <> Null And SelectedItem <> OtherOpen\SecondInv[n]
-				If IsMouseOn = n
-					If opt\SmoothBars
-						ShowItemDesc = OtherOpen\SecondInv[n]\ItemTemplate\ID
-						ItName = OtherOpen\SecondInv[n]\ItemTemplate\DisplayName
-					Else
-						SetFontEx(fo\FontID[Font_Default])
-						Color(255, 255, 255)
-						TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), OtherOpen\SecondInv[n]\ItemTemplate\DisplayName, True)
-					EndIf
+				If IsMouseOn = n Lor SelectedItem <> OtherOpen\SecondInv[n] Then DrawBlock(OtherOpen\SecondInv[n]\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
+				
+				If opt\SmoothBars
+					If MouseSlot <> 66 Then ShowDesc = True
+				ElseIf IsMouseOn = n
+					SetFontEx(fo\FontID[Font_Default])
+					Color(255, 255, 255)
+					TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), OtherOpen\SecondInv[n]\ItemTemplate\DisplayName, True)
 				EndIf
 			EndIf
 			
@@ -5251,7 +5246,7 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
-		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, ShowItemDesc, ItName)
+		If ShowDesc Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, OtherOpen\SecondInv[MouseSlot])
 		
 		RenderCursor()
 	ElseIf InvOpen
@@ -5398,19 +5393,14 @@ Function RenderGUI%()
 			
 			If Inventory(n) <> Null
 				If IsMouseOn = n Lor SelectedItem <> Inventory(n) Then DrawBlock(Inventory(n)\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
-			EndIf
-			
-			If Inventory(n) <> Null And SelectedItem <> Inventory(n)
-				If IsMouseOn = n
-					If SelectedItem = Null
-						If opt\SmoothBars
-							ShowItemDesc = Inventory(n)\ItemTemplate\ID
-							ItName = Inventory(n)\DisplayName
-						Else
-							SetFontEx(fo\FontID[Font_Default])
-							Color(255, 255, 255)
-							TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), Inventory(n)\DisplayName, True)
-						EndIf
+				
+				If SelectedItem = Null
+					If opt\SmoothBars
+						If MouseSlot <> 66 Then ShowDesc = True
+					ElseIf IsMouseOn = n
+						SetFontEx(fo\FontID[Font_Default])
+						Color(255, 255, 255)
+						TextEx(x + (INVENTORY_GFX_SIZE / 2), y + INVENTORY_GFX_SIZE + INVENTORY_GFX_SPACING - (15 * MenuScale), Inventory(n)\DisplayName, True)
 					EndIf
 				EndIf
 			EndIf
@@ -5428,7 +5418,7 @@ Function RenderGUI%()
 			EndIf
 		EndIf
 		
-		If ShowItemDesc <> - 1 Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, ShowItemDesc, ItName)
+		If ShowDesc Then RenderItemTooltip(TooltipPosX, TooltipPosY, 300 * MenuScale, 300 * MenuScale, Inventory(MouseSlot))
 		
 		RenderCursor()
 	Else

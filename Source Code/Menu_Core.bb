@@ -4464,7 +4464,7 @@ Function RenderCustomDifficultyTooltip%(x%, y%, Width%, Height%, Setting%)
 	RowText(Txt, fX, fY, fW, fH)
 End Function
 
-Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
+Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 	Local fx# = x + 10 * MenuScale
 	Local fy# = y + 10 * MenuScale
 	Local fw# = Width - 20 * MenuScale
@@ -4473,7 +4473,7 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 	Local Txt$ = ""
 	
 	Color(255, 255, 255)
-	Select Desc 
+	Select item\ItemTemplate\ID
 		Case it_key0
 			;[Block]
 			Txt = GetLocalString("itemdesc", "key0")
@@ -4724,14 +4724,14 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, Desc%, ItName$)
 			;[End Block]
 	End Select
 	
-	Lines = GetLineAmount(ItName, fw, fh)
+	Lines = GetLineAmount(item\ItemTemplate\Name, fw, fh)
 	
 	Lines2 = GetLineAmount(Txt, fw, fh)
-	RenderFrame(x, y, Width, (((StringHeight(ItName) * Lines) + (15 + Lines) * MenuScale) + (StringHeight(Txt) * Lines2) + (10 + Lines2) * MenuScale))
+	RenderFrame(x, y, Width, (((StringHeight(item\ItemTemplate\Name) * Lines) + (15 + Lines) * MenuScale) + (StringHeight(Txt) * Lines2) + (10 + Lines2) * MenuScale))
 	SetFontEx(fo\FontID[Font_Default_Bold])
-	RowText(ItName, fx, fy, fw, fh)
+	RowText(item\ItemTemplate\Name, fx, fy, fw, fh)
 	SetFontEx(fo\FontID[Font_Default])
-	RowText(Txt, fx, (fy + (StringHeight(ItName) * Lines) + (5 + Lines) * MenuScale), fw, fh)
+	RowText(Txt, fx, (fy + (StringHeight(item\ItemTemplate\Name) * Lines) + (5 + Lines) * MenuScale), fw, fh)
 End Function
 
 Enum OptionTooltips
