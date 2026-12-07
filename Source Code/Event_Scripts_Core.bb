@@ -9858,7 +9858,8 @@ Function UpdateEvent_Tesla%(e.Events)
 			EndIf
 		Else
 			StopChannel(e\SoundCHN) : e\SoundCHN = 0
-			e\EventState = 3.0
+			; Use new disabled state
+			e\EventState = 4.0
 			e\EventState2 = (-70.0) * 90.0
 		EndIf
 		
@@ -10036,7 +10037,7 @@ Function UpdateEvent_Broken_Tesla%(e.Events)
 						PlayAnnouncement("SFX\Character\MTF\AnnouncTeslaDisabled" + Rand(0, 2) + ".ogg")
 						e\room\NPC[1] = Null
 						e\EventState2 = -70.0 * 90.0
-						e\EventState = 3.0
+						e\EventState = 4.0
 						Return
 					EndIf
 				EndIf
@@ -10070,6 +10071,12 @@ Function UpdateEvent_Broken_Tesla%(e.Events)
 					If (Not EntityHidden(e\room\Objects[i])) Then HideEntity(e\room\Objects[i])
 				Next
 				If e\EventState2 >= 0.0 Then e\EventState = 0.0
+				;[End Block]
+			Case 4.0; ~ Disabled state; See the new MTF code snippet
+				;[Block]
+				For i = 0 To 1
+					If (Not EntityHidden(e\room\Objects[i])) Then HideEntity(e\room\Objects[i])
+				Next
 				;[End Block]
 		End Select
 		If EntityPitch(e\room\RoomLevers[1]\OBJ) < 0.0
