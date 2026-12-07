@@ -4486,6 +4486,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "key.lost")
 			;[End Block]
+		Case it_scp860
+			;[Block]
+			Txt = GetLocalString("itemdesc", "860")
+			;[End Block]
 		Case it_hand, it_hand2, it_hand3
 			;[Block]
 			Txt = GetLocalString("itemdesc", "severedhand")
