@@ -7022,7 +7022,7 @@ Function UpdateLeave1499%()
 					Next
 
 					; ~ Testing the conditions for gravity to be simulated on the n.NPCs shortly after leaving 1499 dimension
-					notAtClippingRisk = Not ShouldEntitiesFall Lor n\GravityMult = 0.0 Lor n\MaxGravity = 0.0 Lor n\IsDead Lor n\InFacility <> InFacility
+					notAtClippingRisk = (Not ShouldEntitiesFall) Lor n\GravityMult = 0.0 Lor n\MaxGravity = 0.0 Lor n\IsDead Lor n\InFacility <> InFacility
 					notAtClippingRisk = notAtClippingRisk Lor DistanceSquared(I_1499\PrevX, EntityX(n\Collider), I_1499\PrevZ, EntityZ(n\Collider)) >= PowTwo(HideDistance / 1.5)
 					If Not (notAtClippingRisk Lor n\FallingPickDistance <= 0.0 Lor n\InFacility <> NullFloor)
 						notAtClippingRisk = True
