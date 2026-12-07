@@ -5396,7 +5396,7 @@ Function RenderGUI%()
 				
 				If SelectedItem = Null
 					If opt\SmoothBars
-						If MouseSlot <> 66 Then ShowDesc = True
+						If MouseSlot <> 66 And Inventory(MouseSlot) <> Null Then ShowDesc = True
 					ElseIf IsMouseOn = n
 						SetFontEx(fo\FontID[Font_Default])
 						Color(255, 255, 255)
