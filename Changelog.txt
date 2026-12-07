@@ -8,6 +8,9 @@
 - Added descriptions to the esoteric settings.
 - Added Continue button to play last played save.
 
+[NPCs]
+- SCP-049 has a new animation for when stunned by the lavender spray.
+
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
 - Fixed missing vent in «room2_6_hcz»
