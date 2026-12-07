@@ -2986,7 +2986,7 @@ Function RenderPauseMenu%()
 						
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.quickload"))
 						
-						If MouseOn(x, y - ((140 + (20 * opt\CanOpenConsole)) * MenuScale), 380 * MenuScale, ((160 + (20 * opt\CanOpenConsole)) * MenuScale)) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
+						If MouseOn(x, y - ((200 + (20 * opt\CanOpenConsole)) * MenuScale), 380 * MenuScale, ((220 + (20 * opt\CanOpenConsole)) * MenuScale)) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
 						
 						RenderMenuButtons()
 						RenderMenuTicks()
