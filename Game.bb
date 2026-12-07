@@ -14,6 +14,7 @@ Global ErrorMessageInitialized% = False
 Const VersionNumber$ = "1.6.1"
 
 InitErrorMsgs(13, True)
+SetDarkMode(True)
 
 Function UpdateErrorMessages%()
 	SetErrorMsg(0, Format(GetLocalString("error", "title"), VersionNumber))
