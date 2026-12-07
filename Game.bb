@@ -11,7 +11,7 @@
 
 Global ErrorMessageInitialized% = False
 
-Const VersionNumber$ = "1.6.1"
+Const VersionNumber$ = "1.6.2"
 
 InitErrorMsgs(13, True)
 SetDarkMode(True)
