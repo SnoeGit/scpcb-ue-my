@@ -120,7 +120,7 @@ Function UpdateMainMenu%()
 		EndIf
 		
 		mm\BlinkTimer = mm\BlinkTimer - fps\Factor[0]
-
+		
 		If mm\BlinkTimer <= 0.0
 			If mm\Show173
 				mm\Show173 = False
