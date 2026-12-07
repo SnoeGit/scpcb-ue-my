@@ -7,6 +7,12 @@
 - Increase framelimit to 300.
 - Added descriptions to the esoteric settings.
 - Added Continue button to play last played save.
+- Can use a keybind to quickload.
+- Fair Play achievement is only disabled if you actually type into console.
+- Classic HUD improvements.
+
+[Items]
+ - Eyedrops and Lavender spray display uses left.
 
 [NPCs]
 - SCP-049 has a new animation for when stunned by the lavender spray.
@@ -19,6 +25,7 @@
 - Fixed item overlays continuing to display during an ending.
 - Fixed gamma affecting the menus.
 - Fixed eyedrops from SCP-1162-ARC not being multi-use.
+- Fixed Syringes still having a usage timer.
 - Fixed Hazmat Suit overlay issues.
 
 {1.6.1}
