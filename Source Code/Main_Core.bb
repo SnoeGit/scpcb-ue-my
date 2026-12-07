@@ -5223,7 +5223,7 @@ Function RenderGUI%()
 				If IsMouseOn = n Lor SelectedItem <> OtherOpen\SecondInv[n] Then DrawBlock(OtherOpen\SecondInv[n]\InvImg, x + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale), y + (INVENTORY_GFX_SIZE / 2) - (32 * MenuScale))
 				
 				If opt\SmoothBars
-					If MouseSlot <> 66 Then ShowDesc = True
+					If MouseSlot <> 66 And OtherOpen\SecondInv[MouseSlot] <> Null Then ShowDesc = True
 				ElseIf IsMouseOn = n
 					SetFontEx(fo\FontID[Font_Default])
 					Color(255, 255, 255)
