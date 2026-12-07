@@ -7399,6 +7399,50 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 		
 		; ~ Teleport back to the facility if fell through the floor
 		If (Not me\Zombie) And n\InFacility = LowerFloor Then TeleportCloser(n)
+
+		; ~ Disabling Tesla Gates even if player isn't nearby
+		If n\InFacility = NullFloor
+			Local amAtTeslaGate% = False
+			For e.Events = Each Events
+				; ~ Player leaving the vicinity can cause the tesla gate to be frozen in a non-zero state
+				; (especially the broken ones, where it happens almost every time), so I added a Disabled state (4),
+				; just so that the MTF agent doesn't try to repeatedly disable an already disabled gate.
+				If e\EventState = 4.0 Lor e\room\Dist < 16.0 Lor Not (e\EventID = e_tesla Lor e\EventID = e_broken_tesla) Lor Not EntityHidden(e\room\OBJ)
+					; ~ Do nothing
+				ElseIf IsInsideBox(n\Collider, e\room\BoundingBox)
+					n\CurrentRoom = e\room
+					amAtTeslaGate = True
+					Exit
+				EndIf
+			Next
+
+			If amAtTeslaGate
+				Local xRoom#, yRoom#, zRoom#, npcX#, npcY#, npcZ#
+				xRoom = EntityX(e\room\OBJ, True) : zRoom = EntityZ(e\room\OBJ, True) : yRoom = EntityY(e\room\OBJ, True)
+				npcX = EntityX(n\Collider, True) : npcZ = EntityZ(n\Collider, True) : npcY = EntityY(n\Collider, True)
+
+				; ~ Near carbon-copy of the relevant code in the tesla gate script
+				If e\room\NPC[1] = Null
+					If IsEqual(npcX, xRoom, 2.0) And IsEqual(npcZ, zRoom, 2.0) And IsEqual(npcY, yRoom, 1.3)
+						n\PrevState = 1
+						n\PathTimer = 0.0
+						n\PathStatus = PATH_STATUS_NO_SEARCH
+						n\State3 = 70.0 * 10.0
+						n\State = MTF_DISABLING_TESLA
+						e\room\NPC[1] = n
+					EndIf
+				ElseIf e\room\NPC[1]\State3 <= 0.0
+					e\EventState = 4.0
+					e\EventState2 = (-70.0) * 90.0
+
+					If ChannelPlaying(e\SoundCHN) Then StopChannel(e\SoundCHN) : e\SoundCHN = 0
+					PlayAnnouncement("SFX\Character\MTF\AnnouncTeslaDisabled" + Rand(0, 2) + ".ogg")
+					e\room\NPC[1] = Null
+					
+					If e\EventID = e_tesla Then RotateEntity(e\room\RoomLevers[0]\OBJ, 80.0, EntityYaw(e\room\RoomLevers[0]\OBJ), 0.0)
+				EndIf
+			EndIf
+		EndIf
 		
 		If n\HP =< 0
 			n\IsDead = True
