@@ -1090,6 +1090,7 @@ Function UpdateNPCs%()
 			EndIf
 		Else
 			If GravityDist < PowTwo(HideDistance / 1.5) Lor n\InFacility > UpperFloor
+				; ~ If player is nearby, simulate gravity the usual way (or not if gravity disabled this tick)
 				If n\InFacility = InFacility
 					Local r.Rooms
 					Local CollidedFloor% = False
@@ -1150,8 +1151,25 @@ Function UpdateNPCs%()
 					n\DropSpeed = 0.0
 				EndIf
 			Else
-				n\DropSpeed = 0.0
-			EndIf
+				; ~ If player is not nearby, then snap y coordinates to that of a nearby target waypoint (plus appropriate corrections)
+ 				n\DropSpeed = 0.0
+ 				If n\PathStatus = PATH_STATUS_FOUND
+ 					Local currWaypoint.WayPoints = n\Path[n\PathLocation]
+ 					If currWaypoint <> Null
+						Local itsX#, itsY#, itsZ#
+						Local wpX#, wpY#, wpZ#
+						itsX = EntityX(n\Collider, True)
+						itsY = EntityY(n\Collider, True)
+						itsZ = EntityZ(n\Collider, True)
+ 						wpX = EntityX(currWaypoint\OBJ, True)
+ 						wpY = EntityY(currWaypoint\OBJ, True)
+ 						wpZ = EntityZ(currWaypoint\OBJ, True)
+						If Not (Not IsEqual(wpX, itsX, 0.1) Lor Not IsEqual(wpZ, itsZ, 0.1) Lor Not IsEqual(wpY, itsY, n\CollRadius + 0.5))
+							PositionEntity(n\Collider, itsX, wpY + n\CollRadius, itsZ, True)
+						EndIf
+ 					EndIf
+ 				EndIf
+ 			EndIf
 		EndIf
 		UpdateNPCIce(n)
 		If n\NPCType = NPCTypeCockroach Lor n\NPCType = NPCType1048_A Lor n\NPCType = NPCType035_Tentacle
