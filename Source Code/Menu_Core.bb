@@ -2157,10 +2157,6 @@ Function UpdatePauseMenu%()
 				Select igm\OptionsMenu
 					Case MenuTab_Options_Graphics
 						;[Block]
-						opt\BumpEnabled = UpdateMenuTick(x, y, opt\BumpEnabled, True)
-						
-						y = y + (30 * MenuScale)
-						
 						opt\VSync = UpdateMenuTick(x, y, opt\VSync)
 						
 						y = y + (30 * MenuScale)
@@ -2313,10 +2309,6 @@ Function UpdatePauseMenu%()
 						y = y + (40 * MenuScale)
 						
 						opt\VoiceVolume = UpdateMenuSlideBar(x, y, 100 * MenuScale, opt\VoiceVolume * 100.0, 4) / 100.0
-						
-						y = y + (40 * MenuScale)
-						
-						opt\EnableSFXRelease = UpdateMenuTick(x, y, opt\EnableSFXRelease, True)
 						
 						y = y + (30 * MenuScale)
 						
@@ -2534,10 +2526,6 @@ Function UpdatePauseMenu%()
 						y = y + (30 * MenuScale)
 						
 						opt\LauncherEnabled = UpdateMenuTick(x, y, opt\LauncherEnabled)
-						
-						y = y + (40 * MenuScale)
-						
-						UpdateMenuButton(x - (270 * MenuScale), y, 195 * MenuScale, 30 * MenuScale, GetLocalString("options", "reset"), Font_Default, False, True)
 						;[End Block]
 				End Select
 			EndIf
@@ -2791,12 +2779,6 @@ Function RenderPauseMenu%()
 				Select igm\OptionsMenu
 					Case MenuTab_Options_Graphics
 						;[Block]
-						Color(100, 100, 100)
-						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "bump"))
-						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) And OnSliderID = 0 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_BumpMapping)
-						
-						y = y + (30 * MenuScale)
-						
 						Color(255, 255, 255)
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "vsync"))
 						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) And OnSliderID = 0 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_VSync)
@@ -2876,12 +2858,6 @@ Function RenderPauseMenu%()
 						
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "voicevolume"))
 						If (MouseOn(x + (250 * MenuScale), y, MouseOnCoord * 5.7, MouseOnCoord) And OnSliderID = 0) Lor OnSliderID = 4 Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_VoiceVolume, opt\VoiceVolume)
-						
-						y = y + (40 * MenuScale)
-						
-						Color(100, 100, 100)
-						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "autorelease"))
-						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) And OnSliderID = 0 Then RenderOptionsTooltip(tX, tY, tW, tH + 220 * MenuScale, Tooltip_SoundAutoRelease)
 						
 						y = y + (30 * MenuScale)
 						
@@ -3063,10 +3039,6 @@ Function RenderPauseMenu%()
 						
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "launcher"))
 						If MouseOn(x + (270 * MenuScale), y, MouseOnCoord, MouseOnCoord) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_Launcher)
-						
-						y = y + (40 * MenuScale)
-						
-						If MouseOn(x, y, 195 * MenuScale, 30 * MenuScale) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ResetOptions)
 						
 						RenderMenuButtons()
 						RenderMenuTicks()
