@@ -4616,11 +4616,11 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[End Block]
 		Case it_eyedrops, it_eyedrops2, it_fineeyedrops, it_veryfineeyedrops
 			;[Block]
-			Txt = GetLocalString("itemdesc", "eyedrops") + " " + item\State
+			Txt = Format(GetLocalString("itemdesc", "eyedrops"), Item\State)
 			;[End Block]
 		Case it_lavenderspray
 			;[Block]
-			Txt = GetLocalString("itemdesc", "lavenderspray") + " " + item\State
+			Txt = Format(GetLocalString("itemdesc", "lavenderspray"), Item\State)
 			;[End Block]
 		Case it_gasmask, it_finegasmask, it_veryfinegasmask
 			;[Block]
