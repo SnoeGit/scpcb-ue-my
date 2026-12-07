@@ -815,12 +815,12 @@ Function UpdateMainMenu%()
 						If opt\CanOpenConsole
 							UpdateMenuInputBox(x - (150 * MenuScale), y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\CONSOLE, MaxKeyNames)], Font_Default, 12)
 							
-							x = x + (140 * MenuScale)
+							Temp = 140
 						Else
-							x = x - (150 * MenuScale)
+							Temp = -150
 						EndIf
 						
-						UpdateMenuInputBox(x, y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\QUICKLOAD, MaxKeyNames)], Font_Default, 14)
+						UpdateMenuInputBox(x + Temp * MenuScale, y, 110 * MenuScale, 20 * MenuScale, key\Name[Min(key\QUICKLOAD, MaxKeyNames)], Font_Default, 14)
 						
 						Local TempKey%
 						
@@ -1670,14 +1670,14 @@ Function RenderMainMenu%()
 					If opt\CanOpenConsole
 						TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.console"))
 						
-						x = x + (260 * MenuScale)
+						Temp = 260
 					Else
-						x = x
+						Temp = 0
 					EndIf
 					
-					TextEx(x, y + (5 * MenuScale), GetLocalString("options", "key.quickload"))
+					TextEx(x + Temp * MenuScale, y + (5 * MenuScale), GetLocalString("options", "key.quickload"))
 					
-					If MouseOn(x, y - ((60 + (20 * opt\CanOpenConsole)) * MenuScale), Width - MouseOnCoord * 2, (120 + (20 * opt\CanOpenConsole)) * MenuScale) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
+					If MouseOn(x, y - (100 * MenuScale), Width - MouseOnCoord * 2, 120 * MenuScale) Then RenderOptionsTooltip(tX, tY, tW, tH, Tooltip_ControlConfiguration)
 					;[End Block]
 				Case MainMenuTab_Options_Advanced
 					;[Block]
