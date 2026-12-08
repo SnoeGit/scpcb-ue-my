@@ -228,9 +228,7 @@ Repeat
 	If (ElapsedMilliSecs > 0 And ElapsedMilliSecs < 500) Then fps\Accumulator = fps\Accumulator + Max(0.0, Float(ElapsedMilliSecs) * 70.0 / 1000.0)
 	fps\PrevTime = fps\CurrTime
 	
-	If MainMenuOpen
-		CapFPS(60)
-	ElseIf opt\FrameLimit > 0.0
+	If opt\FrameLimit > 0.0
 		CapFPS(opt\FrameLimit)
 	Else
 		UncapFPS()
@@ -247,7 +245,7 @@ Repeat
 	
 	If KeyHit(key\SCREENSHOT) Then GetScreenshot()
 	
-	Flip(opt\VSync)
+	Flip(opt\VSync Lor MainMenuOpen)
 Forever
 ;[End Block]
 
