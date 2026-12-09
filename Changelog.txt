@@ -16,6 +16,7 @@
 
 [NPCs]
 - SCP-049 has a new animation for when stunned by the lavender spray.
+- Additional SCP-008-1 spawn after containing SCP-008 and leaving the SCP-008 chamber area and not just SCP-008 is contained.
 
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
@@ -27,6 +28,8 @@
 - Fixed eyedrops from SCP-1162-ARC not being multi-use.
 - Fixed Syringes still having a usage timer.
 - Fixed Hazmat Suit overlay issues.
+- Fixed balcony guard shoot particle being misplaced.
+- Fixed remaining missing item descriptions.
 
 {1.6.1}
 
