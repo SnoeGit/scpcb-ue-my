@@ -5736,6 +5736,7 @@ End Function
 
 Function UpdateEvent_Cont2_008%(e.Events)
 	If PlayerRoom = e\room
+		Local n.NPCs
 		
 		If e\EventState = 2.0
 			TurnCheckpointMonitorsOff(False)
@@ -5825,12 +5826,18 @@ Function UpdateEvent_Cont2_008%(e.Events)
 					Next
 					OpenCloseDoor(e\room\RoomDoors[2])
 					
-					Local n.NPCs
-					
 					TFormPoint(-240.0, -5026.0, -635.0, e\room\OBJ, 0)
 					n.NPCs = CreateNPC(NPCType008_1, TFormedX(), TFormedY(), TFormedZ())
 					n\State = 3.0
 					
+					e\EventState2 = 2.0
+				EndIf
+				RotateEntity(e\room\Objects[1], CurveAngle(0.0, EntityPitch(e\room\Objects[1], True), 15.0), EntityYaw(e\room\Objects[1], True), 0.0, True)
+			EndIf
+		Else
+			If e\EventState = 1.0 Then e\EventState = 0.0
+			If e\EventState2 = 2.0
+				If e\EventState3 = 0.0
 					n.NPCs = CreateNPC(NPCType008_1, e\room\x, -250.0, e\room\z)
 					ChangeNPCTextureID(n, NPC_008_1_TEXTURE)
 					n\State = 3.0 : n\IdleTimer = 70.0 * -30.0
@@ -5838,13 +5845,8 @@ Function UpdateEvent_Cont2_008%(e.Events)
 					n.NPCs = CreateNPC(NPCType008_1, e\room\x, -250.0, e\room\z)
 					ChangeNPCTextureID(n, NPC_008_1_TEXTURE_2)
 					n\State = 3.0 : n\IdleTimer = 70.0 * -60.0
-					
-					e\EventState2 = 2.0
 				EndIf
-				RotateEntity(e\room\Objects[1], CurveAngle(0.0, EntityPitch(e\room\Objects[1], True), 15.0), EntityYaw(e\room\Objects[1], True), 0.0, True)
 			EndIf
-		ElseIf e\EventState = 1.0
-			e\EventState = 0.0
 		EndIf
 		
 		Local x1# = EntityX(me\Collider, True), y1# = EntityY(me\Collider, True), z1# = EntityZ(me\Collider, True)
