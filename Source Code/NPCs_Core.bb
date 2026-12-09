@@ -1110,6 +1110,7 @@ Function UpdateNPCs%()
 						If ShouldEntitiesFall
 							Local UpdateGravity% = False
 							
+							; ~ So if the NPC is not in the main sublevel, it can skip all this? Wtf?
 							If n\InFacility = NullFloor
 								For r.Rooms = Each Rooms
 									If IsInsideBox(n\Collider, r\BoundingBox)
