@@ -6991,6 +6991,8 @@ Global I_1499.SCP1499
 Function UpdateLeave1499%()
 	Local r.Rooms, it.Items, r2.Rooms, r1499.Rooms, n.NPCs
 	Local i%
+
+	Local notAtClippingRisk%
 	
 	If I_1499\Using = 0 And PlayerRoom\RoomTemplate\RoomID = r_dimension_1499
 		For r.Rooms = Each Rooms
@@ -7001,6 +7003,48 @@ Function UpdateLeave1499%()
 				I_1499\y = EntityY(me\Collider)
 				I_1499\z = EntityZ(me\Collider)
 				TeleportEntity(me\Collider, I_1499\PrevX, I_1499\PrevY + 0.125, I_1499\PrevZ)
+
+				; TeleportEntity() doesn't update this
+				InFacility = IsInFacility(EntityY(me\Collider))
+				; Updating this early
+				PlayerRoom = r
+				; ~ Note: TeleportToRoom disables ShouldEntitiesFall for one tick, that's why this is moved here.
+				For n.NPCs = Each NPCs
+					; Update this now
+					n\InFacility = IsInFacility(EntityY(n\Collider))
+
+					; Update this now too!
+					For r2.Rooms = Each Rooms
+						If IsInsideBox(n\Collider, r2\BoundingBox)
+							n\CurrentRoom = r2
+							Exit
+						EndIf
+					Next
+
+					; ~ Testing the conditions for gravity to be simulated on the n.NPCs shortly after leaving 1499 dimension
+					notAtClippingRisk = Not ShouldEntitiesFall Lor n\GravityMult = 0.0 Lor n\MaxGravity = 0.0 Lor n\IsDead Lor n\InFacility <> InFacility
+					notAtClippingRisk = notAtClippingRisk Lor DistanceSquared(I_1499\PrevX, EntityX(n\Collider), I_1499\PrevZ, EntityZ(n\Collider)) >= PowTwo(HideDistance / 1.5)
+					If Not (notAtClippingRisk Lor n\FallingPickDistance <= 0.0 Lor n\InFacility <> NullFloor)
+						notAtClippingRisk = True
+						If n\CurrentRoom <> Null
+							If n\CurrentRoom = PlayerRoom Lor IsRoomAdjacent(n\CurrentRoom, PlayerRoom) Then notAtClippingRisk = False
+							If notAtClippingRisk
+								For i = 0 To MaxRoomAdjacents - 1
+									If IsRoomAdjacent(n\CurrentRoom, PlayerRoom\Adjacent[i])
+										notAtClippingRisk = False
+										Exit
+									EndIf
+								Next
+							EndIf
+						EndIf
+					EndIf
+
+					If Not notAtClippingRisk
+						PositionEntity(n\Collider, EntityX(n\Collider, True), EntityY(n\Collider, True) + 0.05, EntityZ(n\Collider, True), True)
+						ResetEntity(n\Collider)
+					EndIf
+				Next
+
 				TeleportToRoom(r)
 				If I_1499\PrevRoom\RoomTemplate\RoomID = r_room3_storage And InFacility = LowerFloor
 					For i = 0 To 3
@@ -7029,12 +7073,6 @@ Function UpdateLeave1499%()
 						EndIf
 					EndIf
 				Next
-				;For n.NPCs = Each NPCs
-				;	If (Not n\IsDead) And n\NPCType <> NPCType1048 And n\NPCType <> NPCTypeCockroach
-				;		PositionEntity(n\Collider, EntityX(n\Collider, True), EntityY(n\Collider, True) + 0.125, EntityZ(n\Collider, True), True)
-				;		ResetEntity(n\Collider)
-				;	EndIf
-				;Next
 				r1499 = Null
 				fog\FarDist = 6.0
 				ClearFogColor()
