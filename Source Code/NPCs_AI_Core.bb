@@ -5544,8 +5544,8 @@ Function UpdateNPCTypeGuard%(n.NPCs)
 			AnimateNPC(n, 245.0, 248.0, 0.35)
 			If n\Reload = 0.0
 				PlaySoundEx(snd_I\GunshotSFX[0], Camera, n\Collider, 15.0)
-				Pvt = GetDummyPivot(EntityPitch(n\Collider), EntityYaw(n\Collider), 0.0, True)
-				PositionEntity(Pvt, EntityX(n\OBJ), EntityY(n\OBJ), EntityZ(n\OBJ))
+				Pvt = GetDummyPivot(EntityX(n\Collider), EntityY(n\Collider) - n\CollRadius, EntityZ(n\Collider), True)
+				RotateEntity(Pvt, EntityPitch(n\Collider), EntityYaw(n\Collider), 0.0, True)
 				MoveEntity(Pvt, 0.0622, 0.83925, 0.5351)
 				
 				;Shoot(n, EntityX(Pvt), EntityY(Pvt), EntityZ(Pvt), 0.0, 0.0)
