@@ -131,6 +131,7 @@
 - Added Franklin to one of the Gate A towers.
 - SCP-012's sanity drain is faster.
 - Moved «cont3_513» to LCZ.
+- Moved «room1_cmr» to «room2_ic».
 - Improved «room2_4_lcz», «room2c_gw_lcz», «room2_servers_ez», «room2_nuke», «cont1_079», and «cont2_409».
 - Decreased damage dealt by SCP-205.
 - SCP-860-1 can now be viewed from the door itself.
