@@ -30,6 +30,7 @@
 - Fixed Hazmat Suit overlay issues.
 - Fixed balcony guard shoot particle being misplaced.
 - Fixed remaining missing item descriptions.
+- Fixed typing animation for scientists in intro.
 
 {1.6.1}
 
