@@ -4489,6 +4489,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "860")
 			;[End Block]
+		Case it_fine860
+			;[Block]
+			Txt = GetLocalString("itemdesc", "860.fine")
+			;[End Block]
 		Case it_hand, it_hand2, it_hand3
 			;[Block]
 			Txt = GetLocalString("itemdesc", "severedhand")
@@ -4593,7 +4597,7 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "nav")
 			;[End Block]
-		Case it_radio, it_fineradio, it_veryfineradio
+		Case it_radio,, it_18vradio, it_fineradio, it_veryfineradio
 			;[Block]
 			Txt = GetLocalString("itemdesc", "radio")
 			;[End Block]
