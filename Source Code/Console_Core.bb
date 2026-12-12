@@ -48,6 +48,10 @@ Type Cheats
 	Field SuperMan%, SuperManTimer#
 	Field DebugHUD%
 	Field ShowMap%
+	Field debugDisableGravity%
+	Field debugDisableItemGravity%
+	Field debugInstantUsage%
+	Field debugDisableAI%
 End Type
 
 Global chs.Cheats
@@ -62,6 +66,10 @@ Function ClearCheats%()
 	chs\SuperManTimer = 0.0
 	chs\DebugHUD = 0
 	If chs\ShowMap <> 2 Then chs\ShowMap = False
+	chs\debugDisableGravity = False
+	chs\debugDisableItemGravity = False
+	chs\debugInstantUsage = False
+	chs\debugDisableAI = False
 End Function
 
 Function InitCheats%()
@@ -413,6 +421,7 @@ End Function
 Function ExecuteConsoleCommand%(ConsoleMessage$)
 	Local e.Events, e2.Events, r.Rooms, it.Items, n.NPCs, itt.ItemTemplates, rt.RoomTemplates
 	Local Tex%, Tex2%, Temp%, i%
+	Local tempBool%
 	Local Args$, StrTemp$, StrTemp2$, StrTemp3$, StrTemp4$
 	
 	If Instr(ConsoleInput, " ") <> 0
@@ -508,6 +517,10 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMsg("- sanic")
 					CreateConsoleMsg("- weed")
 					CreateConsoleMsg("- showmap")
+					CreateConsoleMsg("- nogravity")
+					CreateConsoleMsg("- nogravityitem")
+					CreateConsoleMsg("- instantusage")
+					CreateConsoleMsg("- togglenpcai")
 					CreateConsoleMsg("******************************")
 					CreateConsoleMsg(GetLocalString("console", "help.command"))
 					CreateConsoleMsg("******************************")
@@ -799,11 +812,152 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					CreateConsoleMultiMsg(GetLocalString("console", "help.codes"))
 					CreateConsoleMsg("******************************")
 					;[End Block]
+				Case "nogravity"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "nogravity"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.nograv"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
+				Case "nogravityitem"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "nogravityitem"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.nogravitem"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
+				Case "instantusage"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "instantusage"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.instuse"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
+				Case "togglenpcai"
+					;[Block]
+					CreateConsoleMsg(Format(GetLocalString("console", "help.title"), "togglenpcai"))
+					CreateConsoleMsg("******************************")
+					CreateConsoleMultiMsg(GetLocalString("console", "help.togglenpcai"))
+					CreateConsoleMsg("******************************")
+					;[End Block]
 				Default
 					;[Block]
 					CreateConsoleMsg(GetLocalString("console", "help.no"), 255, 150, 0)
 					;[End Block]
 			End Select
+			;[End Block]
+		Case "nogravity"
+			;[Block]
+			tempBool = chs\debugDisableGravity
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "nograv.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "nograv.off"))
+			EndIf
+
+			chs\debugDisableGravity = tempBool
+			ShouldEntitiesFall = Not tempBool
+			;[End Block]
+		Case "nogravityitem"
+			;[Block]
+			tempBool = chs\debugDisableItemGravity
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "nogravitem.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "nogravitem.off"))
+			EndIf
+
+			chs\debugDisableItemGravity = tempBool
+			;[End Block]
+		Case "instantusage"
+			;[Block]
+			tempBool = chs\debugInstantUsage
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "instuse.on"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "instuse.off"))
+			EndIf
+
+			chs\debugInstantUsage = tempBool
+			;[End Block]
+		Case "togglenpcai"
+			;[Block]
+			tempBool = chs\debugDisableAI
+			StrTemp = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+			
+			Select StrTemp
+				Case "on", "1", "true"
+					;[Block]
+					tempBool = False
+					;[End Block]
+				Case "off", "0", "false"
+					;[Block]
+					tempBool = True
+					;[End Block]
+				Default
+					;[Block]
+					tempBool = (Not tempBool)
+					;[End Block]
+			End Select
+
+			If (tempBool)
+				CreateConsoleMsg(GetLocalString("console", "togglenpcai.off"))
+			Else
+				CreateConsoleMsg(GetLocalString("console", "togglenpcai.on"))
+			EndIf
+
+			chs\debugDisableAI = tempBool
 			;[End Block]
 		Case "ending"
 			;[Block]
@@ -1016,10 +1170,19 @@ Function ExecuteConsoleCommand%(ConsoleMessage$)
 					;[End Block]
 			End Select
 			
+			Local wp_debug_paint.WayPoints, tSphere_debug_paint%
 			If WireFrameState
 				CreateConsoleMsg(GetLocalString("console", "wf.on"))
+				For wp_debug_paint.WayPoints = Each WayPoints
+					tSphere_debug_paint = FindChild(wp_debug_paint\OBJ, "debug_waypoint_marker")
+					If tSphere_debug_paint <> 0 Then ShowEntity(tSphere_debug_paint)
+				Next
 			Else
 				CreateConsoleMsg(GetLocalString("console", "wf.off"))
+				For wp_debug_paint.WayPoints = Each WayPoints
+					tSphere_debug_paint = FindChild(wp_debug_paint\OBJ, "debug_waypoint_marker")
+					If tSphere_debug_paint <> 0 Then HideEntity(tSphere_debug_paint)
+				Next
 			EndIf
 			
 			WireFrame(WireFrameState)

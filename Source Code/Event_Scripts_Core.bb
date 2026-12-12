@@ -9105,14 +9105,14 @@ Function UpdateEvent_Dimension_1499%(e.Events)
 				ResetEntity(me\Collider)
 			EndIf
 			; ~ A hacky fix to make items not fall that are in SCP-1499's dimension
-			For it.Items = Each Items
-				If EntityY(it\Collider) > 750.0
-					If EntityY(it\Collider) < 800.0
-						PositionEntity(it\Collider, EntityX(it\Collider), 800.5, EntityZ(it\Collider))
-						ResetEntity(it\Collider)
-					EndIf
-				EndIf
-			Next
+			;For it.Items = Each Items
+			;	If EntityY(it\Collider) > 750.0
+			;		If EntityY(it\Collider) < 800.0
+			;			PositionEntity(it\Collider, EntityX(it\Collider), 800.5, EntityZ(it\Collider))
+			;			ResetEntity(it\Collider)
+			;		EndIf
+			;	EndIf
+			;Next
 			For du.Dummy1499_1 = Each Dummy1499_1
 				If e\EventState3 < 70.0 * 30.0
 					If du\Anim
@@ -9846,7 +9846,8 @@ Function UpdateEvent_Tesla%(e.Events)
 			EndIf
 		Else
 			StopChannel(e\SoundCHN) : e\SoundCHN = 0
-			e\EventState = 3.0
+			; Use new disabled state
+			e\EventState = 4.0
 			e\EventState2 = (-70.0) * 90.0
 		EndIf
 		
@@ -9951,6 +9952,12 @@ Function UpdateEvent_Tesla%(e.Events)
 				Next
 				If e\EventState2 >= 0.0 Then e\EventState = 0.0
 				;[End Block]
+			Case 4.0; ~ Disabled state; See the new MTF code snippet
+				;[Block]
+				For i = 0 To 1
+					If (Not EntityHidden(e\room\Objects[i])) Then HideEntity(e\room\Objects[i])
+				Next
+				;[End Block]
 		End Select
 		If EntityPitch(e\room\RoomLevers[1]\OBJ) < 0.0
 			e\EventState4 = Min(e\EventState4 + fps\Factor[0], 0.0)
@@ -10024,7 +10031,7 @@ Function UpdateEvent_Broken_Tesla%(e.Events)
 						PlayAnnouncement("SFX\Character\MTF\AnnouncTeslaDisabled" + Rand(0, 2) + ".ogg")
 						e\room\NPC[1] = Null
 						e\EventState2 = -70.0 * 90.0
-						e\EventState = 3.0
+						e\EventState = 4.0
 						Return
 					EndIf
 				EndIf
@@ -10058,6 +10065,12 @@ Function UpdateEvent_Broken_Tesla%(e.Events)
 					If (Not EntityHidden(e\room\Objects[i])) Then HideEntity(e\room\Objects[i])
 				Next
 				If e\EventState2 >= 0.0 Then e\EventState = 0.0
+				;[End Block]
+			Case 4.0; ~ Disabled state; See the new MTF code snippet
+				;[Block]
+				For i = 0 To 1
+					If (Not EntityHidden(e\room\Objects[i])) Then HideEntity(e\room\Objects[i])
+				Next
 				;[End Block]
 		End Select
 		If EntityPitch(e\room\RoomLevers[1]\OBJ) < 0.0

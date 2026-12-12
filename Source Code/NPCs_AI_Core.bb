@@ -5902,14 +5902,19 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 	If n\IsDead
 		AnimateNPC(n, 1050.0, 1174.0, 0.8, False)
 	Else
-		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, emit.Emitter
-		Local Temp%
+		Local r.Rooms, p.Particles, n2.NPCs, w.WayPoints, de.Decals, e.Events, emit.Emitter
+		Local i%, Temp%
+
+		Local stuckInEachOther% = False
+		Local prevtempstate# = n\TempState
 		
 		; ~ n\State: Main state
 		
 		; ~ n\State2: Trigger time
 		
 		; ~ n\State3: Step back timer
+
+		; ~ n\TempState: Mutual collision unjank timer. Negative is check timer, positive is frustration timer.
 		
 		UpdateNPCBlinking(n)
 		
@@ -5935,6 +5940,33 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 		EndIf
 		
 		Local MyBossIsNotDead% = (MyBoss <> Null And (Not MyBoss\IsDead))
+
+		; ~ If MTF operatives are stuck inside each other for 'too long', then downgrades collision type for a while. 
+		n\TempState = n\TempState - fps\Factor[0]
+		If (n\TempState < - 70 * 10 Lor n\TempState > 0.0)
+			For n2.NPCs = Each NPCs
+				If n2\NPCType = NPCTypeMTF
+					For i = 1 To CountCollisions(n\Collider)
+						If CollisionEntity(n\Collider, i) = n2\Collider
+							stuckInEachOther = True
+							Exit
+						EndIf
+					Next
+				EndIf
+				If stuckInEachOther = True Then Exit
+			Next
+
+			If Not stuckInEachOther
+				EntityType(n\Collider, HIT_PLAYER)
+				n\TempState = 0.0
+			Else
+				If n\TempState < 0.0 Then n\TempState = 70 * 3
+			EndIf
+		EndIf
+
+		If prevtempstate > 0.0 And n\TempState <= 0.0
+			EntityType(n\Collider, HIT_MAP)
+		EndIf
 		
 		Select n\State
 			Case MTF_WANDERING_AROUND
@@ -7367,6 +7399,50 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 		
 		; ~ Teleport back to the facility if fell through the floor
 		If (Not me\Zombie) And n\InFacility = LowerFloor Then TeleportCloser(n)
+
+		; ~ Disabling Tesla Gates even if player isn't nearby
+		If n\InFacility = NullFloor
+			Local amAtTeslaGate% = False
+			For e.Events = Each Events
+				; ~ Player leaving the vicinity can cause the tesla gate to be frozen in a non-zero state
+				; (especially the broken ones, where it happens almost every time), so I added a Disabled state (4),
+				; just so that the MTF agent doesn't try to repeatedly disable an already disabled gate.
+				If e\EventState = 4.0 Lor e\room\Dist < 16.0 Lor Not (e\EventID = e_tesla Lor e\EventID = e_broken_tesla) Lor Not EntityHidden(e\room\OBJ)
+					; ~ Do nothing
+				ElseIf IsInsideBox(n\Collider, e\room\BoundingBox)
+					n\CurrentRoom = e\room
+					amAtTeslaGate = True
+					Exit
+				EndIf
+			Next
+
+			If amAtTeslaGate
+				Local xRoom#, yRoom#, zRoom#, npcX#, npcY#, npcZ#
+				xRoom = EntityX(e\room\OBJ, True) : zRoom = EntityZ(e\room\OBJ, True) : yRoom = EntityY(e\room\OBJ, True)
+				npcX = EntityX(n\Collider, True) : npcZ = EntityZ(n\Collider, True) : npcY = EntityY(n\Collider, True)
+
+				; ~ Near carbon-copy of the relevant code in the tesla gate script
+				If e\room\NPC[1] = Null
+					If IsEqual(npcX, xRoom, 2.0) And IsEqual(npcZ, zRoom, 2.0) And IsEqual(npcY, yRoom, 1.3)
+						n\PrevState = 1
+						n\PathTimer = 0.0
+						n\PathStatus = PATH_STATUS_NO_SEARCH
+						n\State3 = 70.0 * 10.0
+						n\State = MTF_DISABLING_TESLA
+						e\room\NPC[1] = n
+					EndIf
+				ElseIf e\room\NPC[1]\State3 <= 0.0
+					e\EventState = 4.0
+					e\EventState2 = (-70.0) * 90.0
+
+					If ChannelPlaying(e\SoundCHN) Then StopChannel(e\SoundCHN) : e\SoundCHN = 0
+					PlayAnnouncement("SFX\Character\MTF\AnnouncTeslaDisabled" + Rand(0, 2) + ".ogg")
+					e\room\NPC[1] = Null
+					
+					If e\EventID = e_tesla Then RotateEntity(e\room\RoomLevers[0]\OBJ, 80.0, EntityYaw(e\room\RoomLevers[0]\OBJ), 0.0)
+				EndIf
+			EndIf
+		EndIf
 		
 		If n\HP =< 0
 			n\IsDead = True
