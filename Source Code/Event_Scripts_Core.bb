@@ -5837,7 +5837,7 @@ Function UpdateEvent_Cont2_008%(e.Events)
 		Else
 			If e\EventState = 1.0 Then e\EventState = 0.0
 			If e\EventState2 = 2.0
-				If e\EventState3 = 0.0
+				If e\EventState4 = 0.0
 					n.NPCs = CreateNPC(NPCType008_1, e\room\x, -250.0, e\room\z)
 					ChangeNPCTextureID(n, NPC_008_1_TEXTURE)
 					n\State = 3.0 : n\IdleTimer = 70.0 * -30.0
@@ -5845,6 +5845,8 @@ Function UpdateEvent_Cont2_008%(e.Events)
 					n.NPCs = CreateNPC(NPCType008_1, e\room\x, -250.0, e\room\z)
 					ChangeNPCTextureID(n, NPC_008_1_TEXTURE_2)
 					n\State = 3.0 : n\IdleTimer = 70.0 * -60.0
+					
+					e\EventState4 = 1.0
 				EndIf
 			EndIf
 		EndIf
