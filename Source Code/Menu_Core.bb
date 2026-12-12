@@ -4597,7 +4597,7 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "nav")
 			;[End Block]
-		Case it_radio,, it_18vradio, it_fineradio, it_veryfineradio
+		Case it_radio, it_18vradio, it_fineradio, it_veryfineradio
 			;[Block]
 			Txt = GetLocalString("itemdesc", "radio")
 			;[End Block]
@@ -4703,14 +4703,14 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[End Block]
 	End Select
 	
-	Lines = GetLineAmount(item\ItemTemplate\Name, fw, fh)
+	Lines = GetLineAmount(item\ItemTemplate\DisplayName, fw, fh)
 	
 	Lines2 = GetLineAmount(Txt, fw, fh)
-	RenderFrame(x, y, Width, (((StringHeight(item\ItemTemplate\Name) * Lines) + (15 + Lines) * MenuScale) + (StringHeight(Txt) * Lines2) + (10 + Lines2) * MenuScale))
+	RenderFrame(x, y, Width, (((StringHeight(item\ItemTemplate\DisplayName) * Lines) + (15 + Lines) * MenuScale) + (StringHeight(Txt) * Lines2) + (10 + Lines2) * MenuScale))
 	SetFontEx(fo\FontID[Font_Default_Bold])
-	RowText(item\ItemTemplate\Name, fx, fy, fw, fh)
+	RowText(item\ItemTemplate\DisplayName, fx, fy, fw, fh)
 	SetFontEx(fo\FontID[Font_Default])
-	RowText(Txt, fx, (fy + (StringHeight(item\ItemTemplate\Name) * Lines) + (5 + Lines) * MenuScale), fw, fh)
+	RowText(Txt, fx, (fy + (StringHeight(item\ItemTemplate\DisplayName) * Lines) + (5 + Lines) * MenuScale), fw, fh)
 End Function
 
 Enum OptionTooltips
