@@ -4746,7 +4746,7 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			n\Angle = CurveAngle(EntityYaw(n\Collider, True), n\Angle, 20.0)
 			
 			If PrevFrame > 646.0
-				If Dist < 36.0 And I_1048A\EarGrowTimer = 0.0 And (Not me\Deaf) And I_1025\FineState[3] = 0.0
+				If Dist < 36.0 And I_1048A\EarGrowTimer = 0.0 And (Not me\Deaf) And I_1025\FineState[3] = 0.0 And wi\Headphones = 0
 					If EntityVisible(n\Collider, me\Collider)
 						I_1048A\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Growth.ogg"), True)
 						me\BlurTimer = 1000.0
