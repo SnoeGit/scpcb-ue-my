@@ -431,7 +431,7 @@ Function UpdateGame%()
 			Local DarkAlpha# = 0.0
 			
 			If me\Sanity < 0.0
-				If me\RestoreSanity Then me\Sanity = Min(me\Sanity + fps\Factor[0], 0.0)
+				If me\RestoreSanity Then me\Sanity = Min(me\Sanity + fps\Factor[0] / (1.0 + (0.2 * SelectedDifficulty\OtherFactors)), 0.0)
 				If me\Sanity < -200.0
 					DarkAlpha = Clamp((-me\Sanity - 200.0) / 700.0, DarkAlpha, 0.6)
 					If (Not me\Terminated)
