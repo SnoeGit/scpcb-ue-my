@@ -1827,7 +1827,7 @@ End Function
 
 Function NPCSpeedChange%(n.NPCs)
 	Select n\NPCType
-		Case NPCType173, NPCType106, NPCType096, NPCType049, NPCType939, NPCType457
+		Case NPCType173, NPCType106, NPCType096, NPCType049, NPCType939, NPCType457, NPCType1048_A
 			Select SelectedDifficulty\OtherFactors
 				Case DIFFICULTY_FACTOR_NORMAL
 					;[Block]
