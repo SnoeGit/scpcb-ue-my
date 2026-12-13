@@ -10,6 +10,7 @@
 - Can use a keybind to quickload.
 - Fair Play achievement is only disabled if you actually type into console.
 - Classic HUD improvements.
+- Sanity recovers slower on higher difficulties.
 
 [Items]
  - Eyedrops and Lavender spray display uses left.
@@ -31,6 +32,8 @@
 - Fixed balcony guard shoot particle being misplaced.
 - Fixed remaining missing item descriptions.
 - Fixed typing animation for scientists in intro.
+- Fixed player position in SCP-012 event.
+- Player rotates to exit properly in Exit room of «dimension_106».
 
 {1.6.1}
 
