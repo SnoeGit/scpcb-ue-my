@@ -4722,17 +4722,21 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			EndIf
 			If Dist < 1.44 And EntityVisible(n\Collider, me\Collider) And (Not (chs\NoTarget Lor I_268\InvisibilityOn))
 				SetNPCFrame(n, 400.0)
+				n\Frame = n\Frame + 29.0
 				n\State = 2.0
 				Return
 			EndIf
 			;[End Block]
 		Case 2.0 ; ~ Scream
 			;[Block]
+			n\Speed = 0.008
+			
 			Local PrevFrame# = n\Frame
 			
-			AnimateNPC(n, Max(PrevFrame, 2.0), 647.0, 1.0, False)
+			;AnimateNPC(n, Max(PrevFrame, 2.0), 647.0, 1.0, False)
+			AnimateNPC(n, 678.0, 787.0, n\CurrSpeed * 37.5, False)
 			
-			If PrevFrame <= 400.0 And n\Frame > 400.0 Then n\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Shriek.ogg"))
+			If PrevFrame <= 678.0 And n\Frame > 678.0 Then n\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Shriek.ogg"))
 			
 			Local Volume# = Max(1.0 - Abs(PrevFrame - 600.0) / 100.0, 0.0)
 			
@@ -4740,12 +4744,16 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			me\CameraShake = Volume * 10.0 / Max(Dist / 4.0, 1.0)
 			
 			If (Not (chs\NoTarget Lor I_268\InvisibilityOn))
-				PointEntity(n\Collider, me\Collider)
+				If EntityVisible(n\Collider, me\Collider) Then PointEntity(n\Collider, me\Collider)
 				RotateEntity(n\Collider, 0.0, EntityYaw(n\Collider), 0.0)
 			EndIf
 			n\Angle = CurveAngle(EntityYaw(n\Collider, True), n\Angle, 20.0)
+			If Dist >= 0.25
+				n\CurrSpeed = CurveValue(n\Speed, n\CurrSpeed, 10.0)
+				MoveEntity(n\Collider, 0.0, 0.0, n\CurrSpeed * fps\Factor[0])
+			EndIf
 			
-			If PrevFrame > 646.0
+			If PrevFrame > 786.0
 				If Dist < 36.0 And I_1048A\EarGrowTimer = 0.0 And (Not me\Deaf) And I_1025\FineState[3] = 0.0 And wi\Headphones = 0
 					If EntityVisible(n\Collider, me\Collider)
 						I_1048A\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Growth.ogg"), True)
