@@ -3072,15 +3072,6 @@ Function UpdateEvent_Cont2_012%(e.Events)
 						e\SoundCHN = LoopSoundEx(e\Sound, e\SoundCHN, Camera, e\room\Objects[0])
 						
 						If NotProtected
-							If me\Sanity < -800.0 And e\EventState3 = 0.0
-								TFormPoint(-360.0, -700.0, 330.0, e\room\OBJ, 0)
-								PositionEntity(me\Collider, TFormedX(), TFormedY(), TFormedZ(), True)
-								RotateEntity(me\Collider, 0.0, e\room\Angle, 0.0, True)
-								ResetEntity(me\Collider)
-								me\LightBlink = 5.0
-								me\BlinkTimer = -10.0
-								e\EventState3 = 1.0
-							EndIf
 							
 							Local Pvt%, Angle#
 							
@@ -3194,6 +3185,16 @@ Function UpdateEvent_Cont2_012%(e.Events)
 								ElseIf Angle > 310.0
 									me\ForceMove = (40.0 - Abs(360.0 - Angle)) * 0.008
 								EndIf
+							EndIf
+							
+							If me\Sanity < -800.0 And e\EventState3 = 0.0
+								TFormPoint(-360.0, -700.0, 330.0, e\room\OBJ, 0)
+								PositionEntity(me\Collider, TFormedX(), TFormedY(), TFormedZ(), True)
+								RotateEntity(me\Collider, 0.0, e\room\Angle, 0.0, True)
+								ResetEntity(me\Collider)
+								me\LightBlink = 5.0
+								me\BlinkTimer = -10.0
+								e\EventState3 = 1.0
 							EndIf
 						EndIf
 					Else
