@@ -821,8 +821,8 @@ Function RenderMessages%()
 	If opt\SpeedrunMode
 		SetFontEx(fo\FontID[Font_Default_Big])
 		Local Seconds% = EscapeTimer Mod 60
-		Local Minutes% = EscapeTimer / 60
-		Local Hours% = Minutes / 60
+		Local Minutes% = (EscapeTimer / 60) Mod 60
+		Local Hours% = EscapeTimer / 3600
 		TextEx(1500 * MenuScale, 20 * MenuScale, Hours + ":" + Minutes + ":" + Seconds)
 		SetFontEx(fo\FontID[Font_Default])
 	EndIf
