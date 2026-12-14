@@ -467,7 +467,7 @@ Function UpdateLauncher%(lnchr.Launcher)
 	
 	For i = 0 To 1
 		FreeImage(LauncherIMG[i]) : LauncherIMG[i] = 0
-	Next	
+	Next
 	FreeImage(ButtonImages) : ButtonImages = 0
 	
 	MousePosX = 0
@@ -483,6 +483,8 @@ Function UpdateLauncher%(lnchr.Launcher)
 		FreeSound_Strict(ButtonSFX[i]) : ButtonSFX[i] = 0
 		FreeSound_Strict(ButtonLockedSFX[i]) : ButtonLockedSFX[i] = 0
 	Next
+	
+	FreeFont(fo\FontID[Font_Default]) : fo\FontID[Font_Default] = 0
 	
 	EndGraphics()
 	
