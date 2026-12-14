@@ -114,9 +114,6 @@ SetLanguage(opt\Language)
 
 Type Launcher
 	Field TotalGFXModes%
-	Field GFXModes%
-	Field SelectedGFXMode%
-	Field GFXModeWidths%[256], GFXModeHeights%[256]
 End Type
 
 Dim AspectRatioWidths%(0), AspectRatioHeights%(0)
@@ -151,8 +148,6 @@ Function UpdateLauncher%(lnchr.Launcher)
 	LauncherIMG[0] = LoadAnimImage_Strict("GFX\Menu\launcher_media.png", 64, 64, 0, 4)
 	LauncherMediaWidth = ImageWidth(LauncherIMG[0]) / 2
 	LauncherIMG[1] = LoadAnimImage_Strict("GFX\Menu\language_button.png", 40, 40, 0, 4)
-	
-	Local ButtonImages% = LoadAnimImage_Strict("GFX\Menu\buttons.png", 21, 21, 0, 7)
 	
 	Local SelectedGCD% = GreatestCommonDivisor(opt\GraphicWidth, opt\GraphicHeight)
 	Local SelectedAspectRatioWidth% = opt\GraphicWidth / SelectedGCD, SelectedAspectRatioHeight% = opt\GraphicHeight / SelectedGCD
@@ -468,7 +463,6 @@ Function UpdateLauncher%(lnchr.Launcher)
 	For i = 0 To 1
 		FreeImage(LauncherIMG[i]) : LauncherIMG[i] = 0
 	Next
-	FreeImage(ButtonImages) : ButtonImages = 0
 	
 	MousePosX = 0
 	MousePosY = 0
