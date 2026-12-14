@@ -4731,14 +4731,16 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			;[Block]
 			n\Speed = 0.008
 			
-			Local PrevFrame# = n\Frame
+			Local PrevState# = n\State3
+			
+			n\State3 = n\State3 + fps\Factor[0]
 			
 			;AnimateNPC(n, Max(PrevFrame, 2.0), 647.0, 1.0, False)
-			AnimateNPC(n, 678.0, 787.0, n\CurrSpeed * 37.5, False)
+			If Dist >= 0.25 Then AnimateNPC(n, 678.0, 787.0, n\CurrSpeed * 37.5, False)
 			
-			If PrevFrame <= 678.0 And n\Frame > 678.0 Then n\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Shriek.ogg"))
+			If PrevState <= 1.0 And n\State3 > 1.0 Then n\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Shriek.ogg"))
 			
-			Local Volume# = Max(1.0 - Abs(PrevFrame - 600.0) / 100.0, 0.0)
+			Local Volume# = Max(0.0 + (n\state3 / 400.0), 0.0)
 			
 			me\BlurTimer = Volume * 1000.0 / Max(Dist / 8.0, 1.0)
 			me\CameraShake = Volume * 10.0 / Max(Dist / 4.0, 1.0)
@@ -4753,7 +4755,7 @@ Function UpdateNPCType1048_A%(n.NPCs)
 				MoveEntity(n\Collider, 0.0, 0.0, n\CurrSpeed * fps\Factor[0])
 			EndIf
 			
-			If PrevFrame > 786.0
+			If n\State3 > 400.0
 				If Dist < 36.0 And I_1048A\EarGrowTimer = 0.0 And (Not me\Deaf) And I_1025\FineState[3] = 0.0 And wi\Headphones = 0
 					If EntityVisible(n\Collider, me\Collider)
 						I_1048A\SoundCHN = PlaySound_Strict(LoadTempSound("SFX\SCP\1048A\Growth.ogg"), True)
