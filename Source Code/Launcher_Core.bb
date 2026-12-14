@@ -495,29 +495,6 @@ Function UpdateLauncher%(lnchr.Launcher)
 	Dim GfxModeWidthsByAspectRatio%(0, 0), GfxModeHeightsByAspectRatio%(0, 0)
 End Function
 
-Function GreatestCommonDivisor%(u%, v%)
-	If u <= 0 Lor v <= 0 Then Return(1)
-	
-	Local k% = 0, t% = u Or v, d%
-	
-	While (t And 1) = 0
-		k = k + 1
-		t = t Shr 1
-	Wend
-	
-	v = v Shr k
-	u = u Shr k
-	
-	If (u And 1) = 0 Then d = (u Shr 1) Else If (v And 1) = 0 Then d = -(v Shr 1) Else d = (u Shr 1) - (v Shr 1)
-	While d <> 0
-		While (d And 1) = 0 d = d / 2 Wend
-		If d > 0 Then u = d Else v = -d
-		d = (u Shr 1) - (v Shr 1)
-	Wend
-	
-	Return(u Shl k)
-End Function
-
 Global CountryFlags%
 
 Function UpdateLanguageSelector%()

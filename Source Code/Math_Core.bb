@@ -11,6 +11,44 @@ Function GenerateSeedNumber%(Seed$)
 	Return(Temp)
 End Function
 
+Function GreatestCommonDivisor%(u%, v%)
+	If u <= 0 Lor v <= 0 Then Return(1)
+	
+	Local k% = 0, t% = u Or v, d%
+	
+	While (t And 1) = 0
+		k = (k + 1)
+		t = (t Shr 1)
+	Wend
+	
+	v = (v Shr k)
+	u = (u Shr k)
+	
+	If (u And 1) = 0
+		d = (u Shr 1)
+	ElseIf (v And 1) = 0
+		d = -(v Shr 1)
+	Else 
+		d = (u Shr 1) - (v Shr 1)
+	EndIf
+	
+	While d <> 0
+		While (d And 1) = 0
+			d = (d / 2)
+		Wend
+		
+		If d > 0
+			u = d
+		Else
+			v = -d
+		EndIf
+		
+		d = (u Shr 1) - (v Shr 1)
+	Wend
+	
+	Return(u Shl k)
+End Function
+
 Function SimpleFileSize$(Size%)
 	Local fSize# = Float(Size)
 	
