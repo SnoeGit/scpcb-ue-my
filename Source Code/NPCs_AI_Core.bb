@@ -4680,13 +4680,12 @@ Function UpdateNPCType1048_A%(n.NPCs)
 	
 	Local Dist# = EntityDistanceSquared(n\Collider, me\Collider)
 	
-	n\Speed = 1.0
 	Select n\State
 		Case 0.0 ; ~ Idle
 			;[Block]
 			n\CurrSpeed = CurveValue(0.0, n\CurrSpeed, 5.0)
 			
-			AnimateNPC(n, 2.0, 399.0, n\Speed)
+			AnimateNPC(n, 2.0, 399.0, 1.0)
 			
 			If Rand(350) = 1
 				If (Not ChannelPlaying(n\SoundCHN)) Then n\SoundCHN = PlaySoundEx(LoadTempSound("SFX\SCP\1048A\Random" + Rand(0, 4) + ".ogg"), Camera, n\Collider, 8.0, 1.0, True)
