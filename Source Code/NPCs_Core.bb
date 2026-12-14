@@ -515,7 +515,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 		Case NPCType1048_A
 			;[Block]
 			n\NVGName = GetLocalString("npc", "undefine")
-			n\Speed = 0.01
+			n\Speed = 0.008
 			n\HP = 60
 			
 			n\Collider = CreatePivot()

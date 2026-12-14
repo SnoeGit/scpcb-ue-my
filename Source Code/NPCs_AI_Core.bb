@@ -4699,8 +4699,6 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			;[End Block]
 		Case 1.0 ; ~ Walks
 			;[Block]
-			n\Speed = 0.008
-			
 			UpdateNPCBlinking(n)
 			
 			Local PlayerSeeable% = NPCSeesPlayer(n, 8.0, 360.0)
@@ -4729,8 +4727,6 @@ Function UpdateNPCType1048_A%(n.NPCs)
 			;[End Block]
 		Case 2.0 ; ~ Scream
 			;[Block]
-			n\Speed = 0.008
-			
 			Local PrevState# = n\State3
 			
 			n\State3 = n\State3 + fps\Factor[0]
