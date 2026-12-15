@@ -514,7 +514,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			;[End Block]
 		Case NPCType1048_A
 			;[Block]
-			n\NVGName = GetLocalString("npc", "undefine")
+			n\NVGName = "SCP-1048-A"
 			n\Speed = 0.008
 			n\HP = 60
 			
