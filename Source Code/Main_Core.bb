@@ -2246,7 +2246,9 @@ Function UpdateGUI%()
 							ResetEntity(OtherOpen\SecondInv[n]\Collider)
 							OtherOpen\SecondInv[n]\Dropped = 1
 							OtherOpen\SecondInv[n]\Picked = False
+							SelectedItem = OtherOpen\SecondInv[n]
 							NullSecondINV(OtherOpen)
+							SelectedItem = Null
 							OtherOpen\SecondInv[n] = Null
 						EndIf
 					EndIf
