@@ -8653,7 +8653,6 @@ Function UpdateEvent_Dimension_106%(e.Events)
 				me\Injuries = me\Injuries + (fps\Factor[0] * 0.0004 - (0.0002 * (wi\HazmatSuit > 0)))
 				
 				If DistanceSquared(EntityX(me\Collider), EntityX(e\room\Objects[8], True) + 7202.0 * RoomScale, EntityZ(me\Collider), EntityZ(e\room\Objects[8], True) + 1502.0 * RoomScale) > PowTwo(3678.0 * RoomScale)
-					n_I\Curr106\Speed = n_I\Curr106\Speed * 2.6
 					For d.Doors = Each Doors
 						If d\room = e\room
 							d\Open = False
@@ -8813,7 +8812,7 @@ Function UpdateEvent_Dimension_106%(e.Events)
 						EndIf
 					Next
 					If (Not RoomExist)
-						PositionEntity(me\Collider, EntityX(e\room\OBJ), 0.6, EntityZ(e\room\OBJ))
+						PositionEntity(me\Collider, EntityX(e\room\OBJ), 0.5, EntityZ(e\room\OBJ))
 						ResetEntity(me\Collider)
 					EndIf
 					e\EventState2 = PD_StartRoom
@@ -8857,10 +8856,8 @@ Function UpdateEvent_Dimension_106%(e.Events)
 					;[End Block]
 				Case 41 ; ~ Exit back to SCP-005
 					;[Block]
-					RoomExist = False
 					For r.Rooms = Each Rooms
 						If r\RoomTemplate\RoomID = r_cont1_005
-							RoomExist = True
 							
 							GiveAchievement("pocketdimension")
 							
@@ -8873,12 +8870,15 @@ Function UpdateEvent_Dimension_106%(e.Events)
 								MakeMeUnplayable()
 							EndIf
 							If (Not ChannelPlaying(e\SoundCHN))
-								TeleportEntity(me\Collider, EntityX(r\RoomCenter, True), 0.5, EntityZ(r\RoomCenter, True), 0.3, True)
+								PositionEntity(me\Collider, EntityX(r\RoomCenter, True), e\room\y + 0.5, EntityZ(r\RoomCenter, True))
+								ResetEntity(me\Collider)
+								
 								TeleportToRoom(r)
 								
 								n_I\Curr106\Idle = 0
 								n_I\Curr106\State = 0.0
 								n_I\Curr106\State2 = 15000.0
+								n_I\Curr106\Speed = n_I\Curr106\Speed * 2.6
 								
 								For e2.Events = Each Events
 									If e2\EventID = e_cont1_005
