@@ -754,6 +754,19 @@ Function FillRoom%(r.Rooms)
 			
 			d\LinkedDoor = d2
 			d2\LinkedDoor = d
+			
+			For r2.Rooms = Each Rooms
+				If r2 <> r
+					If r2\RoomTemplate\RoomID = r_room2_6_lcz
+						r\Objects[0] = CopyEntity(r2\Objects[0]) ; ~ Don't load the mesh again
+						Exit
+					EndIf
+				EndIf
+			Next
+			If r\Objects[0] = 0 Then r\Objects[0] = LoadMesh_Strict("GFX\Map\Props\ventilation_grate.b3d")
+			ScaleEntity(r\Objects[0], RoomScale, RoomScale, RoomScale)
+			PositionEntity(r\Objects[0], r\x - 816.0 * RoomScale, r\y + 376.0 * RoomScale, r\z)
+			EntityParent(r\Objects[0], r\OBJ)
 			;[End Block]
 		Case r_room2_7_lcz
 			;[Block]

@@ -9525,7 +9525,14 @@ Function UpdateEvent_173_Spawn%(e.Events)
 						;[End Block]
 					Case r_room2_6_lcz
 						;[Block]
-						TFormPoint(-832.0, 128.0, 0.0, e\room\OBJ, 0)
+						TFormPoint(-812.0, 120.0, 0.0, e\room\OBJ, 0)
+						Local x% = TFormedX(), y% = TFormedY(), z% = TFormedZ()
+						
+						PlaySoundEx(LoadTempSound("SFX\Room\Vent" + Rand(0, 2) + ".ogg"), Camera, GetDummyPivot(x, y, z, True), 12.0, 2.0)
+						
+						PositionEntity(e\room\Objects[0], x, e\room\y + 4.0 * RoomScale, z, True)
+						RotateEntity(e\room\Objects[0], 0.0, Rnd(360.0), 0.0, True)
+						EntityType(e\room\Objects[0], HIT_MAP)
 						;[End Block]
 					Case r_room3_2_ez, r_room3_3_ez
 						;[Block]
