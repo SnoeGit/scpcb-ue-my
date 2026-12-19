@@ -14,11 +14,14 @@
 
 [Items]
  - Eyedrops and Lavender spray display uses left.
+ - Improved Hazmat Suit model.
 
 [NPCs]
 - SCP-049 has a new animation for when stunned by the lavender spray.
 - Additional SCP-008-1 spawn after containing SCP-008 and leaving the SCP-008 chamber area and not just after SCP-008 is contained.
 - SCP-1048-A can now move while screaming.
+- SCP-1048-A's name now displays on the Blue Night Vision Goggles.
+- Improved models of Class D, Clerk, and SCP-205 entities.
 
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
@@ -35,6 +38,8 @@
 - Fixed typing animation for scientists in intro.
 - Fixed player position in SCP-012 event.
 - Player rotates to exit properly in Exit room of «dimension_106».
+- Fixed SCP-049's distance check being broken on S-NAV Ultimate.
+- Fixed SCP-106's speed being incorrectly set after player escapes labyrinth in «dimension_106».
 
 {1.6.1}
 
