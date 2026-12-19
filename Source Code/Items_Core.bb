@@ -1215,7 +1215,7 @@ Function Use914%(item.Items, Setting%, x#, y#, z#)
 					;[End Block]
 				Case SETTING_FINE
 					;[Block]
-					it2.Items = CreateItem("Fine Hazmat Suit", it_finehazmatsuit, x, y, z)
+					it2.Items = CreateItem("Fire Proximity Suit", it_finehazmatsuit, x, y, z)
 					;[End Block]
 				Case SETTING_VERY_FINE
 					;[Block]
