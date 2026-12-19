@@ -40,6 +40,7 @@
 - Player rotates to exit properly in Exit room of «dimension_106».
 - Fixed SCP-049's distance check being broken on S-NAV Ultimate.
 - Fixed SCP-106's speed being incorrectly set after player escapes labyrinth in «dimension_106».
+- Fixed Fire Proximity Suit crashing when obtained in SCP-914.
 
 {1.6.1}
 
