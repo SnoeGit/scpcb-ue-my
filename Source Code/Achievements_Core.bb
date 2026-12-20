@@ -194,11 +194,8 @@ Function RenderAchievementMsg%()
 				EndIf
 			Next
 			RenderFrame(x, y, Width, Height)
-			Color(0, 0, 0)
-			Rect(x + CoordEx, y + CoordEx, IMGSize, IMGSize)
+			RenderTiledImageRect(MenuWhite, 0, 0, 1024, 1024, (x + CoordEx) - (2.5 * MenuScale), (y + CoordEx) - (2.5 * MenuScale), IMGSize + (5 * MenuScale), IMGSize + (5 * MenuScale))
 			DrawBlock(amsg\Image, x + CoordEx, y + CoordEx)
-			Color(50, 50, 50)
-			Rect(x + CoordEx, y + CoordEx, IMGSize, IMGSize, False)
 			Color(255, 255, 255)
 			SetFontEx(fo\FontID[Font_Default_Bold])
 			RowText(Format(GetLocalString("msg", "achv.unlocked"), amsg\Txt), x + (111 * MenuScale), y + CoordEx, Width - (125 * MenuScale), y - (26 * MenuScale))
