@@ -1597,6 +1597,7 @@ Function LoadGameQuick%(File$)
 	me\Zombie = False
 	me\Playable = 2
 	me\SelectedEnding = -1
+	me\Burning = 0.0
 	
 	ReadString(f)
 	ReadString(f)
