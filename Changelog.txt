@@ -41,6 +41,7 @@
 - Fixed SCP-049's distance check being broken on S-NAV Ultimate.
 - Fixed SCP-106's speed being incorrectly set after player escapes labyrinth in «dimension_106».
 - Fixed Fire Proximity Suit crashing when obtained in SCP-914.
+- Fixed burning lingering between quickloads.
 
 {1.6.1}
 
