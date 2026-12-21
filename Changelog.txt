@@ -22,6 +22,7 @@
 - SCP-1048-A can now move while screaming.
 - SCP-1048-A's name now displays on the Blue Night Vision Goggles.
 - Improved models of Class D, Clerk, and SCP-205 entities.
+- Increased how long it takes for SCP-106 to return after being shocked by a tesla gate.
 
 [Bug Fixes]
 - Fixed «room2_3_ez» not spawning.
@@ -42,6 +43,7 @@
 - Fixed SCP-106's speed being incorrectly set after player escapes labyrinth in «dimension_106».
 - Fixed Fire Proximity Suit crashing when obtained in SCP-914.
 - Fixed burning lingering between quickloads.
+- Fixed SCP-049's respawn timer not being loaded correctly.
 
 {1.6.1}
 
