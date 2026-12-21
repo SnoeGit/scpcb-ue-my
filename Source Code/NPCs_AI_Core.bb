@@ -730,9 +730,9 @@ Function UpdateNPCType049%(n.NPCs)
 		Return
 	EndIf
 	
-	If n\Idle > 0.1
+	If n\IdleTimer > 0.1
 		If PlayerRoom\RoomTemplate\RoomID <> r_cont2_049
-			n\Idle = Max(n\Idle - fps\Factor[0], 0.1)
+			n\IdleTimer = Max(n\IdleTimer - fps\Factor[0], 0.1)
 		EndIf
 		n\DropSpeed = 0.0
 		If ChannelPlaying(n\SoundCHN) Then StopChannel(n\SoundCHN) : n\SoundCHN = 0
@@ -836,7 +836,7 @@ Function UpdateNPCType049%(n.NPCs)
 		EndIf
 		
 		n\SoundCHN = LoopSoundEx(NPCSound[SOUND_NPC_049_BREATH], n\SoundCHN, Camera, n\Collider, 10.0, 1.0, True) ; ~ Breath channel
-		If n\Idle = 0.1
+		If n\IdleTimer = 0.1
 			If PlayerInReachableRoom()
 				For i = 0 To MaxRoomAdjacents - 1
 					If PlayerRoom\Adjacent[i] <> Null
@@ -856,7 +856,7 @@ Function UpdateNPCType049%(n.NPCs)
 						Exit
 					EndIf
 				Next
-				n\Idle = 0.0
+				n\IdleTimer = 0.0
 			EndIf
 		EndIf
 		
@@ -876,7 +876,7 @@ Function UpdateNPCType049%(n.NPCs)
 				;[End Block]
 			Case 2.0 ; ~ Being active
 				;[Block]
-				If Dist < PowTwo(HideDistance * 2.0) And n\Idle = 0 And PlayerInReachableRoom(True)
+				If Dist < PowTwo(HideDistance * 2.0) And n\IdleTimer = 0 And PlayerInReachableRoom(True)
 					n\State2 = Max(n\State2 - fps\Factor[0], 0.0)
 					PlayerSeeable = NPCSeesPlayer(n, 8.0)
 					If n\State2 > 0.0
@@ -1053,14 +1053,14 @@ Function UpdateNPCType049%(n.NPCs)
 					EndIf
 					
 					UpdateSoundOrigin(n\SoundCHN2, Camera, n\OBJ, 10.0, 1.0, True)
-				ElseIf n\Idle = 0
+				ElseIf n\IdleTimer = 0.0
 					If ChannelPlaying(n\SoundCHN) Then StopChannel(n\SoundCHN) : n\SoundCHN = 0
 					If ChannelPlaying(n\SoundCHN2) Then StopChannel(n\SoundCHN2) : n\SoundCHN2 = 0
 					If PlayerInReachableRoom(True) And InFacility = NullFloor ; ~ Player is in a room where SCP-049 can teleport to
 						If Rand(8 - (6 * SelectedDifficulty\AggressiveNPCs) + (2 * (Not RemoteDoorOn))) < 3
 							TeleportCloser(n)
 						Else
-							n\Idle = 70.0 * (60.0 - (30.0 * SelectedDifficulty\AggressiveNPCs))
+							n\IdleTimer = 70.0 * (60.0 - (30.0 * SelectedDifficulty\AggressiveNPCs))
 						EndIf
 					EndIf
 				EndIf
@@ -2827,7 +2827,7 @@ End Function
 
 Function UpdateNPCType457%(n.NPCs)
 	If (PlayerRoom\RoomTemplate\RoomID <> r_room2_mt Lor InFacility <> LowerFloor) And PlayerRoom\RoomTemplate\RoomID <> r_dimension_1499
-		If n\Idle = 0.0
+		If n\Idle = 0
 			n\DropSpeed = 0.0
 			If ChannelPlaying(n\SoundCHN) Then StopChannel(n\SoundCHN) : n\SoundCHN = 0
 			If ChannelPlaying(n\SoundCHN2) Then StopChannel(n\SoundCHN2) : n\SoundCHN2 = 0
@@ -2840,7 +2840,7 @@ Function UpdateNPCType457%(n.NPCs)
 			Next
 			PositionEntity(n\Collider, TFormedX(), TFormedY(), TFormedZ())
 			ResetEntity(n\Collider)
-			n\Idle = 1.0
+			n\Idle = 1
 		EndIf
 	Else
 		; ~ n\State: The "main state" of the NPC
@@ -2856,7 +2856,7 @@ Function UpdateNPCType457%(n.NPCs)
 		
 		UpdateNPCBlinking(n)
 		
-		n\Idle = 0.0
+		n\Idle = 0
 		
 		; ~ Fire suit protection
 		If Dist < 6.25 And (Not chs\NoTarget)

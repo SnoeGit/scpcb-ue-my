@@ -246,6 +246,7 @@ Function SaveGame%(File$)
 		WriteInt(f, n\PrevState)
 		
 		WriteByte(f, n\Idle)
+		WriteFloat(f, n\IdleTimer)
 		WriteFloat(f, n\LastDist)
 		WriteInt(f, n\LastSeen)
 		WriteFloat(f, n\CurrSpeed)
@@ -849,6 +850,7 @@ Function LoadGame%(File$)
 		n\PrevState = ReadInt(f)
 		
 		n\Idle = ReadByte(f)
+		n\IdleTimer = ReadFloat(f)
 		n\LastDist = ReadFloat(f)
 		n\LastSeen = ReadInt(f)
 		
@@ -1878,6 +1880,7 @@ Function LoadGameQuick%(File$)
 		n\PrevState = ReadInt(f)
 		
 		n\Idle = ReadByte(f)
+		n\IdleTimer = ReadFloat(f)
 		n\LastDist = ReadFloat(f)
 		n\LastSeen = ReadInt(f)
 		
