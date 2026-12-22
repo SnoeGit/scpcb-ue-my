@@ -2240,7 +2240,7 @@ Function UpdateEvent_Room2_Closets%(e.Events)
 				e\room\NPC[0]\IsDead = True
 				If wi\NightVision > 0 Lor wi\SCRAMBLE > 0 Then me\BlinkTimer = -10.0
 				
-				PlaySoundEx(snd_I\NeckSnapSFX[0], Camera, e\room\NPC[0]\Collider, 8.0)
+				PlaySoundEx(snd_I\NeckSnapSFX[0], Camera, e\room\NPC[0]\Collider)
 				
 				TeleportEntity(n_I\Curr173\Collider, EntityX(e\room\NPC[0]\Collider, True) + 0.35, EntityY(e\room\NPC[0]\Collider, True) + 0.1, EntityZ(e\room\NPC[0]\Collider, True), n_I\Curr173\CollRadius, True)
 				n_I\Curr173\CurrentRoom = e\room
@@ -2250,7 +2250,7 @@ Function UpdateEvent_Room2_Closets%(e.Events)
 				e\room\NPC[1]\IsDead = True
 				If wi\NightVision > 0 Lor wi\SCRAMBLE > 0 Then me\BlinkTimer = -10.0
 				
-				PlaySoundEx(snd_I\NeckSnapSFX[1], Camera, e\room\NPC[1]\Collider, 8.0)
+				PlaySoundEx(snd_I\NeckSnapSFX[1], Camera, e\room\NPC[1]\Collider)
 				
 				PositionEntity(n_I\Curr173\Collider, EntityX(e\room\NPC[1]\Collider, True) + 0.35, EntityY(e\room\NPC[1]\Collider, True) + 0.15, EntityZ(e\room\NPC[1]\Collider, True))
 				PointEntity(n_I\Curr173\Collider, e\room\NPC[1]\Collider)
