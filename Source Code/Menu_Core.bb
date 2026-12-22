@@ -4653,6 +4653,10 @@ Function RenderItemTooltip%(x%, y%, Width%, Height%, item.Items)
 			;[Block]
 			Txt = GetLocalString("itemdesc", "vest")
 			;[End Block]
+		Case it_helmet
+			;[Block]
+			Txt = GetLocalString("itemdesc", "helmet")
+			;[End Block]
 		Case it_origami
 			;[Block]
 			Txt = GetLocalString("itemdesc", "origami")
