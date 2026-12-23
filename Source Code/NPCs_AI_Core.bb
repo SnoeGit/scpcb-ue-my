@@ -2129,7 +2129,7 @@ Function UpdateNPCType106%(n.NPCs)
 		n\State = 0.0
 	EndIf
 	
-	If n\Idle = 0 And Spawn106
+	If n\Idle = 0
 		Local Dist# = EntityDistanceSquared(n\Collider, me\Collider)
 		
 		Select n\State
@@ -2146,7 +2146,7 @@ Function UpdateNPCType106%(n.NPCs)
 				;[End Block]
 			Case 1.0 ; ~ Idling outside the map
 				;[Block]
-				If PlayerRoom\RoomTemplate\DisableDecals < 4
+				If PlayerRoom\RoomTemplate\DisableDecals < 4 And Spawn106
 					Local TimerCountDown# = fps\Factor[0] * ((1.0 + n\State3) * (1.0 + SelectedDifficulty\AggressiveNPCs))
 					
 					Select PlayerRoom\RoomTemplate\DisableDecals
