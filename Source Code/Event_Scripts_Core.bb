@@ -5984,18 +5984,19 @@ Function UpdateEvent_Cont2_049%(e.Events)
 							Else
 								n_I\Curr049 = CreateNPC(NPCType049, EntityX(e\room\Objects[i], True), EntityY(e\room\Objects[i], True), EntityZ(e\room\Objects[i], True))
 							EndIf
-							PointEntity(n_I\Curr049\Collider, e\room\Objects[i])
-							ResetEntity(n_I\Curr049\Collider)
-							GiveAchievement("049")
-							PlaySoundEx(snd_I\ElevatorBeepSFX, Camera, e\room\Objects[i], 4.0)
-							e\room\RoomDoors[i]\Locked = 0
-							OpenCloseDoor(e\room\RoomDoors[i])
-							e\room\RoomDoors[i - 1]\Open = False
-							e\room\RoomDoors[i]\Open = True
-							n_I\Curr049\PathStatus = FindPath(n_I\Curr049, EntityX(me\Collider), EntityY(me\Collider), EntityZ(me\Collider))
-							LoadNPCSound(n_I\Curr049, "SFX\SCP\049\DetectedInChamber.ogg", 1)
-							n_I\Curr049\SoundCHN2 = LoopSoundEx(n_I\Curr049\Sound2, n_I\Curr049\SoundCHN2, Camera, n_I\Curr049\OBJ, 10.0, 1.0, True)
-							n_I\Curr049\Idle = 0 : n_I\Curr049\PrevState = 2 : n_I\Curr049\State = 2.0
+							If n_I\Curr049\State <> 66.0
+								OpenCloseDoor(e\room\RoomDoors[i])
+								e\room\RoomDoors[i - 1]\Open = False
+								e\room\RoomDoors[i]\Open = True
+								PlaySoundEx(snd_I\ElevatorBeepSFX, Camera, e\room\Objects[i], 4.0)
+								PointEntity(n_I\Curr049\Collider, e\room\Objects[i])
+								ResetEntity(n_I\Curr049\Collider)
+								GiveAchievement("049")
+								n_I\Curr049\PathStatus = FindPath(n_I\Curr049, EntityX(me\Collider), EntityY(me\Collider), EntityZ(me\Collider))
+								LoadNPCSound(n_I\Curr049, "SFX\SCP\049\DetectedInChamber.ogg", 1)
+								n_I\Curr049\SoundCHN2 = LoopSoundEx(n_I\Curr049\Sound2, n_I\Curr049\SoundCHN2, Camera, n_I\Curr049\OBJ, 10.0, 1.0, True)
+								n_I\Curr049\Idle = 0 : n_I\Curr049\PrevState = 2 : n_I\Curr049\State = 2.0
+							EndIf
 							e\EventStr = "Spawned SCP-049"
 						EndIf
 					EndIf
