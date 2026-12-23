@@ -44,6 +44,9 @@
 - Fixed Fire Proximity Suit crashing when obtained in SCP-914.
 - Fixed burning lingering between quickloads.
 - Fixed SCP-049's respawn timer not being loaded correctly.
+- Fixed SCP-049 appearing at the elevator when frozen by SCP-009.
+- Fixed SCP-999 not rotating properly when following player around corners.
+- Fixed SCP-999 falling beneath the map while roaming in its room.
 
 {1.6.1}
 
