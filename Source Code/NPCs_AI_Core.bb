@@ -4390,10 +4390,10 @@ Function UpdateNPCType999%(n.NPCs)
 				If FoundItem = Null
 					If Visible
 						PointEntity(n\Collider, me\Collider)
-						RotateEntity(n\Collider, 0.0, EntityYaw(n\Collider, True), 0.0, True)
 						n\LastSeen = 70.0 * 2.5
-						n\Angle = CurveAngle(EntityYaw(n\Collider, True), n\Angle, 25.0)
 					EndIf
+					RotateEntity(n\Collider, 0.0, EntityYaw(n\Collider, True), 0.0, True)
+					n\Angle = CurveAngle(EntityYaw(n\Collider, True), n\Angle, 25.0)
 				Else
 					PointEntity(n\Collider, FoundItem\Collider)
 					RotateEntity(n\Collider, 0.0, EntityYaw(n\Collider, True), 0.0, True)
