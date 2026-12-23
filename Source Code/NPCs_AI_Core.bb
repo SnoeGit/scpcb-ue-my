@@ -4578,7 +4578,7 @@ Function UpdateNPCType999%(n.NPCs)
 						EndIf
 					Next
 				EndIf
-			ElseIf n\State = 4.0
+			ElseIf n\State = 4.0 Lor n\State < 2.0
 				For r.Rooms = Each Rooms
 					If r\RoomTemplate\RoomID = r_room2_office
 						TFormPoint(590.0, -256.0, 0.0, r\OBJ, 0)
