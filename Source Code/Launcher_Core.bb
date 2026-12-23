@@ -371,7 +371,7 @@ Function UpdateLauncher%(lnchr.Launcher)
 			TextEx(LauncherWidth - 460 + LauncherMediaWidth, LauncherHeight - 106, "YOUTUBE", True)
 			If mo\MouseHit1
 				PlaySound_Strict(ButtonSFX[Rand(0, 2)])
-				ExecFile_Strict("https://www.youtube.com/channel/UCPqWOCPfKooDnrLNzA67Acw")
+				ExecFile_Strict("https://www.youtube.com/@snoebrawler502")
 			EndIf
 		EndIf
 		DrawBlock(LauncherIMG[0], LauncherWidth - 460, LauncherHeight - 86, 2)
