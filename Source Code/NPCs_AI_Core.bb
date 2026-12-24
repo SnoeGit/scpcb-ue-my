@@ -2834,7 +2834,7 @@ Function UpdateNPCType457%(n.NPCs)
 			Local r.Rooms
 			For r.Rooms = Each Rooms
 				If r\RoomTemplate\RoomID = r_room2_mt
-					TFormPoint(7993.0, -12700.0, 1637.0, r\OBJ, 0)
+					TFormPoint(7993.0, -12688.0, 1637.0, r\OBJ, 0)
 					Exit
 				EndIf
 			Next
