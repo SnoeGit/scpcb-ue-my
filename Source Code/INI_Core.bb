@@ -198,7 +198,7 @@ Type Options
 	Field AdvancedRoomLights%
 	Field BlobShadows%
 	Field VSync%
-	Field ScreenGamma#, PrevScreenGamma#
+	Field ScreenGamma#
 	Field TextureDetails%, TextureDetailsLevel#
 	Field FOV#, CurrFOV#
 	Field Anisotropic%, AnisotropicLevel%
@@ -260,7 +260,6 @@ Function LoadOptionsINI%()
 	opt\BlobShadows = IniGetInt(OptionFile, "Graphics", "Blob Shadows", True)
 	
 	opt\ScreenGamma = IniGetFloat(OptionFile, "Graphics", "Screen Gamma", 1.0)
-	opt\PrevScreenGamma = 1.0
 	
 	opt\ParticleAmount = IniGetInt(OptionFile, "Graphics", "Particle Amount", 2)
 	
@@ -574,7 +573,6 @@ Function ResetOptionsINI%()
 	opt\BlobShadows = True
 	
 	opt\ScreenGamma = 1.0
-	opt\PrevScreenGamma = 1.0
 	
 	opt\ParticleAmount = 2
 	
