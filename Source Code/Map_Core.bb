@@ -4726,7 +4726,6 @@ Function ResetRender%()
 		n\AnimTimer = 0.0
 		n\DropSpeed = 0.0
 	Next
-	UpdateNPCs()
 End Function
 
 Function TeleportToRoom%(r.Rooms)
