@@ -48,6 +48,7 @@
 - Fixed SCP-999 not rotating properly when following player around corners.
 - Fixed SCP-999 falling beneath the map while roaming in its room.
 - Fixed SCP-173 clipping through walls after using SCP-1499.
+- Fixed SCP-457 falling through floor when returning to «room2_mt»
 
 {1.6.1}
 
