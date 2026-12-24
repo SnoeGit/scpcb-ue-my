@@ -3683,7 +3683,6 @@ Function UpdateUseItem%(item.Items)
 				item\ItemTemplate\Img = ResizeImageEx(LoadImage_Strict(ItemHUDTexturePath + "page_1025(" + (Int(item\State) + 1) + ").png"), MenuScale, MenuScale)
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			;[End Block]
 		Case it_fine1025
@@ -3719,7 +3718,6 @@ Function UpdateUseItem%(item.Items)
 				item\ItemTemplate\Img = ResizeImageEx(LoadImage_Strict(ItemHUDTexturePath + "page_fine_1025(" + (Int(item\State) + 1) + ").png"), MenuScale, MenuScale)
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			;[End Block]
 		Case it_book
@@ -4406,7 +4404,6 @@ Function UpdateUseItem%(item.Items)
 				item\ItemTemplate\Img = ScaleImageEx(LoadImage_Strict(item\ItemTemplate\ImgPath), MenuScale, MenuScale)
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			
 			If item\State = 0.0
@@ -4421,7 +4418,6 @@ Function UpdateUseItem%(item.Items)
 				item\ItemTemplate\Img = ResizeImageEx(LoadImage_Strict(item\ItemTemplate\ImgPath), MenuScale, MenuScale)
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			
 			If item\State = 0.0
@@ -4436,7 +4432,6 @@ Function UpdateUseItem%(item.Items)
 				item\ItemTemplate\Img = ResizeImageEx(LoadImage_Strict(item\ItemTemplate\ImgPath), MenuScale, MenuScale)
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			
 			If item\State = 0.0
@@ -4585,7 +4580,6 @@ Function UpdateUseItem%(item.Items)
 				End Select
 				item\ItemTemplate\ImgWidth = ImageWidth(item\ItemTemplate\Img) / 2
 				item\ItemTemplate\ImgHeight = ImageHeight(item\ItemTemplate\Img) / 2
-				AdaptScreenGamma()
 			EndIf
 			;[End Block]
 		Case it_key0, it_key1, it_key2, it_key3, it_key4, it_key5, it_key6, it_keyomni, it_scp860, it_fine860, it_hand, it_hand2, it_hand3, it_25ct, it_scp005, it_coarse005, it_crystal005, it_key_white, it_key_yellow, it_coin, it_mastercard, it_mastercard_golden
@@ -4627,18 +4621,10 @@ Function UpdateUseItem%(item.Items)
 		End Select
 		If item\ItemTemplate\SoundID <> 66 Then PlaySound_Strict(snd_I\PickSFX[item\ItemTemplate\SoundID])
 		If item\ItemTemplate\Img <> 0
-			If opt\PrevScreenGamma <> 1.0
-				opt\ScreenGamma = opt\PrevScreenGamma
-				opt\PrevScreenGamma = 1.0
-			EndIf
 			item\ItemTemplate\ImgWidth = 0 : item\ItemTemplate\ImgHeight = 0
 			FreeImage(item\ItemTemplate\Img) : item\ItemTemplate\Img = 0
 		EndIf
 		If item\ItemTemplate\Img2 <> 0
-			If opt\PrevScreenGamma <> 1.0
-				opt\ScreenGamma = opt\PrevScreenGamma
-				opt\PrevScreenGamma = 1.0
-			EndIf
 			item\ItemTemplate\Img2Width = 0 : item\ItemTemplate\Img2Height = 0
 			FreeImage(item\ItemTemplate\Img2) : item\ItemTemplate\Img2 = 0
 		EndIf
@@ -5003,13 +4989,6 @@ Function RenderDebugHUD%()
 			;[End Block]
 	End Select
 	SetFontEx(fo\FontID[Font_Default])
-End Function
-
-Function AdaptScreenGamma%()
-	If opt\ScreenGamma =< 1.0 Then Return
-	
-	opt\PrevScreenGamma = opt\ScreenGamma
-	opt\ScreenGamma = 1.0
 End Function
 
 Function Render3DHandIcon%(IconID%, OBJ%, HandIconID%)
