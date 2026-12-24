@@ -8993,7 +8993,7 @@ Function UpdateEvent_Dimension_1499%(e.Events)
 			
 			Local Value% = Rand(2, 3)
 			
-			If e\EventState2 = Value Lor e\EventState2 = 4.0
+			If e\EventState2 > Value
 				For i = -1 To 1
 					For j = -1 To 1
 						If i <> 0 And j <> 0
@@ -9009,7 +9009,7 @@ Function UpdateEvent_Dimension_1499%(e.Events)
 						EndIf
 					Next
 				Next
-				e\EventState2 = 5.0
+				e\EventState2 = 0.0
 			EndIf
 			If e\EventState3 < 70.0 * 30.0
 				; ~ The King

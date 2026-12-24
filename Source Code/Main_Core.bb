@@ -3017,9 +3017,7 @@ Function UpdateUseItem%(item.Items)
 								EndIf
 								For e.Events = Each Events
 									If e\EventID = e_dimension_1499
-										If EntityDistanceSquared(e\room\OBJ, me\Collider) > PowTwo(8300.0 * RoomScale)
-											If e\EventState2 < 5.0 Then e\EventState2 = e\EventState2 + 1.0
-										EndIf
+										If EntityDistanceSquared(e\room\OBJ, me\Collider) > 900.0 Then e\EventState2 = e\EventState2 + 1.0
 										Exit
 									EndIf
 								Next
