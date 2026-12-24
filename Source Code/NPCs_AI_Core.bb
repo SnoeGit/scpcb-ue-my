@@ -6683,7 +6683,7 @@ Function UpdateNPCTypeMTF%(n.NPCs)
 				;[Block]
 				Pvt = GetDummyPivot(n\EnemyX, n\EnemyY, n\EnemyZ, True)
 				
-				If DistanceSquared(EntityX(n\Collider), EntityX(Pvt), EntityX(n\Collider), EntityX(Pvt)) < 0.25
+				If DistanceSquared(EntityX(n\Collider), EntityX(Pvt), EntityZ(n\Collider), EntityZ(Pvt)) < 0.25
 					n\EnemyX = 0.0 : n\EnemyY = 0.0 : n\EnemyZ = 0.0
 					n\State = MTF_WANDERING_AROUND
 					Return
