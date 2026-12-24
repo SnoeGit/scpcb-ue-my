@@ -2323,6 +2323,10 @@ Function LoadWayPoints%(LoadingStart% = 55)
 	Local d.Doors, w.WayPoints, w2.WayPoints, r.Rooms, ClosestRoom.Rooms
 	Local x#, y#, z#
 	Local Dist#, Dist2#
+
+	Local PickFound%
+
+	RenderLoading(LoadingStart, GetLocalString("loading", "waypoints"))
 	
 	For d.Doors = Each Doors
 		Local DoorX# = EntityX(d\FrameOBJ, True)
@@ -2371,8 +2375,17 @@ Function LoadWayPoints%(LoadingStart% = 55)
 	
 	For w.WayPoints = Each WayPoints
 		EntityRadius(w\OBJ, 0.2)
-		EntityPickMode(w\OBJ, 1, True)
 		Amount = Amount + 1
+		If w\room <> Null
+			EntityPickMode(w\OBJ, 0, False)
+			PickFound = LinePick(EntityX(w\OBJ, True), EntityY(w\OBJ, True), EntityZ(w\OBJ, True), 0.0, -3.0, 0.0)
+			If PickFound
+				w\GroundDist = Abs(EntityY(w\OBJ, True) - PickedY())
+			Else
+				w\GroundDist = -0.01
+			EndIf
+		EndIf
+		EntityPickMode(w\OBJ, 1, True)
 	Next
 	
 	Local Number% = 0

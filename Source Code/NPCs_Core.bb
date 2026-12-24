@@ -1169,7 +1169,8 @@ Function UpdateNPCs%()
 						wpY = EntityY(currWaypoint\OBJ, True)
 						wpZ = EntityZ(currWaypoint\OBJ, True)
 						If Not ((Not IsEqual(wpX, itsX, 0.1)) Lor (Not IsEqual(wpZ, itsZ, 0.1)) Lor (Not IsEqual(wpY, itsY, n\CollRadius + 1.0)))
-							PositionEntity(n\Collider, itsX, wpY + n\CollRadius + 0.005, itsZ, True)
+							Local naiveYValue# = wpY + n\CollRadius
+							PositionEntity(n\Collider, itsX, Min(naiveYValue - currWaypoint\GroundDist + 0.005, naiveYValue), itsZ, True)
 						EndIf
 					EndIf
 				EndIf
