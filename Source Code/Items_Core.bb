@@ -567,6 +567,17 @@ Function UpdateItems%()
 	Local PushDist# = HideDist * 0.04
 	Local DeletedItem% = False
 	Local RandomVal# = Rnd(-0.002, 0.002)
+
+	Local ResetFallVelocity%, DoGravThisTick%, AlreadyFalling%
+	
+	DoGravThisTick = ShouldEntitiesFall And Not chs\debugDisableItemGravity
+
+	If (chs\debugInstantUsage)
+		For i.Items = Each Items
+			If (i\UsageTimer > 0) Then i\UsageTimer = 100.0
+		Next
+		i = Null
+	EndIf
 	
 	opttimer\ItemsTimer = opttimer\ItemsTimer - fps\Factor[0]
 	If opttimer\ItemsTimer <= 0.0
@@ -580,7 +591,10 @@ Function UpdateItems%()
 	EndIf
 	
 	ClosestItem = Null
+	EntityPickMode(me\Collider, 0)
 	For i.Items = Each Items
+		ResetFallVelocity = True
+
 		i\Dropped = 0
 		
 		If (Not i\Picked)
@@ -588,31 +602,29 @@ Function UpdateItems%()
 				If EntityHidden(i\Collider) Then ShowEntity(i\Collider)
 				
 				If i\Dist < 1.44
-					If ClosestItem = Null Lor i\Dist < EntityDistanceSquared(Camera, ClosestItem\Collider)
+					i\Dist = EntityDistanceSquared(Camera, i\Collider)
+					If ClosestItem = Null Lor i\Dist < ClosestItem\Dist
 						If EntityInView(i\OBJ, Camera) And EntityVisible(i\Collider, Camera) Then ClosestItem = i
 					EndIf
 				EndIf
 				
-				If EntityCollided(i\Collider, HIT_MAP)
-					i\DropSpeed = 0.0
-					AlignToVector(i\Collider, -i\TargetNX, -i\TargetNY, -i\TargetNZ, 3)
-					TurnEntity(i\Collider, -90.0, 0, 0.0)
-				Else
-					If ShouldEntitiesFall
-						EntityPickMode(me\Collider, 0)
+				If DoGravThisTick
+					AlreadyFalling = i\DropSpeed < 0.0
+					If (Not AlreadyFalling) Lor (Not EntityCollided(i\Collider, HIT_MAP))
 						Pick = LinePick(EntityX(i\Collider), EntityY(i\Collider), EntityZ(i\Collider), 0.0, -3.0, 0.0)
 						If Pick
-							i\DropSpeed = Max(i\DropSpeed - 0.0004 * fps\Factor[0], -0.03)
-							i\TargetNX = PickedNX()
-							i\TargetNY = PickedNY()
-							i\TargetNZ = PickedNZ()
-							TranslateEntity(i\Collider, 0.0, i\DropSpeed * fps\Factor[0], 0.0)
-						Else
-							i\DropSpeed = 0.0
+							If (AlreadyFalling Lor EntityY(i\Collider) - 0.0117 > PickedY())
+								i\DropSpeed = Max(i\DropSpeed - 0.0004 * fps\Factor[0], -0.03)
+								i\TargetNX = PickedNX()
+								i\TargetNY = PickedNY()
+								i\TargetNZ = PickedNZ()
+								TranslateEntity(i\Collider, 0.0, i\DropSpeed * fps\Factor[0], 0.0)
+								ResetFallVelocity = False
+							EndIf
 						EndIf
-						EntityPickMode(me\Collider, 1)
 					Else
-						i\DropSpeed = 0.0
+						AlignToVector(i\Collider, -i\TargetNX, -i\TargetNY, -i\TargetNZ, 3)
+						TurnEntity(i\Collider, -90.0, 0, 0.0)
 					EndIf
 				EndIf
 				
@@ -648,12 +660,9 @@ Function UpdateItems%()
 					RemoveItem(i)
 					DeletedItem = True
 				EndIf
-			Else
-				If (Not EntityHidden(i\Collider)) Then HideEntity(i\Collider)
-				i\DropSpeed = 0.0
+			ElseIf (Not EntityHidden(i\Collider))
+				HideEntity(i\Collider)
 			EndIf
-		Else
-			i\DropSpeed = 0.0
 		EndIf
 		
 		If (Not DeletedItem)
@@ -662,7 +671,10 @@ Function UpdateItems%()
 			CatchErrors("Uncaught: UpdateItems(Item doesn't exist anymore!)")
 		EndIf
 		DeletedItem = False
+
+		If ResetFallVelocity Then i\DropSpeed = 0.0
 	Next
+	EntityPickMode(me\Collider, 1)
 	
 	If (Not InvOpen) And OtherOpen = Null
 		If ClosestItem <> Null

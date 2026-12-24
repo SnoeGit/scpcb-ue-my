@@ -2408,6 +2408,7 @@ Type WayPoints
 	Field Dist#[5]
 	Field Fcost#, Gcost#, Hcost#
 	Field parent.WayPoints
+	Field GroundDist#
 End Type
 
 Function CreateWaypoint.WayPoints(door.Doors, room.Rooms, x#, y#, z#)
