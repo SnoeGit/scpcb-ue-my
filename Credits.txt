@@ -194,7 +194,9 @@
 		TundraGames_ - Cool | https://www.twitch.tv/tundragames_
 		Kriswithak - Code| https://github.com/Krissswithak
 		byte-chan - Code | https://github.com/byte-chan
-		bohkep
+		bohkep - Models
+		paintesleo - Code
+		
 		
 		Omencito | https://www.youtube.com/@omencito
 		Thank you Omencito for making amazing analysis videos for CB <3
