@@ -6995,18 +6995,6 @@ Function UpdateLeave1499%()
 						Exit
 					EndIf
 				Next
-				For it.Items = Each Items
-					If it\ItemTemplate\ID = it_scp1499 Lor it\ItemTemplate\ID = it_fine1499
-						Local ItemPosY# = EntityY(it\Collider)
-						Local RoomPosY# = EntityY(r1499\OBJ)
-						
-						If ItemPosY >= RoomPosY - 5.0
-							PositionEntity(it\Collider, I_1499\PrevX, I_1499\PrevY + (ItemPosY - RoomPosY), I_1499\PrevZ)
-							ResetEntity(it\Collider)
-							Exit
-						EndIf
-					EndIf
-				Next
 				For n.NPCs = Each NPCs
 					If (Not n\IsDead) And n\NPCType <> NPCType1048 And n\NPCType <> NPCTypeCockroach
 						PositionEntity(n\Collider, EntityX(n\Collider, True), EntityY(n\Collider, True) + 0.125, EntityZ(n\Collider, True), True)
