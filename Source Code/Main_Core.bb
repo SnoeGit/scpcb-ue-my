@@ -4672,6 +4672,7 @@ Function RenderHUD%()
 	Local IconColoredRectSpaceY% = IconColoredRectThickness - IconRectThickness
 	Local IconColoredRectSize% = IconSize + 2 * IconColoredRectThickness
 	Local IconColoredRectSpaceX% = IconSpace + IconColoredRectThickness
+	Local BarOffsetY% = (IconRectSize - Height) / 2
 	Local ySpace% = 40 * MenuScale
 	
 	If chs\ShowMap Then RenderMap()
@@ -4679,9 +4680,9 @@ Function RenderHUD%()
 	Color(255, 255, 255)
 	y = y - ySpace
 	If me\Stamina <= 25.0
-		RenderBar(t\ImageID[IMAGE_STAMINA_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], x, y + (6 * MenuScale), Width, Height, me\Stamina)
+		RenderBar(t\ImageID[IMAGE_STAMINA_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], x, y + BarOffsetY, Width, Height, me\Stamina)
 	Else
-		RenderBar(t\ImageID[IMAGE_STAMINA_METER_1], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_1], x, y + (6 * MenuScale), Width, Height, me\Stamina)
+		RenderBar(t\ImageID[IMAGE_STAMINA_METER_1], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_1], x, y + BarOffsetY, Width, Height, me\Stamina)
 	EndIf
 	If (PlayerRoom\RoomTemplate\RoomID = r_dimension_106 And PD_event\EventState2 <> PD_FakeTunnelRoom) Lor me\Injuries >= 1.5 Lor me\StaminaEffect > 1.0 Lor me\StaminaMax < 100.0 Lor I_1025\State[0] > 0.0 Lor I_966\HasInsomnia > 0.0 Lor me\Suffocation > 0.0
 		Color(200, 0, 0)
@@ -4708,9 +4709,9 @@ Function RenderHUD%()
 	Color(255, 255, 255)
 	y = y - ySpace
 	If me\BlinkTimer < 210.0
-		RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_BLINK_METER_SMOOTH_2], x, y + (6 * MenuScale), Width, Height, me\BlinkTimer, me\BLINKFREQ)
+		RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_BLINK_METER_SMOOTH_2], x, y + BarOffsetY, Width, Height, me\BlinkTimer, me\BLINKFREQ)
 	Else
-		RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, x, y + (6 * MenuScale), Width, Height, me\BlinkTimer, me\BLINKFREQ)
+		RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, x, y + BarOffsetY, Width, Height, me\BlinkTimer, me\BLINKFREQ)
 	EndIf
 	If me\BlurTimer > 550.0 Lor me\BlinkEffect > 1.0 Lor me\LightFlash > 0.0 Lor (SecondaryLightOn =< 0.3  And wi\NightVision = 0 And wi\SCRAMBLE = 0) Lor me\EyeIrritation > 0.0 Lor I_966\HasInsomnia > 0.0
 		Color(200, 0, 0)
@@ -4734,15 +4735,15 @@ Function RenderHUD%()
 			y = y - ySpace
 			If wi\HazmatSuit > 0
 				If me\RemoveHazmatTimer < 125.0
-					RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], ProtectHUDX, y + (6 * MenuScale), Width, Height, me\RemoveHazmatTimer, 500.0)
+					RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], ProtectHUDX, y + BarOffsetY, Width, Height, me\RemoveHazmatTimer, 500.0)
 				Else
-					RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, ProtectHUDX, y + (6 * MenuScale), Width, Height, me\RemoveHazmatTimer, 500.0)
+					RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, ProtectHUDX, y + BarOffsetY, Width, Height, me\RemoveHazmatTimer, 500.0)
 				EndIf
 			Else
 				If me\Remove714Timer < 125.0
 					RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], ProtectHUDX, y + (6 * MenuScale), Width, Height, me\Remove714Timer, 500.0)
 				Else
-					RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, ProtectHUDX, y + (6 * MenuScale), Width, Height, me\Remove714Timer, 500.0)
+					RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, ProtectHUDX, y + BarOffsetY, Width, Height, me\Remove714Timer, 500.0)
 				EndIf
 			EndIf
 			If wi\HazmatSuit = 4
@@ -4763,9 +4764,9 @@ Function RenderHUD%()
 			Color(255, 255, 255)
 			y = y - ySpace
 			If I_268\Timer < 175.0
-				RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], CapHUDX, y + (6 * MenuScale), Width, Height, I_268\Timer, 700.0)
+				RenderBar(t\ImageID[IMAGE_BLINK_METER_2], t\ImageID[IMAGE_STAMINA_METER_SMOOTH_2], CapHUDX, y + BarOffsetY, Width, Height, I_268\Timer, 700.0)
 			Else
-				RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, CapHUDX, y + (6 * MenuScale), Width, Height, I_268\Timer, 700.0)
+				RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, CapHUDX, y + BarOffsetY, Width, Height, I_268\Timer, 700.0)
 			EndIf
 			If I_714\Using > 0 Lor wi\GasMask = 4
 				Color(200, 0, 0)
