@@ -8991,7 +8991,7 @@ Function UpdateEvent_Dimension_1499%(e.Events)
 				e\EventState = 2.0
 			EndIf
 			
-			Local Value% = Rand(2, 3)
+			Local Value% = Rand(3, 4)
 			
 			If e\EventState2 > Value
 				For i = -1 To 1
