@@ -1890,21 +1890,35 @@ Function RenderLoading%(Percent%, Assets$ = "")
 		
 		If LoadingBack <> 0 Then DrawBlock(LoadingBack, mo\Viewport_Center_X - LoadingBackWidth, mo\Viewport_Center_Y - LoadingBackHeight)
 		
-		If ImageAlignX = "center"
-			x = mo\Viewport_Center_X - ImageWidth(LoadingImage) / 2
-		ElseIf ImageAlignX = "right"
-			x = opt\GraphicWidth - ImageWidth(LoadingImage)
-		Else ; ~ ImageAlignX = "left"
-			x = 0
-		EndIf
+		Select ImageAlignX
+			Case "center"
+				;[Block]
+				x = mo\Viewport_Center_X - ImageWidth(LoadingImage) / 2
+				;[End Block]
+			Case "right"
+				;[Block]
+				x = opt\GraphicWidth - ImageWidth(LoadingImage)
+				;[End Block]
+			Default ; ~ Case "left"
+				;[Block]
+				x = 0
+				;[End Block]
+		End Select
 		
-		If ImageAlignY = "center"
-			y = mo\Viewport_Center_Y - ImageHeight(LoadingImage) / 2
-		ElseIf ImageAlignY = "bottom"
-			y = opt\GraphicHeight - ImageHeight(LoadingImage)
-		Else ; ~ ImageAlignY = "top"
-			y = 0
-		EndIf
+		Select ImageAlignY
+			Case "center"
+				;[Block]
+				y = mo\Viewport_Center_Y - ImageHeight(LoadingImage) / 2
+				;[End Block]
+			Case "bottom"
+				;[Block]
+				y = opt\GraphicHeight - ImageHeight(LoadingImage)
+				;[End Block]
+			Default ; ~ Case "top"
+				;[Block]
+				y = 0
+				;[End Block]
+		End Select
 		
 		DrawImage(LoadingImage, x, y)
 		
