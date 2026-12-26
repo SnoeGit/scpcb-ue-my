@@ -94,7 +94,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\HP = 100
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_008_1_SURGEON_MODEL])
@@ -113,7 +113,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\HP = 100
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_008_1_MODEL])
@@ -149,7 +149,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\Speed = 0.0175
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_049_MODEL])
@@ -165,7 +165,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\HP = 150
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_049_2_MODEL])
@@ -249,7 +249,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			
 			n\Collider = CreatePivot()
 			n\CollRadius = 0.4
-			EntityRadius(n\Collider, n\CollRadius * 0.4, n\CollRadius)
+			EntityRadius(n\Collider, 0.18, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_173_MODEL])
@@ -301,11 +301,11 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 		Case NPCType457
 			;[Block]
 			n\NVGName = "SCP-457"
-			n\CollRadius = 0.24
+			n\CollRadius = 0.26
 			n\Speed = 0.025
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.15, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_CLASS_D_MODEL])
@@ -473,8 +473,8 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\Speed = 0.01
 			
 			n\Collider = CreatePivot()
-			n\CollRadius = 0.24
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			n\CollRadius = 0.26
+			EntityRadius(n\Collider, 0.15, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_966_MODEL])
@@ -531,9 +531,9 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			;[Block]
 			n\NVGName = GetLocalString("npc", "undefine")
 			n\Speed = 0.015 * Rnd(0.9, 1.1)
-			n\CollRadius = 0.46
+			n\CollRadius = 0.44
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.6, n\CollRadius)
+			EntityRadius(n\Collider, 0.26, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_1499_1_MODEL])
@@ -602,7 +602,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\Speed = 0.02
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[ModelID])
@@ -634,7 +634,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\Speed = 0.02
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_GUARD_MODEL])
@@ -651,7 +651,7 @@ Function CreateNPC.NPCs(NPCType%, x#, y#, z#)
 			n\MaxGravity = 0.03
 			
 			n\Collider = CreatePivot()
-			EntityRadius(n\Collider, n\CollRadius * 0.5, n\CollRadius)
+			EntityRadius(n\Collider, 0.16, n\CollRadius)
 			EntityType(n\Collider, HIT_PLAYER)
 			
 			n\OBJ = CopyEntity(n_I\NPCModelID[NPC_MTF_MODEL])
