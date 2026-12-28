@@ -1723,7 +1723,7 @@ Global LowBatteryCHN%[2]
 
 Global AmbientSFXCHN%, CurrAmbientSFX%
 Global AmbientSFXAmount%[10]
-Dim AmbientSFX%(6, 16)
+Dim AmbientSFX%(6, 29)
 
 Global CommotionState%[25]
 
@@ -1929,9 +1929,9 @@ Function LoadSounds%()
 	; ~ 3 = General
 	; ~ 4 = Pre-Breach
 	; ~ 5 = SCP-860-1
-	AmbientSFXAmount[0] = 8 
-	AmbientSFXAmount[1] = 11
-	AmbientSFXAmount[2] = 12
+	AmbientSFXAmount[0] = 28
+	AmbientSFXAmount[1] = 24
+	AmbientSFXAmount[2] = 24
 	AmbientSFXAmount[3] = 15 
 	AmbientSFXAmount[4] = 5
 	AmbientSFXAmount[5] = 10
