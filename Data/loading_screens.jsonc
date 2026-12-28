@@ -270,7 +270,7 @@
 	{
         "title": "SCP-457",
 		"image": "457.png",
-		"align_x": "center",
+		"align_x": "right",
 		"align_y": "center",
 		"background": false,
 		"descriptions": [
@@ -415,8 +415,8 @@
 	{
 		"title": "SCP-999",
 		"image": "999.png",
-		"align_x": "center",
-		"align_y": "center",
+		"align_x": "right",
+		"align_y": "bottom",
 		"background": false,
 		"descriptions": [
 			"SCP-999 appears to be a large, amorphous, gelatinous mass of translucent orange slime, weighing about 54 kg (120 lbs) with a consistency similar to that of peanut butter.",
