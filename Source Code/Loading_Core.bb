@@ -2453,12 +2453,12 @@ Function LoadWayPoints%(LoadingStart% = 55)
 	Next
 End Function
 
-; ~ Textures Constants
+; ~ Texture Constants
 ;[Block]
 Const MaxOverlayTextureIDAmount% = 4
 Const MaxOverlayIDAmount% = 13
 Const MaxIconIDAmount% = 14
-Const MaxImageIDAmount% = 9
+Const MaxImageIDAmount% = 6
 ;[End Block]
 
 Type Textures
@@ -2512,11 +2512,8 @@ End Enum
 Enum ImageID
 	IMAGE_PAUSE_MENU
 	IMAGE_BLINK_METER_2
-	IMAGE_BLINK_METER_SMOOTH_2
 	IMAGE_STAMINA_METER_1
 	IMAGE_STAMINA_METER_2
-	IMAGE_STAMINA_METER_SMOOTH_1
-	IMAGE_STAMINA_METER_SMOOTH_2
 	IMAGE_294_PANEL
 	IMAGE_NVG_BATTERIES
 End Enum
@@ -2704,15 +2701,9 @@ Function LoadHUDImages%()
 	; ~ Blink meter image
 	t\ImageID[IMAGE_BLINK_METER_2] = ResizeImageEx(LoadImage_Strict("GFX\HUD\blink_meter(2).png"), MenuScale, MenuScale)
 	
-	t\ImageID[IMAGE_BLINK_METER_SMOOTH_2] = ResizeImageEx(LoadImage_Strict("GFX\HUD\blink_bar(2).png"), MenuScale, MenuScale)
-	
 	; ~ Stamina meter image
 	For i = IMAGE_STAMINA_METER_1 To IMAGE_STAMINA_METER_2
-		t\ImageID[i] = ResizeImageEx(LoadImage_Strict("GFX\HUD\stamina_meter(" + (i - 2) + ").png"), MenuScale, MenuScale)
-	Next
-	
-	For i = IMAGE_STAMINA_METER_SMOOTH_1 To IMAGE_STAMINA_METER_SMOOTH_2
-		t\ImageID[i] = ResizeImageEx(LoadImage_Strict("GFX\HUD\stamina_bar(" + (i - 4) + ").png"), MenuScale, MenuScale)
+		t\ImageID[i] = ResizeImageEx(LoadImage_Strict("GFX\HUD\stamina_meter(" + (i - 1) + ").png"), MenuScale, MenuScale)
 	Next
 	
 	; ~ SCP-294 panel image
@@ -3108,25 +3099,32 @@ Function InitNewGame%()
 	I_005\ChanceToSpawn = Rand(3)
 	KEY2_SPAWNRATE = Rand(6)
 
-	Repeat CODE_DR_MAYNARD = Rand(1000, 9990)
+	Repeat
+		CODE_DR_MAYNARD = Rand(1000, 9990)
 	Until CODE_DR_MAYNARD <> CODE_DR_HARP And CODE_DR_MAYNARD <> CODE_CONT1_035 And CODE_DR_MAYNARD <> CODE_DR_L
 	
-	Repeat CODE_CMR = Rand(1000, 9990)
+	Repeat
+		CODE_CMR = Rand(1000, 9990)
 	Until CODE_CMR <> CODE_DR_HARP And CODE_CMR <> CODE_CONT1_035 And CODE_CMR <> CODE_DR_L And CODE_CMR <> CODE_DR_MAYNARD
 	
-	Repeat CODE_MAINTENANCE_TUNNELS = Rand(1000, 9990)
+	Repeat
+		CODE_MAINTENANCE_TUNNELS = Rand(1000, 9990)
 	Until CODE_MAINTENANCE_TUNNELS <> CODE_DR_HARP And CODE_MAINTENANCE_TUNNELS <> CODE_CONT1_035 And CODE_MAINTENANCE_TUNNELS <> CODE_DR_L And CODE_MAINTENANCE_TUNNELS <> CODE_DR_MAYNARD And CODE_MAINTENANCE_TUNNELS <> CODE_CMR
 	
-	Repeat CODE_DR_GEARS = Rand(1000, 9990)
+	Repeat
+		CODE_DR_GEARS = Rand(1000, 9990)
 	Until CODE_DR_GEARS <> CODE_DR_HARP And CODE_DR_GEARS <> CODE_CONT1_035 And CODE_DR_GEARS <> CODE_DR_L And CODE_DR_GEARS <> CODE_DR_MAYNARD And CODE_DR_GEARS <> CODE_CMR And CODE_DR_GEARS <> CODE_MAINTENANCE_TUNNELS
 	
-	Repeat CODE_DR_BURTON = Rand(1000, 9990)
+	Repeat
+		CODE_DR_BURTON = Rand(1000, 9990)
 	Until CODE_DR_BURTON <> CODE_DR_HARP And CODE_DR_BURTON <> CODE_CONT1_035 And CODE_DR_BURTON <> CODE_DR_L And CODE_DR_BURTON <> CODE_DR_MAYNARD And CODE_DR_BURTON <> CODE_CMR And CODE_DR_BURTON <> CODE_MAINTENANCE_TUNNELS And CODE_DR_BURTON <> CODE_DR_GEARS
 	
-	Repeat CODE_SC_FRANKLIN = Rand(1000, 9990)
+	Repeat
+		CODE_SC_FRANKLIN = Rand(1000, 9990)
 	Until CODE_SC_FRANKLIN <> CODE_DR_HARP And CODE_SC_FRANKLIN <> CODE_CONT1_035 And CODE_SC_FRANKLIN <> CODE_DR_L And CODE_SC_FRANKLIN <> CODE_DR_MAYNARD And CODE_SC_FRANKLIN <> CODE_CMR And CODE_SC_FRANKLIN <> CODE_MAINTENANCE_TUNNELS And CODE_SC_FRANKLIN <> CODE_DR_GEARS And CODE_SC_FRANKLIN <> CODE_DR_BURTON
 	
-	Repeat CODE_CONT3_009 = Rand(1000, 9990)
+	Repeat
+		CODE_CONT3_009 = Rand(1000, 9990)
 	Until CODE_CONT3_009 <> CODE_DR_HARP And CODE_CONT3_009 <> CODE_CONT1_035 And CODE_CONT3_009 <> CODE_DR_L And CODE_CONT3_009 <> CODE_DR_MAYNARD And CODE_CONT3_009 <> CODE_CMR And CODE_CONT3_009 <> CODE_MAINTENANCE_TUNNELS And CODE_CONT3_009 <> CODE_DR_GEARS And CODE_CONT3_009 <> CODE_DR_BURTON And CODE_CONT3_009 <> CODE_SC_FRANKLIN
 	
 	RenderLoading(55, GetLocalString("loading", "rooms"))

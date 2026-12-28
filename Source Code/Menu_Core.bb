@@ -1929,7 +1929,7 @@ Function RenderLoading%(Percent%, Assets$ = "")
 		x = mo\Viewport_Center_X - (Width / 2)
 		y = opt\GraphicHeight - (80 * MenuScale)
 		
-		RenderBar(BlinkMeterIMG, BlinkMeterSmoothIMG, x, y, Width, Height, Percent)
+		RenderBar(BlinkMeterIMG, x, y, Width, Height, Percent)
 		
 		Color(255, 255, 255)
 		SetFontEx(fo\FontID[Font_Default])
@@ -3531,18 +3531,25 @@ Function RenderFrame%(x%, y%, Width%, Height%, xOffset% = 0, yOffset% = 0, Locke
 	RenderTiledImageRect(MenuBlack, xOffset, yOffset, 512, 512, x + (3 * MenuScale), y + (3 * MenuScale), Width - (6 * MenuScale), Height - (6 * MenuScale))
 End Function
 
-Function RenderBar%(Img%, Img2%, x%, y%, Width%, Height%, Value1#, Value2# = 100.0)
-	Local i%
-	
+Function RenderBar%(Img%, x%, y%, Width%, Height%, Value1#, Value2# = 100.0, BarColor% = 100, ChangeColor_% = False)
 	Rect(x, y, Width + (4 * MenuScale), Height, False)
+	
 	If opt\ModernHUD
-		Local Fill# = Float(Width * (Value1 / Value2))
-		If Fill > 0.0
-			Viewport(x + 3 * MenuScale, y + 3 * MenuScale, Fill, ImageHeight(Img2))
-			DrawImage(Img2, x + 3 * MenuScale, y + 3 * MenuScale)
+		Local Filled# = (Value1 / Value2)
+		Local Ratio# = Clamp(Filled, 0.0, 1.0)
+		Local FillWidth% = Int((Width - (2 * MenuScale)) * Ratio)
+		Local Smooth# = (ChangeColor_ * Clamp(1.0 - (Ratio * 2.0), 0.0, 1.0))
+		
+		Color(Min(BarColor + (BarColor * Smooth), 255.0), BarColor * (1.0 - Smooth), BarColor * (1.0 - Smooth))
+		Rect(x + (3 * MenuScale), y + (3 * MenuScale), FillWidth, Height - (6 * MenuScale))
+		
+		If FillWidth > 0
+			Viewport(x + (3 * MenuScale), y + (3 * MenuScale), FillWidth, ImageHeight(BarOverlayIMG))
+			DrawImage(BarOverlayIMG, x + (3 * MenuScale), y + (3 * MenuScale))
 			Viewport(0, 0, opt\GraphicWidth, opt\GraphicHeight)
 		EndIf
 	Else
+		Local i%
 		Local ArrayTo% = Int(((Width - (2 * MenuScale)) * ((Value1 / Value2) / 10.0)) / MenuScale)
 		
 		For i = 1 To ArrayTo
