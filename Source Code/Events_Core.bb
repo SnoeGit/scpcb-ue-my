@@ -502,36 +502,16 @@ Function CreateEvent.Events(EventID%, RoomID%, ID%, Prob# = 0.0)
 	Return(Null)
 End Function
 
-Global QuickLoadPercent% 
-Global QuickLoadPercent_DisplayTimer#
+Global QuickLoadPercent%
 Global QuickLoad_CurrEvent.Events
 
 Function UpdateQuickLoading%()
 	If QuickLoadPercent > -1
-		If QuickLoadPercent > 99
-			If QuickLoadPercent_DisplayTimer < 70.0
-				QuickLoadPercent_DisplayTimer = Min(QuickLoadPercent_DisplayTimer + fps\Factor[0], 70.0)
-			Else
-				QuickLoadPercent = -1
-			EndIf
-		EndIf
+		If QuickLoadPercent > 99 Then QuickLoadPercent = -1
 		QuickLoadEvents()
 	Else
 		QuickLoadPercent = -1
-		QuickLoadPercent_DisplayTimer = 0.0
 		QuickLoad_CurrEvent = Null
-	EndIf
-End Function
-
-Function RenderQuickLoading%()
-	If QuickLoadPercent > -1 And opt\HUDEnabled
-		Local CoordEx% = 90 * MenuScale
-		
-		MidHandle(t\IconID[ICON_QUICK_LOAD])
-		DrawImage(t\IconID[ICON_QUICK_LOAD], opt\GraphicWidth - CoordEx, opt\GraphicHeight - (150 * MenuScale))
-		Color(255, 255, 255)
-		SetFontEx(fo\FontID[Font_Default])
-		TextEx(opt\GraphicWidth - (100 * MenuScale), opt\GraphicHeight - CoordEx, Format(GetLocalString("loading", "loading"), QuickLoadPercent), True)
 	EndIf
 End Function
 

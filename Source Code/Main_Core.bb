@@ -743,8 +743,6 @@ Function RenderGame%()
 	
 	RenderConsole()
 	
-	RenderQuickLoading()
-	
 	RenderAchievementMsg()
 	
 	If me\EndingTimer < 0.0

@@ -1722,7 +1722,7 @@ Global SCRAMBLECHN%
 Global LowBatteryCHN%[2]
 
 Global AmbientSFXCHN%, CurrAmbientSFX%
-Global AmbientSFXAmount%[10]
+Global AmbientSFXAmount%[6]
 Dim AmbientSFX%(6, 29)
 
 Global CommotionState%[25]
@@ -2457,7 +2457,7 @@ End Function
 ;[Block]
 Const MaxOverlayTextureIDAmount% = 4
 Const MaxOverlayIDAmount% = 13
-Const MaxIconIDAmount% = 15
+Const MaxIconIDAmount% = 14
 Const MaxImageIDAmount% = 9
 ;[End Block]
 
@@ -2503,7 +2503,6 @@ Enum IconID
 	ICON_HAND_2
 	ICON_SHIELD
 	ICON_268
-	ICON_QUICK_LOAD
 	ICON_ARROW_1
 	ICON_ARROW_2
 	ICON_ARROW_3
@@ -2687,9 +2686,6 @@ Function LoadHUDIcons%()
 	
 	; ~ SCP-268 icon
 	t\IconID[ICON_268] = ResizeImageEx(LoadImage_Strict("GFX\HUD\scp_268_icon.png"), MenuScale, MenuScale)
-	
-	; ~ Quick load icon
-	t\IconID[ICON_QUICK_LOAD] = ResizeImageEx(LoadImage_Strict("GFX\Menu\QuickLoading.png"), MenuScale, MenuScale)
 	
 	; ~ Arrow icons
 	For i = ICON_ARROW_1 To ICON_ARROW_4
@@ -3590,7 +3586,6 @@ Function NullGame%(PlayButtonSFX% = True)
 	Delete(I_2022) : I_2022 = Null
 	
 	QuickLoadPercent = 0
-	QuickLoadPercent_DisplayTimer = 0.0
 	For e.Events = Each Events
 		RemoveEvent(e)
 	Next
