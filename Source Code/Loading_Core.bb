@@ -3754,6 +3754,7 @@ Function NullGame%(PlayButtonSFX% = True)
 	SelectedInputBox = 0
 	ShouldDeleteGadgets = True
 	DeleteMenuGadgets()
+	LoadSavedGames()
 	InitMainMenuAssets()
 	MenuOpen = False
 	Delete(igm) : igm = Null

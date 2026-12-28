@@ -32,8 +32,6 @@ Function InitMainMenuAssets%()
 	mm.MainMenu = New MainMenu
 	mma.MainMenuAssets = New MainMenuAssets
 	
-	LoadSavedGames()
-	
 	mma\BackGround = ResizeImageEx(LoadImage_Strict("GFX\Menu\back.png"), MenuScale, MenuScale)
 	
 	mma\SECURE_CONTAIN_PROTECT = ResizeImageEx(LoadImage_Strict("GFX\Menu\SCP_text.png"), MenuScale, MenuScale)

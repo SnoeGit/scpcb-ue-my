@@ -194,6 +194,7 @@ RenderLoading(80, GetLocalString("loading", "core.menu"))
 Include "Source Code\Menu_Core.bb"
 Include "Source Code\Console_Core.bb"
 
+LoadSavedGames()
 InitMainMenuAssets()
 MainMenuOpen = True
 ResetInput()
