@@ -3858,14 +3858,14 @@ Function UpdateShadows%()
 				If (Not EntityHidden(shdw\OBJ)) Then HideEntity(shdw\OBJ)
 			Else
 				If shdw\UpdateTimer <= 0.0
-					EntityPickMode(me\Collider, 0)
+					EntityPickMode(me\Collider, 0, False)
 					If LinePick(x, y + 0.15, z, 0.0, -10.0, 0.0) <> 0
 						PositionEntity(shdw\OBJ, x, PickedY() + 0.002, z, True)
 						RotateEntity(shdw\OBJ, EntityPitch(shdw\ParentOBJ, True), EntityYaw(shdw\ParentOBJ, True), EntityRoll(shdw\ParentOBJ, True), True)
 						AlignToVector(shdw\OBJ, -PickedNX(), -PickedNY(), -PickedNZ(), 3)
 						MoveEntity(shdw\OBJ, 0.0, 0.0, -0.002)
 					EndIf
-					EntityPickMode(me\Collider, 1)
+					EntityPickMode(me\Collider, 1, False)
 					shdw\UpdateTimer = 6.0
 				Else
 					shdw\UpdateTimer = shdw\UpdateTimer - fps\Factor[0]

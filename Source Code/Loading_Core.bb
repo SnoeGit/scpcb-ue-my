@@ -2920,7 +2920,7 @@ Function LoadEntities%()
 	
 	me\Collider = CreatePivot()
 	EntityRadius(me\Collider, 0.15, 0.3)
-	EntityPickMode(me\Collider, 1)
+	EntityPickMode(me\Collider, 1, False)
 	EntityType(me\Collider, HIT_PLAYER)
 	
 	me\Head = CreatePivot()

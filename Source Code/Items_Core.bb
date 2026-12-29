@@ -599,7 +599,7 @@ Function UpdateItems%()
 					TurnEntity(i\Collider, -90.0, 0, 0.0)
 				Else
 					If ShouldEntitiesFall
-						EntityPickMode(me\Collider, 0)
+						EntityPickMode(me\Collider, 0, False)
 						Pick = LinePick(EntityX(i\Collider), EntityY(i\Collider), EntityZ(i\Collider), 0.0, -3.0, 0.0)
 						If Pick
 							i\DropSpeed = Max(i\DropSpeed - 0.0004 * fps\Factor[0], -0.03)
@@ -610,7 +610,7 @@ Function UpdateItems%()
 						Else
 							i\DropSpeed = 0.0
 						EndIf
-						EntityPickMode(me\Collider, 1)
+						EntityPickMode(me\Collider, 1, False)
 					Else
 						i\DropSpeed = 0.0
 					EndIf
