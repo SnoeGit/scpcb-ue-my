@@ -3293,7 +3293,7 @@ Function UpdateEvent_Cont2_1123%(e.Events)
 				RemoveShadow(e\room\NPC[0]\Shadow)
 				FreeEntity(e\room\NPC[0]\OBJ) : e\room\NPC[0]\OBJ = 0
 				e\room\NPC[0]\OBJ = LoadAnimMesh_Strict("GFX\NPCs\nazi_officer.b3d")
-				e\room\NPC[0]\Shadow = CreateShadow(e\room\NPC[0]\OBJ, e\room\NPC[0]\CollRadius * 1.8, e\room\NPC[0]\CollRadius * 1.8)
+				e\room\NPC[0]\Shadow = CreateShadow(e\room\NPC[0]\OBJ, e\room\NPC[0]\CollRadius * 1.5, e\room\NPC[0]\CollRadius * 1.5)
 				
 				Local Scale# = 0.51 / MeshWidth(e\room\NPC[0]\OBJ)
 				
