@@ -3121,8 +3121,8 @@ Function UpdateNPCType513_1%(n.NPCs)
 						
 						n\Path[0] = w
 						
-						n\Idle = 0
 						n\State2 = 70.0 * Rnd(15.0, 20.0)
+						n\Idle = 0
 						n\State = Max(Rand(-1, 2), 0)
 						n\PrevState = Rand(0, 1)
 						Exit
@@ -3130,9 +3130,7 @@ Function UpdateNPCType513_1%(n.NPCs)
 				EndIf
 			Next
 		EndIf
-	EndIf
-	
-	If n\Idle = 0
+	ElseIf n\Idle = 0
 		If EntityHidden(n\OBJ)
 			ShowEntity(n\OBJ)
 			ShowEntity(n\OBJ2)
@@ -3202,8 +3200,8 @@ Function UpdateNPCType513_1%(n.NPCs)
 				
 				; ~ SCP-513-1 simply disappears
 				If n\Path[0] = Null
-					n\Idle = 1
 					n\State2 = 0.0
+					n\Idle = 1
 				EndIf
 			Else
 				If EntityDistanceSquared(n\Collider, n\Path[0]\OBJ) > 1.0
