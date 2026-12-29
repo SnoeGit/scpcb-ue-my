@@ -644,10 +644,6 @@ Function UpdateItems%()
 						Next
 					EndIf
 				EndIf
-				If EntityY(i\Collider) < -60.0
-					RemoveItem(i)
-					DeletedItem = True
-				EndIf
 			Else
 				If (Not EntityHidden(i\Collider)) Then HideEntity(i\Collider)
 				i\DropSpeed = 0.0
