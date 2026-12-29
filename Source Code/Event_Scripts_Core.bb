@@ -3889,7 +3889,7 @@ Function UpdateEvent_Room3_Storage%(e.Events)
 				me\Suffocation = Min(me\Suffocation + (fps\Factor[0] * 1.05), 1500.0)
 				If me\Suffocation >= 500.0 Then UpdateCough(1000)
 				me\BlurTimer = Max(me\Suffocation / 2.0, me\BlurTimer)
-				If me\Suffocation >= 1500.0 And me\FallTimer = 0.0 And (Not me\Terminated)
+				If me\Suffocation >= 1500.0 And (Not me\Terminated)
 					msg\DeathMsg = Format(GetLocalString("death", "939.gas"), SubjectName)
 					Kill()
 				EndIf
