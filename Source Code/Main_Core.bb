@@ -5108,7 +5108,7 @@ Function RenderGUI%()
 			If HandEntity <> 0
 				Render3DHandIcon(ICON_HAND_1, HandEntity, HandIcon_Default)
 				For i = HandIcon_Up To HandIcon_Left
-					If DrawArrowIcon[i - HandIcon_Up] Then Render3DHandIcon(i + 8, HandEntity, i)
+					If DrawArrowIcon[i - HandIcon_Up] Then Render3DHandIcon(i + 7, HandEntity, i)
 				Next
 			EndIf
 		EndIf
