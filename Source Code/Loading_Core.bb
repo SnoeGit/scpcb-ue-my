@@ -3271,8 +3271,6 @@ Function InitNewGame%()
 	
 	HidePointer()
 	
-	me\DropSpeed = 0.0
-	
 	ResetRender()
 	UpdateNPCs()
 	UpdateWorld()
@@ -3385,8 +3383,6 @@ Function InitLoadGame%()
 	SetFontEx(fo\FontID[Font_Default])
 	
 	HidePointer()
-	
-	me\DropSpeed = 0.0
 	
 	ResetRender()
 	UpdateNPCs()

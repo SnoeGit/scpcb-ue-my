@@ -657,15 +657,13 @@ Function UpdateGame%()
 					MoveMouse(mo\Viewport_Center_X, mo\Viewport_Center_Y)
 					HidePointer()
 					
-					ResetRender()
-					
 					For amsg.AchievementMsg = Each AchievementMsg
 						Delete(amsg)
 					Next
 					
-					RenderLoading(100)
+					ResetRender()
 					
-					me\DropSpeed = 0.0
+					RenderLoading(100)
 					
 					UpdateWorld(0.0)
 					
