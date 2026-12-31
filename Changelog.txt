@@ -17,6 +17,7 @@
 [Bug Fixes]
 - Fixed SCP-999 not curing the player from SCP-009 after they have eaten a pill of SCP-500 themself.
 - Fixed SCP-999 not restoring player's bloodloss when below 1.0 injuries.
+- Fixed SCP-966 not being visible while being shocked by a tesla gate.
 
 {1.6.2}
 
