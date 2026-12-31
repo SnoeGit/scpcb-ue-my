@@ -6212,10 +6212,10 @@ Function Update009%()
 		EntityAlpha(t\OverlayID[OVERLAY_SCP_009], Clamp((I_009\Timer - 91.0) / 10.0, 0.0, 0.5))
 		
 		If (Not I_009\Revert)
-			me\Injuries = me\Injuries + (fps\Factor[0] * 0.00001)
+			me\Injuries = me\Injuries + (fps\Factor[0] * 0.00002)
 			If I_009\Timer > 20.0 And PrevI009Timer =< 20.0
 				PlaySound_Strict(LoadTempSound("SFX\SCP\294\Burn.ogg"))
-				InjurePlayer(1.2, 0.0, 700.0)
+				InjurePlayer(1.1, 0.0, 700.0)
 			ElseIf I_009\Timer > 91.0
 				If PrevI009Timer <= 91.0
 					MakeMeUnplayable(False)
