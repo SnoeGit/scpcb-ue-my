@@ -3979,7 +3979,7 @@ Function UpdateNPCType966%(n.NPCs)
 		
 		Local PrevFrame# = n\Frame
 		
-		If wi\NightVision = 0
+		If wi\NightVision = 0 And n\HP = 7.0
 			If (Not EntityHidden(n\OBJ)) Then HideEntity(n\OBJ)
 			If (Not (chs\NoTarget Lor I_268\InvisibilityOn))
 				If Dist < 1.0 And n\Reload <= 0.0
@@ -4016,6 +4016,7 @@ Function UpdateNPCType966%(n.NPCs)
 			If EntityVisible(n\Collider, me\Collider) Then GiveAchievement("966")
 			If EntityHidden(n\OBJ) Then ShowEntity(n\OBJ)
 		EndIf
+		If n\HP < 7.0 Then n\HP = Min(n\HP + fps\Factor[0], 7.0)
 		n\Reload = n\Reload - fps\Factor[0]
 		
 		If n\State3 >= 350.0 Then n\State = Max(n\State, 8.0)

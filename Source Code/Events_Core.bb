@@ -1233,7 +1233,7 @@ Function UpdateTeslaGate%(e.Events)
 							;[End Block]
 						Case NPCType966
 							;[Block]
-							ShowEntity(n\OBJ)
+							n\HP = 0.0
 							;[End Block]
 						Case NPCType999
 							;[Block]
