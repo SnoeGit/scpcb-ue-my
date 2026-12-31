@@ -3,6 +3,7 @@
 - Decrease shadow blob size.
 - Blink and stamina bars transition to red much smoother.
 - Improve some SCP loading screens.
+- SCP-009 deals less sudden damage, but more accumulative damage.
 
 [Rooms]
 - Improve some SCP labels.
@@ -10,9 +11,12 @@
 [Items]
 - Allow grabbing items under the player.
 
+[NPCs]
+- SCP-999 fed with SCP-500-01 also makes the player recover sooner from the insomnia debuff.
+
 [Bug Fixes]
 - Fixed SCP-999 not curing the player from SCP-009 after they have eaten a pill of SCP-500 themself.
-
+- Fixed SCP-999 not restoring player's bloodloss when below 1.0 injuries.
 
 {1.6.2}
 
