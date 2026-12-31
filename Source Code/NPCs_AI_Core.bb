@@ -4439,6 +4439,7 @@ Function UpdateNPCType999%(n.NPCs)
 						; ~ TODO: Check if this works well
 						If n\State3 > 1.0
 							me\Injuries = Max(me\Injuries - (fps\Factor[0] / 700.0), 0.0)
+							If me\Bloodloss > 0.0 And me\Injuries <= 1.0 Then me\Bloodloss = Max(me\Bloodloss - (fps\Factor[0] * 0.001), 0.0)
 						Else
 							If me\Injuries > 0.5 Then me\Injuries = Max(me\Injuries - (fps\Factor[0] / 2800.0), 0.5)
 						EndIf
