@@ -4353,7 +4353,7 @@ Function FillRoom%(r.Rooms)
 			EntityAlpha(r\Objects[0], 0.0)
 			
 			it.Items = CreateItem("SCP-500", it_scp500, r\x - 800.0 * RoomScale, r\y + 183.0 * RoomScale, r\z + 791.0 * RoomScale)
-			k = Rand(9)
+			k = Rand(4, 9)
 			For i = 0 To it\InvSlots - 1
 				it2.Items = CreateItem("SCP-500-01", it_scp500pill, 0.0, 0.0, 0.0)
 				it2\Picked = True : it2\Dropped = -1 : it\SecondInv[i] = it2
