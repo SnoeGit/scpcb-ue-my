@@ -562,7 +562,7 @@ Function UpdateItems%()
 	
 	Local i.Items, i2.Items
 	Local xTemp#, yTemp#, zTemp#
-	Local Pick%, ed#
+	Local ed#
 	Local HideDist# = PowTwo(Min(HideDistance, fog\FarDist * LightVolume * 1.2))
 	Local PushDist# = HideDist * 0.04
 	Local DeletedItem% = False
@@ -600,8 +600,7 @@ Function UpdateItems%()
 				Else
 					If ShouldEntitiesFall
 						EntityPickMode(me\Collider, 0, False)
-						Pick = LinePick(EntityX(i\Collider), EntityY(i\Collider), EntityZ(i\Collider), 0.0, -3.0, 0.0)
-						If Pick
+						If LinePick(EntityX(i\Collider), EntityY(i\Collider), EntityZ(i\Collider), 0.0, -3.0, 0.0)
 							i\DropSpeed = Max(i\DropSpeed - 0.0004 * fps\Factor[0], -0.03)
 							i\TargetNX = PickedNX()
 							i\TargetNY = PickedNY()
