@@ -4444,6 +4444,7 @@ Function UpdateNPCType999%(n.NPCs)
 						EndIf
 						If n\State3 = 1.0 Lor n\State3 = 3.0
 							If I_008\Timer > 0.0 Then I_008\Revert = True
+							If I_009\Timer > 0.0 Then I_009\Revert = True
 							If I_409\Timer > 0.0 Then I_409\Revert = True
 							For i = 0 To 6
 								I_1025\State[i] = 0.0
