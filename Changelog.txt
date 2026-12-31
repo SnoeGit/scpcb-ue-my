@@ -1,3 +1,19 @@
+{1.6.3}
+[Global]
+- Decrease shadow blob size.
+- Blink and stamina bars transition to red much smoother.
+- Improve some SCP loading screens.
+
+[Rooms]
+- Improve some SCP labels.
+
+[Items]
+- Allow grabbing items under the player.
+
+[Bug Fixes]
+- Fixed SCP-999 not curing the player from SCP-009 after they have eaten a pill of SCP-500 themself.
+
+
 {1.6.2}
 
 [Global]
