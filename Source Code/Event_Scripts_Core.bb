@@ -6019,7 +6019,7 @@ Function UpdateEvent_Cont2_049%(e.Events)
 					Next
 					e\EventState = 70.0 * 241.0
 				EndIf
-			ElseIf e\room\NPC[0] <> Null
+			ElseIf n_I\Curr049 <> Null
 				If e\EventState > (-70.0) * 4.0
 					If me\FallTimer < -230.0
 						me\BlinkTimer = -10.0 : me\FallTimer = -231.0
@@ -6040,8 +6040,8 @@ Function UpdateEvent_Cont2_049%(e.Events)
 							
 							me\DropSpeed = 0.0 : me\BlinkTimer = -10.0 : I_008\Timer = 0.0 : I_409\Timer = 0.0 : me\FallTimer = 0.0
 							
-							PositionEntity(e\room\NPC[0]\Collider, EntityX(e\room\Objects[0], True), EntityY(e\room\Objects[0], True), EntityZ(e\room\Objects[0], True), True)
-							ResetEntity(e\room\NPC[0]\Collider)
+							PositionEntity(n_I\Curr049\Collider, EntityX(e\room\Objects[0], True), EntityY(e\room\Objects[0], True), EntityZ(e\room\Objects[0], True), True)
+							ResetEntity(n_I\Curr049\Collider)
 							
 							For n.NPCs = Each NPCs
 								If n\NPCType = NPCType049_2 Then n\HP = 0
