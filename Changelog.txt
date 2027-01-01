@@ -10,6 +10,7 @@
 
 [Items]
 - Allow grabbing items under the player.
+- SCP-500 minimum randomized range of pills increased from 2 to 5.
 
 [NPCs]
 - SCP-999 fed with SCP-500-01 also makes the player recover sooner from the insomnia debuff.
@@ -18,6 +19,7 @@
 - Fixed SCP-999 not curing the player from SCP-009 after they have eaten a pill of SCP-500 themself.
 - Fixed SCP-999 not restoring player's bloodloss when below 1.0 injuries.
 - Fixed SCP-966 not being visible while being shocked by a tesla gate.
+- Fixed SCP-049 chamber event not working when SCP-049 captures the player.
 
 {1.6.2}
 
