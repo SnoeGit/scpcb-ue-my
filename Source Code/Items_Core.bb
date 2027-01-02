@@ -343,13 +343,30 @@ Function CreateItem.Items(Name$, ID%, x#, y#, z#, R% = 0, G% = 0, B% = 0, Alpha#
 			EntityAlpha(Liquid, Abs(Alpha))
 			EntityShininess(Liquid, 1.0)
 			;[End Block]
-		Case it_clipboard, it_wallet, it_scp500
+		Case it_clipboard, it_wallet
 			;[Block]
 			If InvSlots = 0
-				InvSlots = 10 + (10 * (i\ItemTemplate\ID = it_scp500))
-				SetAnimTime(i\OBJ, (i\ItemTemplate\ID = it_clipboard) * 17.0 + (i\ItemTemplate\ID = it_wallet) * 2.0 + (i\ItemTemplate\ID = it_scp500) * 11.0)
+				SetAnimTime(i\OBJ, (i\ItemTemplate\ID = it_clipboard) * 17.0 + (i\ItemTemplate\ID = it_wallet) * 2.0)
+				InvSlots = 10
 				If i\ItemTemplate\InvImg2 <> 0 Then i\InvImg = i\ItemTemplate\InvImg2
 			EndIf
+			;[End Block]
+		Case it_scp500
+			;[Block]
+			If InvSlots = 0
+				InvSlots = 20
+				If i\ItemTemplate\InvImg2 <> 0 Then i\InvImg = i\ItemTemplate\InvImg2
+			EndIf
+			Local j%
+			Local k% = Rand(4, 9)
+			Local i2.Items
+			For j = 0 To InvSlots - 1
+				i2.Items = CreateItem("SCP-500-01", it_scp500pill, 0.0, 0.0, 0.0)
+				i2\Picked = True : i2\Dropped = -1 : i\SecondInv[j] = i2
+				HideEntity(i2\Collider)
+				If j = k Then Exit
+			Next
+			SetAnimTime(it\OBJ, Max(0.0, 11.0 - k))
 			;[End Block]
 		Case it_scp2022pill
 			;[Block]
