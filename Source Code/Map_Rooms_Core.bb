@@ -6,10 +6,10 @@ Function FillRoom%(r.Rooms)
 	CatchErrors("FillRoom()")
 	
 	Local d.Doors, d2.Doors, sc.SecurityCams, de.Decals, r2.Rooms, fr.Forest, emit.Emitter
-	Local it.Items, it2.Items, w.WayPoints, l.Lights
+	Local it.Items, it2.Items, l.Lights
 	Local xTemp#, yTemp#, zTemp#
 	Local Tex%, Screen%, Scale#
-	Local i%, k%, Temp%, Angle#
+	Local i%, Temp%, Angle#
 	Local ItemName$, ItemID%
 	Local SinValue#, CosValue#
 	
