@@ -4,6 +4,7 @@
 - Blink and stamina bars transition to red much smoother.
 - Improve some SCP loading screens.
 - SCP-009 deals less sudden damage, but more accumulative damage.
+- Better subtitle colors for guards and CI.
 
 [Rooms]
 - Improve some SCP labels.
@@ -20,6 +21,7 @@
 - Fixed SCP-999 not restoring player's bloodloss when below 1.0 injuries.
 - Fixed SCP-966 not being visible while being shocked by a tesla gate.
 - Fixed SCP-049 chamber event not working when SCP-049 captures the player.
+- Fixed eyedrops and lavender spray not having state set correctly when spawned with console.
 
 {1.6.2}
 
