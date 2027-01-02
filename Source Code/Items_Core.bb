@@ -375,6 +375,10 @@ Function CreateItem.Items(Name$, ID%, x#, y#, z#, R% = 0, G% = 0, B% = 0, Alpha#
 			;[Block]
 			i\State = Rand(2,3)
 			;[End Block]
+		Case it_scp2022
+			;[Block]
+			i\State = Rand(2, 7)
+			;[End Block]
 	End Select
 	
 	i\InvSlots = InvSlots
@@ -796,10 +800,6 @@ Function PickItem%(item.Items, PlayPickUpSound% = True, ForcePick% = False)
 					Else
 						SelectedItem = item
 					EndIf
-					;[End Block]
-				Case it_scp2022
-					;[Block]
-					If item\State = 0.0 Then item\State = Rand(2, 7)
 					;[End Block]
 			End Select
 			
@@ -2342,7 +2342,6 @@ Function Use914%(item.Items, Setting%, x#, y#, z#)
 							If Rand(4) = 1 Then it3.Items = CreateItem("Upgraded Pill", it_scp500pilldeath, x, y, z)
 						Else
 							it2.Items = CreateItem("SCP-2022", it_scp2022, x, y, z)
-							it2\State = Rand(6)
 						EndIf
 					Else
 						it2.Items = CreateItem("SCP-427", it_scp427, x, y, z)
@@ -2352,7 +2351,6 @@ Function Use914%(item.Items, Setting%, x#, y#, z#)
 					;[Block]
 					If Rand(3) = 1
 						it2.Items = CreateItem("SCP-2022", it_scp2022, x, y, z)
-						it2\State = Rand(6)
 					Else
 						it2.Items = CreateItem("Upgraded Pill", it_scp500pilldeath, x, y, z)
 						
@@ -2451,7 +2449,6 @@ Function Use914%(item.Items, Setting%, x#, y#, z#)
 					;[Block]
 					If Rand(10) = 1
 						it2.Items = CreateItem("SCP-2022", it_scp2022, x, y, z)
-						it2\State = Rand(6)
 					Else
 						If Rand(3) = 1
 							it2.Items = CreateItem("SCP-500-01", it_scp500pill, x, y, z)
