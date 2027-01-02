@@ -21,7 +21,7 @@
 - Fixed SCP-999 not restoring player's bloodloss when below 1.0 injuries.
 - Fixed SCP-966 not being visible while being shocked by a tesla gate.
 - Fixed SCP-049 chamber event not working when SCP-049 captures the player.
-- Fixed eyedrops and lavender spray not having state set correctly when spawned with console.
+- Fixed SCP-500, SCP-2022, eyedrops, and lavender spray not having state set correctly when spawned with console.
 
 {1.6.2}
 
