@@ -3775,8 +3775,6 @@ Function UpdateEvent_Cont2C_066_1162_ARC%(e.Events)
 					
 					it.Items = CreateItem(itt\Name, itt\ID, EntityX(pp, True), EntityY(pp, True), EntityZ(pp, True))
 					
-					If itt\ID = it_eyedrops Then it\State = Rand(2, 3)
-					
 					PlaySound_Strict(LoadTempSound("SFX\SCP\1162_ARC\Exchange" + Rand(0, 4) + ".ogg"))
 					e\EventState3 = 0.0
 					

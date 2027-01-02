@@ -371,6 +371,10 @@ Function CreateItem.Items(Name$, ID%, x#, y#, z#, R% = 0, G% = 0, B% = 0, Alpha#
 			SpriteViewMode(i\OBJ2, 1)
 			EntityParent(i\OBJ2, i\Collider)
 			;[End Block]
+		Case it_eyedrops, it_eyedrops2, it_fineeyedrops, it_veryfineeyedrops, it_lavenderspray
+			;[Block]
+			i\State = Rand(2,3)
+			;[End Block]
 	End Select
 	
 	i\InvSlots = InvSlots
