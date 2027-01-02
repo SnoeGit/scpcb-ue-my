@@ -29,10 +29,10 @@
 	"colors": {
 		// Put RGB-Colors that subtitles used here
 		"announcement": [130, 130, 130],
-		"chaos": [0, 130, 0],
+		"chaos": [10, 135, 0],
 		"crew": [135, 160, 130],
 		"classd": [225, 120, 0],
-		"guard": [180, 180, 150],
+		"guard": [95, 95, 160],
 		"janitor": [120, 140, 170],
 		"mtf": [100, 60, 45],
 		"nazi": [130, 0, 20],
